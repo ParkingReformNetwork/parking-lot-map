@@ -1,0 +1,74 @@
+@use "theme/borders";
+@use "theme/colors";
+@use "theme/mixins";
+@use "theme/spacing";
+@use "theme/typography";
+
+.fundraising-popup {
+  max-width: min(520px, calc(100% - 2 * spacing.$container-edge-spacing));
+  padding: spacing.$container-edge-spacing;
+
+  background-color: colors.$white;
+  @include mixins.panel-border;
+  border-top: 6px solid colors.$teal;
+
+  font-size: typography.$font-size-base;
+  line-height: typography.$line-height-base;
+  overflow-wrap: break-word;
+
+  &::backdrop {
+    background-color: rgb(0 0 0 / 50%);
+  }
+
+  h2 {
+    margin: 0 0 spacing.$element-gap;
+    font-size: typography.$font-size-lg;
+    font-weight: typography.$font-weight-medium;
+    line-height: typography.$line-height-snug;
+  }
+
+  p {
+    margin: 0 0 spacing.$container-edge-spacing;
+  }
+}
+
+.fundraising-popup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: spacing.$element-gap;
+}
+
+%fundraising-popup-button {
+  @include mixins.flex-center(inline-flex);
+  min-height: spacing.$min-touch-target;
+  padding: 0 spacing.$container-edge-spacing;
+  border: none;
+  border-radius: borders.$border-radius;
+  font: inherit;
+  font-weight: typography.$font-weight-medium;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.fundraising-popup-donate {
+  @extend %fundraising-popup-button;
+  background-color: colors.$teal;
+  color: colors.$black;
+
+  &:hover,
+  &:focus {
+    background-color: hsl(173, 72%, 40%);
+    color: colors.$black;
+    text-decoration: none;
+  }
+}
+
+.fundraising-popup-dismiss {
+  @extend %fundraising-popup-button;
+  background-color: transparent;
+  color: colors.$black;
+
+  @include mixins.hover-highlight;
+}
