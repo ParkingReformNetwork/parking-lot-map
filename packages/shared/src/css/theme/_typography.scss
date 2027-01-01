@@ -14,6 +14,18 @@ $font-weight-regular: normal;
 $font-weight-medium: 500;
 $font-weight-bold: bold;
 
+// These files have only Latin letters. Others fall back to the next font in `font-family`.
+@each $weight in 400, 500, 600 {
+  @font-face {
+    font-family: Poppins;
+    font-style: normal;
+    font-weight: $weight;
+    font-display: swap;
+    src: url("../../../assets/fonts/poppins-latin-#{$weight}.woff2")
+      format("woff2");
+  }
+}
+
 body,
 .leaflet-container {
   font-family: Poppins, Helvetica, Arial, sans-serif;
