@@ -1,5 +1,5 @@
 import { GeoJSON, type LeafletMap } from "leaflet";
-import type { CityId, ParkingLotGeoJSONModules } from "../model/types";
+import type { CityId, ParkingLotImports } from "../model/types";
 import { showLotsError } from "../scorecard";
 import type { ViewStateManager } from "../state/ViewState";
 import { STYLES } from "./styles";
@@ -18,12 +18,12 @@ function createParkingLotsLayer(map: LeafletMap): GeoJSON {
 export default class ParkingLotLoader {
   private layer: GeoJSON;
 
-  private lotsData: ParkingLotGeoJSONModules;
+  private lotsData: ParkingLotImports;
 
   /** Resolves to whether the city's lots are on the map. Kept once settled, so that each city is requested only once. */
   private results: Map<CityId, Promise<boolean>>;
 
-  constructor(map: LeafletMap, lotsData: ParkingLotGeoJSONModules) {
+  constructor(map: LeafletMap, lotsData: ParkingLotImports) {
     this.layer = createParkingLotsLayer(map);
     this.lotsData = lotsData;
     this.results = new Map();
@@ -59,11 +59,11 @@ export default class ParkingLotLoader {
   }
 
   private async loadCity(cityId: CityId): Promise<void> {
-    const loadModule = this.lotsData[`${cityId}.geojson`];
-    if (!loadModule) {
+    const importLots = this.lotsData.get(cityId);
+    if (!importLots) {
       throw new Error(`No parking lot data found for city id "${cityId}".`);
     }
-    const data = await loadModule();
+    const data = await importLots();
     this.layer.addData(data);
     // Ensure the parking lots do not cover the city boundary.
     this.layer.bringToBack();

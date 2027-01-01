@@ -1,7 +1,6 @@
 import type {
   Feature,
   FeatureCollection,
-  GeoJsonProperties,
   Geometry,
   Polygon as PolygonGeometry,
 } from "geojson";
@@ -21,29 +20,21 @@ export interface BaseCityStats {
   population: number;
 }
 
-export type CityStatsCollection<T extends BaseCityStats> = Record<CityId, T>;
-
-export interface CityEntry<T extends BaseCityStats> {
+export interface City<T extends BaseCityStats> {
   stats: T;
-  layer: Polygon;
+  boundary: Polygon;
 }
 
-export type CityEntryCollection<T extends BaseCityStats> = Record<
+export type CityBoundaries = FeatureCollection<PolygonGeometry, { id: string }>;
+
+/** Each city's parking lots are their own file, which is downloaded when its function is called. */
+export type ParkingLotImports = ReadonlyMap<
   CityId,
-  CityEntry<T>
+  () => Promise<Feature<Geometry>>
 >;
-
-export type CityBoundaries = FeatureCollection<
-  PolygonGeometry,
-  GeoJsonProperties
->;
-
-export interface ParkingLotGeoJSONModules {
-  [key: string]: () => Promise<Feature<Geometry>>;
-}
 
 export interface DataSet<T extends BaseCityStats> {
-  stats: CityStatsCollection<T>;
+  stats: ReadonlyMap<CityId, T>;
   boundaries: CityBoundaries;
-  parkingLots: ParkingLotGeoJSONModules;
+  parkingLots: ParkingLotImports;
 }

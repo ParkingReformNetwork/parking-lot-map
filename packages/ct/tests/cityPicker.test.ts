@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-
+import { keyByCityId } from "@prn-parking-lots/shared/src/js/model/cityId.ts";
 import { openMap } from "@prn-parking-lots/shared/tests/mapUtils.ts";
 import { readCityStats } from "@prn-parking-lots/shared/tests/readCityStats.ts";
 
@@ -27,7 +27,7 @@ test("createCityPickerContents", () => {
     state: { code: "CT", name: "Connecticut" },
     county: "Hartford County",
   };
-  expect(createCityPickerContents(input)).toEqual({
+  expect(createCityPickerContents(keyByCityId(input))).toEqual({
     useGroups: false,
     cities: [
       { ...commonExpected, id: "city1", name: "City 1" },

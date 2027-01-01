@@ -54,6 +54,5 @@ export function createMap(): LeafletMap {
   );
 
   addLayersControl(map);
-  map.createPane("fixed", document.getElementById("map") || undefined);
   return map;
 }
