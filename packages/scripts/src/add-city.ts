@@ -71,7 +71,6 @@ async function main(): Promise<void> {
   );
 
   await updateCoordinates(
-    "add-city",
     cityId,
     true,
     `packages/${pkg}/data/city-boundaries.geojson`,
