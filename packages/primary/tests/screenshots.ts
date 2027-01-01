@@ -2,7 +2,6 @@
 // show one part each.
 import { expect, test } from "@playwright/test";
 import {
-  blockOtherSites,
   expectPartToMatch,
   openMap,
   waitForLots,
@@ -30,7 +29,6 @@ test.describe("the whole page", () => {
     test.use({ viewport: { width: 600, height: 525 } });
 
     test("has a full-screen button", async ({ page, baseURL }) => {
-      await blockOtherSites(page);
       // Chromium lets only a page from this computer embed another one.
       await page.goto("");
       await page.setContent(

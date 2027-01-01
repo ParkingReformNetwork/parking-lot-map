@@ -39,7 +39,7 @@ What the map does stays as it is. The problems, roughly by how much they get in 
   could hide a missing city goes away with PR 11.*
 - **For `/test-rigor`, not this pass**: the browser tests of both apps, where `ct` repeats two of `primary`'s.
 
-## PR 1: Keep test runs out of Google Analytics
+## PR 1 (done): Keep test runs out of Google Analytics
 
 A bug: every browser test of `primary` that stays open long enough sends a visit to the live Google Analytics, on our computers
 and in CI. The tests also load map tiles from Stadia Maps.
