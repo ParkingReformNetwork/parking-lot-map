@@ -90,6 +90,12 @@ importers:
         specifier: workspace:*
         version: link:../shared
     devDependencies:
+      '@biomejs/js-api':
+        specifier: ^6.1.0
+        version: 6.1.0(@biomejs/wasm-nodejs@2.6.12)
+      '@biomejs/wasm-nodejs':
+        specifier: ^2.6.12
+        version: 2.6.12
       '@playwright/test':
         specifier: ^1.66.1
         version: 1.66.1
@@ -189,6 +195,23 @@ packages:
     engines: {node: '>=14.21.3'}
     cpu: [x64]
     os: [win32]
+
+  '@biomejs/js-api@6.1.0':
+    resolution: {integrity: sha512-u5njUR64aeH5y3/fXYe11S6jBjfxoiEelp5jM5FlxMorIEEKyW9KiX3iIo1Tg3GUV9tV1mc+oP6IMUYVuv0FZg==}
+    peerDependencies:
+      '@biomejs/wasm-bundler': ^2.6.0
+      '@biomejs/wasm-nodejs': ^2.6.0
+      '@biomejs/wasm-web': ^2.6.0
+    peerDependenciesMeta:
+      '@biomejs/wasm-bundler':
+        optional: true
+      '@biomejs/wasm-nodejs':
+        optional: true
+      '@biomejs/wasm-web':
+        optional: true
+
+  '@biomejs/wasm-nodejs@2.6.12':
+    resolution: {integrity: sha512-dmqZZvoqBaswZTYP2Mcwx64hT/PRySmGgVneBc0IZ1UN51v0fMKKxUQ364HAXJ4WJYb6FOqZv+QUzpJNXlAiwg==}
 
   '@esbuild/aix-ppc64@0.28.2':
     resolution: {integrity: sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==}
@@ -1666,6 +1689,12 @@ snapshots:
 
   '@biomejs/cli-win32-x64@2.6.12':
     optional: true
+
+  '@biomejs/js-api@6.1.0(@biomejs/wasm-nodejs@2.6.12)':
+    optionalDependencies:
+      '@biomejs/wasm-nodejs': 2.6.12
+
+  '@biomejs/wasm-nodejs@2.6.12': {}
 
   '@esbuild/aix-ppc64@0.28.2':
     optional: true

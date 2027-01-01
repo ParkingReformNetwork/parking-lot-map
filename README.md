@@ -126,7 +126,7 @@ Now, run the following command, but replace the last part with the city/state na
 ❯ pnpm -F scripts update-lots 'primary' 'My City, AZ'
 ```
 
-Run the site with `npm start` and make sure it's what you want. Also, autoformat the file with `pnpm fmt`.
+Run the site with `npm start` and make sure it's what you want.
 
 Then, save your changes in Git (in a new branch) and open a pull request. See the section ["Make a contribution"](#make-a-contribution) below.
 
@@ -142,7 +142,7 @@ Now, run the following command, but replace the last part with the city/state na
 ❯ pnpm -F scripts update-city-boundaries 'primary' 'My City, AZ'
 ```
 
-[Start the server](#start-the-server) to make sure it's what you want. Also, autoformat the file with `pnpm fmt`.
+[Start the server](#start-the-server) to make sure it's what you want.
 
 Finally, save your changes in Git (in a new branch) and open a pull request. See the section ["Make a contribution"](#make-a-contribution) below.
 
