@@ -38,6 +38,8 @@ What gets in the way today:
 - **The FAQ's questions are all closed at first**, and several can be open at once. Then they all fit on a phone's screen.
 - **The map may stop at quarter zoom levels.** With whole levels, a city that doesn't quite fit is drawn at half its size. With
   quarters, all of it shows, and the typical city is also about 19% larger on a phone than today.
+- **Leaflet and the map of the whole country stay.** *Rejected: a page for one city at a time without them, because visitors would lose the
+  street names, the satellite images, and the way to the next city.*
 - **No new dependency**, and no change to the map's tiles.
 - The Parking Reform Map shares `css/theme/`, so add to it, but don't remove what this page stops using.
 
@@ -126,6 +128,22 @@ What gets in the way today:
 
 - `packages/shared/src/js/header/`, `primary`'s `tests/header/`, `_header.scss` and the `header-` classes name a part of the page that is
   gone. Move them in with the score card, with no other change.
+
+## Later: light gray buildings
+
+**Open:** should the map show the buildings inside each city, in light gray? They show what stands beside the parking, and planners often
+draw cities this way. Judge it once the rest is live, and before the last PR deletes this plan. The prototype has a “Buildings” switch.
+
+What a trial in the app showed:
+
+- It works as one more Leaflet layer. The buildings of three cities were 9 to 20 KB compressed, and moving the map stayed at 60 frames a
+  second.
+- Dark buildings compete with the red and hide the street names, so only light gray is worth considering. With
+  `mix-blend-mode: multiply`, the names stay readable.
+- Many garages are buildings too. Without white under the lots, they turn a darker red than the rest.
+- The shapes come from OpenStreetMap, which has some buildings twice. Drawn as one shape, the two copies cancel each other out.
+- They would be a second set of data to keep current for every city. `city-link-previews.md` adds a script that gets streets from the same
+  place.
 
 ## Verification
 
