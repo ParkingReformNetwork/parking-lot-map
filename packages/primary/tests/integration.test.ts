@@ -146,21 +146,16 @@ test.describe("the share feature", () => {
   });
 });
 
+/** Drag the map sideways by exactly `distance` pixels. */
 async function dragMap(page: Page, distance: number): Promise<void> {
+  // With inertia, the map keeps sliding by an amount that depends on how fast the mouse events arrive.
+  await page.evaluate(() => {
+    window.mapTestHandles!.map.options.inertia = false;
+  });
   await page.mouse.move(600, 500);
   await page.mouse.down();
   await page.mouse.move(600 + distance, 500, { steps: 5 });
-
-  // Arm a one-shot `moveend` listener before releasing the mouse so we can await
-  // the map actually settling (including drag inertia).
-  await page.evaluate(() => {
-    delete document.body.dataset.mapMoved;
-    window.mapTestHandles!.map.once("moveend", () => {
-      document.body.dataset.mapMoved = "true";
-    });
-  });
   await page.mouse.up();
-  await page.waitForFunction(() => document.body.dataset.mapMoved === "true");
 }
 
 test.describe("auto-focus city", () => {
@@ -168,8 +163,12 @@ test.describe("auto-focus city", () => {
     await loadMap(page);
     await zoomOut(page, 6);
 
-    // Drag map to bring Birmingham into view.
-    await dragMap(page, 200);
+    // Bring Birmingham into view, but keep Atlanta closest to the center so that only the click can change the city.
+    await dragMap(page, 400);
+    await expect(page.locator(".scorecard-title")).toHaveText(
+      "Parking lots in Atlanta, GA",
+    );
+
     // Click on Birmingham boundary.
     const city = page.locator("#birmingham-al");
     await city.click({ force: true });
@@ -202,8 +201,8 @@ test("scorecard pulls up city closest to center", async ({ page }) => {
   await loadMap(page);
   await zoomOut(page, 6);
 
-  // Drag map to Birmingham
-  await dragMap(page, 300);
+  // Drag map until Birmingham is closer to the center than Atlanta.
+  await dragMap(page, 600);
 
   await expect(page.locator(".scorecard-title")).toHaveText(
     "Parking lots in Birmingham, AL",
@@ -228,8 +227,8 @@ test("map only loads parking lots for visible cities", async ({ page }) => {
   // Check that Birmingham's parking lots are not loaded
   expect(birminghamLoaded).toBe(false);
 
-  // Drag map to Birmingham
-  await dragMap(page, 300);
+  // Drag map to bring Birmingham into view.
+  await dragMap(page, 400);
 
   // Birmingham's parking lots should now be requested.
   await expect.poll(() => birminghamLoaded).toBe(true);
