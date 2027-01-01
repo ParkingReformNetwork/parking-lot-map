@@ -12,7 +12,11 @@ import {
 } from "./map/cityBoundaries";
 import { createMap } from "./map/createMap";
 import ParkingLotLoader from "./map/ParkingLotLoader";
-import { setCityByMapPosition, subscribeSnapToCity } from "./map/position";
+import {
+  loadLotsByMapPosition,
+  setCityByMapPosition,
+  subscribeSnapToCity,
+} from "./map/position";
 
 import { extractCityIdFromUrl } from "./model/cityUrl";
 import type { BaseCityStats, CityId, DataSet } from "./model/types";
@@ -62,7 +66,8 @@ export default async function bootstrapApp<T extends BaseCityStats>(
   parkingLotLoader.subscribe(viewState);
 
   setCityOnBoundaryClick(viewState, map, cities);
-  setCityByMapPosition(viewState, map, cities, parkingLotLoader);
+  setCityByMapPosition(viewState, map, cities);
+  loadLotsByMapPosition(map, cities, parkingLotLoader);
 
   viewState.initialize();
 

@@ -9,6 +9,9 @@ import type {
 import type { ViewStateManager } from "../state/ViewState";
 import { STYLES } from "./styles";
 
+/** Any further out, a click on a boundary is ignored. */
+const MIN_ZOOM_TO_CLICK_BOUNDARY = 8;
+
 /** Draws every city's boundary on the map, and joins it with the city's stats. */
 export function createCityBoundaries<T extends BaseCityStats>(
   map: LeafletMap,
@@ -42,8 +45,7 @@ export function setCityOnBoundaryClick(
 ): void {
   cities.forEach(({ boundary }, cityId) => {
     boundary.on("click", () => {
-      // Only change cities if zoomed in enough.
-      if (map.getZoom() <= 7) return;
+      if (map.getZoom() < MIN_ZOOM_TO_CLICK_BOUNDARY) return;
       viewState.setValue({ cityId, shouldSnapMap: true });
     });
   });
