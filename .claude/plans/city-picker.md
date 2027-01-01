@@ -6,12 +6,12 @@ The picker uses Choices.js 10.2. Version 11 was tried on 2024-08-31 in #273, and
 the same in its #486 and #487.
 
 **What went wrong**: on staging, the picker had no styles at all. The whole list of cities lay open across the page. The pull
-request had passed because its tests only run the development server. The production build is first tested by the staging
-deploy, after the merge.
+request had passed because its tests only ran the development server. Every pull request now tests the production builds, and
+checks that the list is hidden until the picker is opened.
 
 **Why** isn't certain. 11.0.1 was one day old, and 11.0.2 fixed importing its stylesheets in webpack
 ([#1193](https://github.com/Choices-js/Choices/issues/1193)). But 11.0.1 builds correctly with today's Parcel, so the failure
-can't be reproduced, and PR 1 guards against it whatever the cause was.
+can't be reproduced, but those tests catch it whatever the cause was.
 
 ### 11.2.4, tried in production builds of both apps
 
@@ -30,7 +30,6 @@ districts. Raising the limit alone is worse: the matching is so loose that “CA
 
 ## Decisions
 
-- **Test the production build in every pull request, before the upgrade.** That alone would have stopped #273.
 - **Upgrade and change the search in separate PRs**, so a revert is small.
 - **The reform map follows later**, once this has been in prod for a while.
 - **Search shows every match, with a Fuse.js `threshold` of 0.2.** That finds all 19 cities for “CA” plus Chicago and McAllen, and
@@ -38,21 +37,14 @@ districts. Raising the limit alone is worse: the matching is so loose that “CA
 - *Rejected: writing our own picker, or using a plain `<select>`. Choices.js still has accessibility errors when its list is open,
   in how the list, its groups and its options are marked up. They come from the library.*
 
-## PR 1: Test what we ship
-
-- In `tests.yaml`, build both apps and run `test-dist` for each, in place of their tests on the development server. The tests of
-  `shared` and `scripts` stay as they are. On staging, both builds and both runs take under a minute.
-- Test, in both apps: the list of cities is hidden until the picker is opened. Without styles it isn't, which is what #273 broke.
-- To prove the guard, remove the Choices.js import from `style.scss` on a throwaway commit and see the job fail.
-
-## PR 2: Move to Choices.js 11
+## PR 1: Move to Choices.js 11
 
 - Upgrade to the latest 11.x in `shared`, `primary` and `ct`, and see whether the last two need to list it at all.
 - See whether `_dropdown.scss` still needs the `padding-right` workaround, which #273 removed.
 - Correct the comment in `benchmark.ts`, and check that the benchmark still changes the city.
 - **Don't deploy to prod the same day.** Look at staging first, as Verification says.
 
-## PR 3: Search finds every match
+## PR 2: Search finds every match
 
 - In `dropdown.ts`: `searchResultLimit: -1`, `fuseOptions: { threshold: 0.2 }`, and `label` in `searchFields`. Without `label`, typing
   “Austin, TX” in full finds nothing.
