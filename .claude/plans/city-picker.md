@@ -1,51 +1,22 @@
-# Upgrade the city picker to Choices.js 11
+# Make the city picker's search find every match
 
 ## Context
-
-The picker uses Choices.js 10.2. Version 11 was tried on 2024-08-31 in #273, and reverted the same day in #274. The reform map did
-the same in its #486 and #487.
-
-**What went wrong**: on staging, the picker had no styles at all. The whole list of cities lay open across the page. The pull
-request had passed because its tests only ran the development server. Every pull request now tests the production builds, and
-checks that the list is hidden until the picker is opened.
-
-**Why** isn't certain. 11.0.1 was one day old, and 11.0.2 fixed importing its stylesheets in webpack
-([#1193](https://github.com/Choices-js/Choices/issues/1193)). But 11.0.1 built correctly with Parcel 2, which we used then, so the
-failure can't be reproduced, but those tests catch it whatever the cause was.
-
-### 11.2.4, tried in production builds of both apps
-
-Type checks and both apps' tests pass. At 1280 and 335 pixels wide, the picker keeps its size, fonts and colors. What differs:
-
-- It opens at the current city, instead of at the top of the list.
-- Escape closes it. In 10.2 it didn't, after opening with a click.
-- The `<select>` holds every city, not only the chosen one. A comment in `benchmark.ts` says otherwise.
-- After choosing a city with Enter, then opening the picker again, no city was highlighted. Look at this by hand.
-- One accessibility error is gone: an `aria-` attribute that isn't allowed on the chosen city.
-
-### Search
 
 `searchResultLimit` is 6, with no sign that there are more. “CA” shows 6 of 19 cities, and in Connecticut “Hartford” shows 6 of 9
 districts. Raising the limit alone is worse: the matching is so loose that “CA” then finds 93 cities.
 
+The picker uses Choices.js 11. Version 11.0.1 was reverted in #274, because staging had no styles although the tests passed. The
+tests now cover the production builds, but look at staging after any change to the picker.
+
 ## Decisions
 
-- **Upgrade and change the search in separate PRs**, so a revert is small.
 - **The reform map follows later**, once this has been in prod for a while.
 - **Search shows every match, with a Fuse.js `threshold` of 0.2.** That finds all 19 cities for “CA” plus Chicago and McAllen, and
   9 for “Hartford”. “st louis”, “albequerque” and “milwakee” still find their city. At 0.1, two of those three find nothing.
 - *Rejected: writing our own picker, or using a plain `<select>`. Choices.js still has accessibility errors when its list is open,
   in how the list, its groups and its options are marked up. They come from the library.*
 
-## PR 1: Move to Choices.js 11
-
-- Upgrade to the latest 11.x in `shared`, `primary` and `ct`, and see whether the last two need to list it at all.
-- Remove `choices.js` from the `ignore` list in `.github/dependabot.yml`.
-- See whether `_dropdown.scss` still needs the `padding-right` workaround, which #273 removed.
-- Correct the comment in `benchmark.ts`, and check that the benchmark still changes the city.
-- **Don't deploy to prod the same day.** Look at staging first, as Verification says.
-
-## PR 2: Search finds every match
+## PR 1: Search finds every match
 
 - In `dropdown.ts`: `searchResultLimit: -1`, `fuseOptions: { threshold: 0.2 }`, and `label` in `searchFields`. Without `label`, typing
   “Austin, TX” in full finds nothing.

@@ -16,6 +16,15 @@ function createDropdown(dropdownRequest: DropdownRequest): ChoicesJS {
     shouldSort: false,
   });
   void dropdown.setChoices(convertToChoicesJs(dropdownRequest));
+
+  // Choices.js keeps the search after some ways of closing, and highlights the current city only when it redraws the list.
+  const { element } = dropdown.passedElement;
+  element.addEventListener("hideDropdown", () => dropdown.clearInput());
+  element.addEventListener("showDropdown", () => {
+    const currentCity =
+      dropdown.choiceList.element.querySelector<HTMLElement>(".is-selected");
+    if (currentCity) dropdown._highlightChoice(currentCity);
+  });
   return dropdown;
 }
 

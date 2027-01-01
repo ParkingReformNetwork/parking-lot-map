@@ -7,10 +7,6 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
-    ignore:
-      # Version 11 broke the city picker once. `.claude/plans/city-picker.md` upgrades it with care.
-      - dependency-name: choices.js
-        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     # `/` covers only the workflows, so each of our own actions that uses a pinned action is listed too.

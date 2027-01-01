@@ -8,13 +8,6 @@
   margin-bottom: 0;
 }
 
-.choices__list--dropdown .choices__item--selectable,
-.choices__list[aria-expanded] .choices__item--selectable {
-  // Choices.js sets this to 100px to account for itemSelectText. But we disable that,
-  // so we want to use the normal padding it would otherwise use.
-  padding-right: spacing.$element-gap;
-}
-
 .choices[data-type*="select-one"] {
   .choices__inner {
     color: colors.$black;
