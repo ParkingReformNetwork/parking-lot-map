@@ -3,7 +3,7 @@ import {
   indexCity,
   type SearchableCity,
   searchCities,
-} from "../src/js/city-ui/citySearch";
+} from "../src/js/header/city-picker/citySearch";
 import { parseCityId } from "../src/js/model/cityId";
 
 const STATES: Record<string, string> = {

@@ -1,7 +1,7 @@
 // This build leaves out the fuzzy search of Choices.js, since `citySearch.ts` replaces it.
 import ChoicesJS from "choices.js/search-prefix";
-import { parseCityId } from "../model/cityId";
-import type { ViewStateManager } from "../state/ViewState";
+import { parseCityId } from "../../model/cityId";
+import type { ViewStateManager } from "../../state/ViewState";
 import {
   type CityPickerContents,
   convertToChoicesJs,

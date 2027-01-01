@@ -12,7 +12,7 @@ import { STYLES } from "./styles";
 /**
  * Load the cities from GeoJson and associate each city with its layer and scorecard entry.
  */
-export function createCitiesLayer<T extends BaseCityStats>(
+export function createCityBoundaries<T extends BaseCityStats>(
   map: LeafletMap,
   cityBoundaries: CityBoundaries,
   cityStatsData: CityStatsCollection<T>,
@@ -20,7 +20,7 @@ export function createCitiesLayer<T extends BaseCityStats>(
   const cityEntries: CityEntryCollection<T> = {};
   const boundaries = new GeoJSON(cityBoundaries, {
     style() {
-      return STYLES.cities;
+      return STYLES.cityBoundaries;
     },
     onEachFeature(feature, layer: Polygon) {
       const cityId = parseCityId(feature.properties.id as string);

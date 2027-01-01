@@ -44,7 +44,7 @@ $header-height: calc(
   // too much screen real estate, and it's not very useful to see
   // the map in full-screen vs iframe if you're on such a small screen.
   //
-  // iframe.ts also disables the icon when the site is not in an iframe.
+  // fullScreen.ts also disables the icon when the site is not in an iframe.
   display: none;
   @include breakpoints.gte-xs {
     display: inline-flex;

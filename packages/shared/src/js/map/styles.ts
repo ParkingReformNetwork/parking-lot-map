@@ -1,5 +1,5 @@
 export const STYLES = {
-  cities: {
+  cityBoundaries: {
     fillColor: "#c84041",
     color: "#c84041",
     weight: 4,
