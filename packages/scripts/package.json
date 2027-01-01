@@ -13,9 +13,9 @@
     "@prn-parking-lots/shared": "workspace:*"
   },
   "devDependencies": {
-    "@playwright/test": "^1.61.1",
+    "@playwright/test": "^1.66.1",
     "@prn-parking-lots/ct": "workspace:*",
     "@prn-parking-lots/primary": "workspace:*",
-    "tsx": "^4.19.2"
+    "tsx": "^4.23.18"
   }
 }
