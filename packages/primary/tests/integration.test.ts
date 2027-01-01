@@ -37,6 +37,12 @@ test("the picker highlights the current city every time it opens", async ({
   await loadMap(page);
   const highlighted = page.locator(".choices__item--choice.is-highlighted");
   await page.click(".choices");
+  // The closed picker already highlights the city, and a key pressed before it finishes opening is undone. Only an
+  // open picker sets this attribute.
+  await expect(page.locator(".choices__input--cloned")).toHaveAttribute(
+    "aria-activedescendant",
+    /./,
+  );
   await expect(highlighted).toHaveText("Atlanta, GA");
   // With the keyboard, since the mouse highlights whatever is under it.
   await page.keyboard.press("ArrowDown");
