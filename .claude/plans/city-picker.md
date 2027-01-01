@@ -15,7 +15,7 @@ can't be reproduced, and PR 1 guards against it whatever the cause was.
 
 ### 11.2.4, tried in production builds of both apps
 
-Type checks and both apps' tests pass, apart from the unrelated popup test that `repo-upkeep.md` fixes. At 1280 and 335 pixels
+Type checks and both apps' tests pass, apart from the unrelated popup test that `repo-upkeep.md` removes. At 1280 and 335 pixels
 wide, the picker keeps its size, fonts and colors. What differs:
 
 - It opens at the current city, instead of at the top of the list.
