@@ -1,4 +1,4 @@
-import type { LeafletMap, Polygon } from "leaflet";
+import type { LatLng, LeafletMap, Polygon } from "leaflet";
 import { getCity } from "../model/cityId";
 import type { BaseCityStats, City, CityId } from "../model/types";
 import type { ViewStateManager } from "../state/ViewState";
@@ -35,38 +35,61 @@ export function subscribeSnapToCity(
   });
 }
 
-/**
- * Change the city to whatever is in the center of the map.
- *
- * Regardless of if the city is chosen, ensure its parking lots are loaded when in view and large enough to see. The
- * chosen city's are loaded at any zoom, by `ParkingLotLoader.subscribe()`.
- */
+interface CityCenter {
+  cityId: CityId;
+  center: LatLng;
+}
+
+function findCitiesInView(
+  map: LeafletMap,
+  cities: ReadonlyMap<CityId, City<BaseCityStats>>,
+): CityCenter[] {
+  const view = map.getBounds();
+  return [...cities]
+    .map(([cityId, { boundary }]) => ({ cityId, bounds: boundary.getBounds() }))
+    .filter(({ bounds }) => view.intersects(bounds))
+    .map(({ cityId, bounds }) => ({ cityId, center: bounds.getCenter() }));
+}
+
+/** Returns the city closest to `center`, or `null` if there are no cities. */
+export function findCentralCity(
+  center: LatLng,
+  cities: CityCenter[],
+): CityId | null {
+  const distances = cities.map((city) => center.distanceTo(city.center));
+  const closest = cities[distances.indexOf(Math.min(...distances))];
+  return closest?.cityId ?? null;
+}
+
+/** Change the city to whatever is in the center of the map. */
 export function setCityByMapPosition(
   viewState: ViewStateManager,
+  map: LeafletMap,
+  cities: ReadonlyMap<CityId, City<BaseCityStats>>,
+): void {
+  map.on("moveend", () => {
+    const cityId = findCentralCity(
+      map.getBounds().getCenter(),
+      findCitiesInView(map, cities),
+    );
+    if (cityId) viewState.setValue({ cityId, shouldSnapMap: false });
+  });
+}
+
+/**
+ * Load the parking lots of every city in view, chosen or not, once they are large enough to see.
+ *
+ * The chosen city's are loaded at any zoom, by `ParkingLotLoader.subscribe()`.
+ */
+export function loadLotsByMapPosition(
   map: LeafletMap,
   cities: ReadonlyMap<CityId, City<BaseCityStats>>,
   parkingLotLoader: ParkingLotLoader,
 ): void {
   map.on("moveend", () => {
-    const shouldLoadLots = map.getZoom() >= MIN_ZOOM_TO_LOAD_LOTS;
-    let centralCityDistance: number | null = null;
-    let centralCity: CityId | null = null;
-    cities.forEach(({ boundary }, cityId) => {
-      const bounds = boundary.getBounds();
-      if (!map.getBounds().intersects(bounds)) return;
-      if (shouldLoadLots) void parkingLotLoader.load(cityId);
-
-      const distance = map
-        .getBounds()
-        .getCenter()
-        .distanceTo(bounds.getCenter());
-      if (!centralCityDistance || distance < centralCityDistance) {
-        centralCityDistance = distance;
-        centralCity = cityId;
-      }
+    if (map.getZoom() < MIN_ZOOM_TO_LOAD_LOTS) return;
+    findCitiesInView(map, cities).forEach(({ cityId }) => {
+      void parkingLotLoader.load(cityId);
     });
-    if (centralCity) {
-      viewState.setValue({ cityId: centralCity, shouldSnapMap: false });
-    }
   });
 }
