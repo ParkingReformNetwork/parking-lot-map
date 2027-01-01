@@ -1,71 +1,114 @@
-# AGENTS.md
+<!--
+Claude Code loads this file into every session, through CLAUDE.md. Keep it to what every task
+needs, under about 200 lines: guidance for one part of the repo goes in `.claude/rules/` with a
+`paths:` glob, which loads only when a matching file is opened, and a procedure goes in a skill.
+Run `/doctor prompt-audit` now and then for instructions that have gone stale.
+-->
 
-## Project Overview
+# Agent guide
 
-This is the **Parking Lot Map**, an interactive web application for the Parking Reform Network. Using Leaflet, it displays downtowns with overlays of parking. The map shows one city at a time, including a permanent scorecard.
+The Parking Lot Map for the Parking Reform Network: a Leaflet map that shows how much of a downtown
+is parking, one city at a time, with a score card.
 
-## Tech Stack
+**The code is the source of truth.** When a doc disagrees with the code, the code wins and the doc
+is a bug to fix. Commands are defined in each `package.json`, and the [README](README.md) says when
+to use them.
 
-- **No frameworks** — vanilla TypeScript for simplicity (not React, Svelte, or Vue)
-- **Bundler**: Vite, with its config and our small plugins in packages/shared/viteConfig.ts
-- **Language**: TypeScript (strict)
-- **Styling**: Sass with theme folder
-- **UI components**: Leaflet, Choices.js
-- **State management**: Reactive stream with custom `Observable` class in packages/shared/src/js/state/Observable.ts
-- **Data**: GeoJSON files stored in packages/primary/data and packages/ct/data
-- **Testing**: Playwright
-- **Code quality**: Biome, TypeScript compiler
+## Where code goes
 
-## Key Files & Directories
+- `packages/shared/` is the map that both apps are made of: TypeScript, Sass and HTML.
+- `packages/primary/` is the map at https://parkingreform.org/parking-lot-map/, and `packages/ct/`
+  the Connecticut one at https://parkingreform.org/ct-parking-lots/. Each holds its city data and
+  what differs from the other, such as its score card.
+- `packages/scripts/` adds and updates city data.
 
-The repository is organized as a monorepo:
+## Design constraints
 
-- `packages/shared/`: the core functionality for the map
-- `packages/primary/`: the map at https://parkingreform.org/parking-lot-map/
-- `packages/ct/`: the map at https://parkingreform.org/ct-parking-lots/ (CT == Connecticut)
-- `packages/scripts/`: scripts to help with adding and updatings data
+- **No frameworks.** It is vanilla TypeScript, with Leaflet and Choices.js. State is held in our own
+  `Observable`, and the README shows how its parts connect.
+- **Loading has to be fast.** Think about what a visitor downloads, and when: cache it, or load it
+  lazily.
+- **The map is often embedded in an iframe**, as small as 335×600.
+- **Ask before adding a dependency**, including a dev dependency. Prefer the standard library, then
+  first-party code when it is simple to write.
+- **City data is large.** Search the GeoJSON with `grep` or `jq` rather than read a file whole. The
+  README says which script writes each file.
 
-Some particularly important folders and files:
+## How we write code
 
-- `packages/shared/src/css/`: stylesheets (Sass)
+Context beats dogma: sometimes DRY is right, sometimes WET. Beyond that, the defaults we want
+differ from an agent's defaults:
 
-* `packages/shared/src/js/bootstrap.ts` — App initialization
-* `packages/shared/src/js/layout/` — UI components (icons, popups, headers, the map)
-* `packages/shared/src/js/map-layers/` — Loading the city overlays
-* `packages/shared/src/js/model/` — The core data types
-* `packages/shared/src/js/state/` — State management and the Observable type
-* `packages/shared/src/js/city-ui/` — The Choices.js dropdown and the scorecard
+- **Solve it the simplest way.** Future needs are hard to predict; simple code is the easiest
+  to refactor, so no premature generalization.
+- **Keep the abstraction level a reader can hold**, about seven things at once: helper
+  functions, whitespace, data structures.
+- **Immutable by default**, and `map`/`filter`/`reduce` over an unconstrained `for` loop when
+  they read better.
+- **Make illegal states unrepresentable**: algebraic data types and `pkg: "primary" | "ct"`,
+  not `pkg: string`.
+- **Composition over inheritance; classes are often overkill**, and keep class-level state
+  minimal.
+- **Early returns**, so the main logic is not nested. **Extract pure functions** from impure
+  ones; they are what tests reach easily.
+- **Use `async`/`await`**, not promise chains.
+- **Don't bind a local that only renames** something already named; inline the access instead. A
+  local that names a computed value, or adds meaning, is fine.
+- **Add tests with new behaviour, and test each rule once.** Before you plan or write a test, read
+  `.claude/rules/tests.md`.
 
-## Development Workflow
+### Comments and docs
 
-### Code quality
+Our worry is not too few docs; it is docs that quietly stop being true. Prefer self-documenting code:
+a good name beats a comment explaining a bad one. Write the comment the code cannot say, such as a
+browser quirk or a subtle edge case, and give it the room it needs. If a reader could recover the fact
+from the code, the types or the test name, leave it out.
 
-- **Format code**: `pnpm fmt`
-- **Fix issues**: `pnpm fix` — Auto-fix linting and format issues
-- **Lint**: `pnpm lint` — Biome + format checks
-- **Type check**: `pnpm check`
-- **Test**: `pnpm test` — Playwright tests (see Testing section below for concurrency caveats)
+- **Put it on the thing it explains**: the line, or the file header when it holds across the file.
+- **Say it once, and briefly.** Name the file that holds a fact, rather than repeat its file tree or
+  config values. If a refactor that changes no behaviour would force a doc edit, the doc describes
+  mechanism: fix the doc.
+- **Record rejected alternatives as one-liners** (`*Rejected: X because Y.*`), but only when someone
+  is likely to relitigate the decision. **Mark anything unresolved `**Open:**`** so it is greppable.
+- **The README covers what someone runs**, not how the build is wired.
 
-All PRs require passing lint, type checks, and tests.
+## Verifying a change
 
-### Testing
+Run `pnpm lint && pnpm check && pnpm test` before saying a change works, however narrow the change.
+While iterating, run one package's tests matching a file name with `pnpm -F primary test scorecard`.
 
-- Playwright tests start the server, on port 1234. It fails to start if something else uses that port.
-- Note that packages/primary/tests has more tests than packages/ct/tests because we don't want to duplicate tests for the common functionality.
-- The `primary` and `ct` packages both serve on the same port, so their tests can't run concurrently. Either run the top-level `pnpm test` (which forces `--workspace-concurrency 1`), or scope to one package at a time with `pnpm -F <pkg> test`. Don't run `npx playwright test` or `pnpm -r test` directly across the whole workspace, since that allows both packages to run at once.
-- `pnpm test` runs the development server, but CI tests the production builds, which can behave differently. So check a change to styles or dependencies on a production build too: `pnpm -F primary build`, then `pnpm -F primary test-dist`, and the same for `ct`. Look at the page as well, with `pnpm -F primary serve-dist`.
+- **`primary` and `ct` serve on the same port**, so their tests can't run at once. `pnpm test` runs
+  one package at a time; `pnpm -r test` and `npx playwright test` at the root don't.
+- **Tests reuse whatever server is on port 1234**, even another worktree's, and then test its code.
+  Check with `lsof -i :1234` before you trust a run.
+- **A change to styles, dependencies or the build** also needs a production build, which can behave
+  differently, and is what CI tests: `pnpm -F primary build`, then `pnpm -F primary test-dist`, and
+  the same for `ct`.
+- **A change to what a visitor sees** needs a look at the page, on a computer and at 335×600.
 
-### Plans
+A change that typechecks but has not been run is not verified. Report what you actually ran; if
+something is failing or you skipped a step, say so. A test that fails and then passes unchanged
+is a flake: name it in your report, but don't stop to fix it unless asked.
 
-- `.claude/plans/` holds one plan per multi-step change that isn't finished, named for its feature. `ls` it before starting a change, and read a plan only when its name covers the work. Where the code has moved on from a plan, the code wins.
-- A PR that does a step of a plan also updates the plan. Run `/plan-advance` before opening it.
+## Plans and PRs
 
-## Styling
-
-- Sass stylesheets in `packages/shared/src/css/`
-- Use Sass variables and mixins from the theme
-- Keep media queries organized for mobile-first design
-
-## Performance matters
-
-The app has to be careful to have a fast user experience. When relevant, we should think about things like caching and lazy loading.
+- **`.claude/plans/` holds a plan per multi-step change in flight**, named for its feature. `ls` it
+  before starting a change, and read a plan only when its name covers what you were asked to do. A
+  plan is where the work was headed, not a spec: where the code has since moved on, the code wins, so
+  say so rather than follow the plan into a design it already abandoned. Improve on its design where
+  you see a better way, and say in the PR what you changed.
+- **A PR that does a step of a plan also updates the plan.** Run `/plan-advance` before you open the
+  PR, without being asked.
+- **Keep PRs as small and focused as feasible**, for review and for `git bisect`. We squash-merge, so
+  a PR can have as many commits as you want. Use "prefactor" PRs that refactor in anticipation of a
+  feature without adding it yet.
+- **Keep PR descriptions concise, and fit them to the change.** There is no template: a small fix may
+  need only its title, and a complex change may need a longer explanation. Say why, and what the
+  reviewer has to know or do. Leave out what the diff shows, including that a plan was updated, and
+  don't say that the usual checks passed, since CI runs them. Mention testing only when it tells the
+  reviewer something more.
+- **Before committing, read `git status` and the diff** for secrets and absolute home paths. This
+  repo is public.
+- **Merging to `main` deploys to staging.** Merging and deploying to production are a maintainer's.
+- **Don't touch CI, the deploys, or the guardrails in `.claude/settings.json`**, unless that is the
+  task.

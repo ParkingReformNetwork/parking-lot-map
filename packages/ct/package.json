@@ -6,7 +6,7 @@
     "test": "playwright test",
     "start": "vite",
     "build": "vite build",
-    "serve-dist": "cd dist; http-server",
+    "serve-dist": "cd dist; http-server --gzip --brotli",
     "test-dist": "PORT=8080 playwright test"
   },
   "dependencies": {

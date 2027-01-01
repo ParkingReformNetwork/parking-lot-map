@@ -1,7 +1,5 @@
 # Catch mistakes when city data is updated
 
-#370, which formats the GeoJSON, is open and touches the same scripts. Land or close it first.
-
 ## Context
 
 Most changes to this repo are city data, made with `packages/scripts`. The map has no other check on that data than its tests.

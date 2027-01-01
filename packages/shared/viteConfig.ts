@@ -78,24 +78,29 @@ function precompress(): Plugin {
     name: "precompress",
     apply: "build",
     enforce: "post",
-    async generateBundle(_options, bundle) {
-      const files = Object.values(bundle).filter(({ fileName }) =>
-        /\.(html|css|js|svg|map)$/.test(fileName),
-      );
-      await Promise.all(
-        files.flatMap((file) => {
-          const content = Buffer.from(
-            file.type === "chunk" ? file.code : file.source,
-          );
-          return formats.map(async ({ extension, compress }) => {
-            this.emitFile({
-              type: "asset",
-              fileName: `${file.fileName}.${extension}`,
-              source: await compress(content),
+    generateBundle: {
+      // Vite fills in the placeholders of the lazy imports in its own `generateBundle`. Any earlier, and the compressed
+      // script would have the placeholders, so no parking lots would load.
+      order: "post",
+      async handler(_options, bundle) {
+        const files = Object.values(bundle).filter(({ fileName }) =>
+          /\.(html|css|js|svg|map)$/.test(fileName),
+        );
+        await Promise.all(
+          files.flatMap((file) => {
+            const content = Buffer.from(
+              file.type === "chunk" ? file.code : file.source,
+            );
+            return formats.map(async ({ extension, compress }) => {
+              this.emitFile({
+                type: "asset",
+                fileName: `${file.fileName}.${extension}`,
+                source: await compress(content),
+              });
             });
-          });
-        }),
-      );
+          }),
+        );
+      },
     },
   };
 }

@@ -15,7 +15,7 @@ async function main(): Promise<void> {
   );
 
   console.log(
-    "File updated! Now, run 'pnpm fmt'. Then, " +
+    "File updated! Now, " +
       `start the server with 'pnpm -F ${pkg} start' and ` +
       "see if the site is what you expect.",
   );
