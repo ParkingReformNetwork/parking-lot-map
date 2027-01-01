@@ -36,7 +36,7 @@ The repo gets little active development, so upkeep has to be cheap: few pull req
 - All three workflows get `permissions: contents: read`.
 - The staging deploy gets a `concurrency` group, so two quick merges can't copy files over each other.
 
-## PR 3: Set up the repo for Claude Code
+## PR 3 (done): Set up the repo for Claude Code
 
 - `.claude/settings.json`: allow the commands that only read or check. Deny `gh pr merge`, and `gh workflow run`, which is how prod is
   deployed.
