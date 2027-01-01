@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 import { chooseCity } from "@prn-parking-lots/shared/tests/mapUtils.ts";
 
-test("the full-screen link in an iframe opens the current city", async ({
+test("the full-screen link in an iframe opens the current city, if it has room", async ({
   page,
   baseURL,
 }) => {
@@ -17,4 +17,10 @@ test("the full-screen link in an iframe opens the current city", async ({
   const link = map.getByRole("link", { name: "view fullscreen" });
   await expect(link).toBeVisible();
   await expect(link).toHaveAttribute("href", `${baseURL}/#city=anchorage-ak`);
+
+  // The smallest embed that we support.
+  await page.locator("iframe").evaluate((iframe) => {
+    iframe.setAttribute("width", "335");
+  });
+  await expect(link).toBeHidden();
 });

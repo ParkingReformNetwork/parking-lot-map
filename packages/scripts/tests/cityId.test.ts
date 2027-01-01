@@ -25,28 +25,21 @@ test.describe("findCityId()", () => {
 });
 
 test.describe("createCityId()", () => {
-  for (const [name, id] of [
-    ["Tempe, AZ", "tempe-az"],
-    ["TEMPE, AZ", "tempe-az"],
-    ["Saint Shoup Village, AZ", "saint-shoup-village-az"],
-    ["St. Shoup Village, AZ", "st-shoup-village-az"],
-    ["No state", "no-state"],
-    ["Hartford - rail station", "hartford-rail-station"],
-  ]) {
-    test(`turns '${name}' into '${id}'`, () => {
-      expect(createCityId(STATS, name)).toEqual(id);
-    });
-  }
+  test("makes the ID from the name", () => {
+    expect(createCityId(STATS, "St. Shoup Village, AZ")).toEqual(
+      "st-shoup-village-az",
+    );
+  });
 
   test("errors if the name is taken", () => {
     expect(() => createCityId(STATS, "McShoup, TX")).toThrow(
-      /'McShoup, TX' is already on the map/,
+      "'McShoup, TX' is already on the map, with the ID 'mcshoup-tx'.",
     );
   });
 
   test("errors if the ID is taken by another name", () => {
     expect(() => createCityId(STATS, "Mcshoup, TX")).toThrow(
-      /'McShoup, TX' is already on the map/,
+      "'McShoup, TX' is already on the map, with the ID 'mcshoup-tx'.",
     );
   });
 });

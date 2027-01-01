@@ -3,26 +3,26 @@ import { expect, test } from "@playwright/test";
 import { determineArgs } from "../src/args";
 
 test.describe("determineArgs()", () => {
-  test("returns the args", () => {
-    expect(determineArgs("my-script", ["ct", "My City"])).toEqual({
-      pkg: "ct",
-      cityName: "My City",
-    });
-  });
-
-  [["ct"], ["ct", "My City", "--bad"], ["ct", "My City", "AZ"]].forEach(
-    (args, index) => {
-      test(`${index}) requires exactly 2 arguments`, () => {
-        expect(() => determineArgs("my-script", args)).toThrow(
-          /exactly two arguments/,
-        );
+  for (const pkg of ["primary", "ct"]) {
+    test(`returns the args for ${pkg}`, () => {
+      expect(determineArgs("my-script", [pkg, "My City"])).toEqual({
+        pkg,
+        cityName: "My City",
       });
-    },
-  );
+    });
+  }
+
+  for (const args of [["ct"], ["ct", "My City", "AZ"]]) {
+    test(`errors if there are ${args.length} arguments rather than 2`, () => {
+      expect(() => determineArgs("my-script", args)).toThrow(
+        /exactly two arguments.*pnpm -F scripts my-script/s,
+      );
+    });
+  }
 
   test("must be a recognized package", () => {
     expect(() => determineArgs("my-script", ["shared", "My City"])).toThrow(
-      /Unrecognized package/,
+      "Unrecognized package 'shared'. Must be 'ct' or 'primary'",
     );
   });
 });

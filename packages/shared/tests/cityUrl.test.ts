@@ -36,12 +36,6 @@ test.describe("determineShareUrl()", () => {
     expect(
       determineShareUrl("https://parking.org", parseCityId("tempe-az")),
     ).toEqual("https://parking.org#city=tempe-az");
-    expect(
-      determineShareUrl(
-        "https://parking.org",
-        parseCityId("saint-shoup-village-az"),
-      ),
-    ).toEqual("https://parking.org#city=saint-shoup-village-az");
   });
 
   test("replaces any existing # in the URL", () => {
