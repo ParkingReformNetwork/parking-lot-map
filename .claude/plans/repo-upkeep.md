@@ -1,16 +1,13 @@
 # Keep the repo healthy with little work
 
-**Order**: PRs 1, 2 and 3 in parallel, then PR 4.
-
 ## Context
 
 The repo gets little active development, so upkeep has to be cheap: few pull requests, and tests that can be trusted when one comes.
 
 - **Nothing updates the dependencies.** `pnpm audit` lists 16 advisories, all in build and test tools. What ships to visitors
   has none.
-- **The deploys run two actions from a branch.** `appleboy/scp-action@master` and `appleboy/ssh-action@master` get the server's SSH key,
-  so anyone who can push to either branch could take it.
-- **An agent here starts with little.** `AGENTS.md` is all there is. Permissions live in one person's `settings.local.json`.
+- **Dependabot's security updates are on, but fail.** They report `security_update_not_possible` for most of the open alerts, which are
+  in packages that ours pull in, such as `follow-redirects` and `browserslist`.
 
 ## Decisions
 
@@ -18,8 +15,7 @@ The repo gets little active development, so upkeep has to be cheap: few pull req
   be most of this repo's activity.*
 - **`posthtml` stays on 0.16.** Version 1 breaks the build, since Parcel 2.16 needs `^0.16.5`. Dependabot ignores its major versions.
 - **Choices.js isn't part of this.** `city-picker.md` upgrades it with care.
-- **Third-party actions are pinned to a commit**, with the version in a comment, which Dependabot keeps current. GitHub's own stay on
-  their major version.
+- **Every action is pinned to a commit**, GitHub's own included, with the version in a comment, which Dependabot keeps current.
 - *Rejected: caching dependencies in CI, because installing them takes about 5 seconds.*
 
 ## PR 1: Take the pending updates
@@ -28,32 +24,21 @@ The repo gets little active development, so upkeep has to be cheap: few pull req
   7.1, Biome 2.6 and Playwright 1.66.
 - Biome 2.6 reports four errors: the formatting of `pnpm-workspace.yaml`, `header.html` and `icon-sprite.html`, and a floating promise in
   `ParkingLotLoader.ts`. It also wants its own version in `$schema`.
+- Refresh the lockfile's indirect packages too, since that is where the open alerts are. Check what is left with `pnpm audit`.
+- `actions/setup-node` from 6.5.0 to 7, in `.github/actions/setup`.
 
-## PR 2 (done): Lock down the deploys
-
-- Pin both `appleboy` actions to their latest releases, `scp-action` 1.0.0 and `ssh-action` 1.2.5. `master` is ahead of both, but with
-  nothing the deploys need.
-- All three workflows get `permissions: contents: read`.
-- The staging deploy gets a `concurrency` group, so two quick merges can't copy files over each other.
-
-## PR 3 (done): Set up the repo for Claude Code
-
-- `.claude/settings.json`: allow the commands that only read or check. Deny `gh pr merge`, and `gh workflow run`, which is how prod is
-  deployed.
-- A hook that formats each edited file with Biome.
-- `.claude/rules/plans.md`, `/plan-adopt` and `/plan-advance`, brought over from my
-  `anki-language-card-helper` repo, which these plans are modeled on.
-- `AGENTS.md` says what `.claude/plans/` is for, and to check a change to styles or dependencies on a production build.
-
-## PR 4: Turn on Dependabot
+## PR 2: Turn on Dependabot
 
 - `.github/dependabot.yml` for npm and GitHub Actions, as Decisions describes. It comes last, so that it opens with nothing to do.
+- For GitHub Actions, list both `/` and `/.github/actions/setup` under `directories`. `/` covers only the workflows, so the `setup-node`
+  pin would otherwise never be updated.
 
 ## For me to do in GitHub's settings
 
-Each is off today: Dependabot alerts, Dependabot security updates, secret scanning, and push protection.
+- Turn on push protection, the one security setting still off.
+- Under Actions > General, require actions to be pinned to a full-length commit SHA, so that an unpinned one can't come back.
 
 ## Verification
 
 - `pnpm lint && pnpm check && pnpm test`.
-- PR 2: watch the next deploy to staging, then one to prod, and open both maps.
+- The next deploy to prod is the first with a pinned `ssh-action`. Watch it, and open both maps.

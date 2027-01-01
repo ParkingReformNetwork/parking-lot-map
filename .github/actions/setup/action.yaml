@@ -1,0 +1,19 @@
+name: Set up
+description: Install Node.js, the dependencies, and the browser that the tests use. Check out the code first.
+runs:
+  using: composite
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+      with:
+        node-version: 26
+
+    - name: Install dependencies
+      shell: bash
+      run: |
+        corepack enable
+        pnpm install
+
+    - name: Install playwright
+      shell: bash
+      run: pnpm exec playwright install --with-deps chromium
