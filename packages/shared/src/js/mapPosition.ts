@@ -5,10 +5,10 @@ import type { BaseCityStats, CityEntryCollection, CityId } from "./model/types";
 import type { ViewStateManager } from "./state/ViewState";
 
 /**
- * Zoomed out further than this, a downtown is so small that its boundary line covers most of its parking lots, while
- * enough cities are in view to download most of the data, above all in Connecticut.
+ * The furthest out that parking lots can be seen. Any further, even the largest downtown is so small that its boundary
+ * line covers all of them.
  */
-const MIN_ZOOM_TO_LOAD_LOTS = 11;
+const MIN_ZOOM_TO_LOAD_LOTS = 9;
 
 /**
  * Centers view to city, but translated down to account for the top UI elements.

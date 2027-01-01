@@ -277,16 +277,16 @@ test("map only loads parking lots that are in view and large enough to see", asy
   const isRequested = (cityId: string) =>
     requestedUrls.some((url) => url.includes(cityId));
 
-  await loadMap(page, "#city=santa-ana-ca");
+  await loadMap(page, "#city=columbus-oh");
 
-  // Anaheim and San Bernardino are both in view, but too small.
-  await setZoom(page, 10);
-  expect(isRequested("anaheim-ca")).toBe(false);
+  // Dayton and Cincinnati are both in view, but too small.
+  await setZoom(page, 8);
+  expect(isRequested("dayton-oh")).toBe(false);
 
-  // Now only Anaheim is in view. Once its lots arrive, any request for San Bernardino would have been seen, including
+  // Now only Dayton is in view. Once its lots arrive, any request for Cincinnati would have been seen, including
   // one from the zoom before.
-  const anaheimResponse = page.waitForResponse(/anaheim-ca/);
-  await setZoom(page, 11);
-  await anaheimResponse;
-  expect(isRequested("san-bernardino-ca")).toBe(false);
+  const daytonResponse = page.waitForResponse(/dayton-oh/);
+  await setZoom(page, 9);
+  await daytonResponse;
+  expect(isRequested("cincinnati-oh")).toBe(false);
 });
