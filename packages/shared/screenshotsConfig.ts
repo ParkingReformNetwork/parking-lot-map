@@ -12,7 +12,8 @@ export default function screenshotsConfig(): PlaywrightTestConfig {
     expect: {
       // A busy computer can take longer than the default 5 seconds to draw the page twice.
       timeout: 20_000,
-      // Exact, since any tolerance lets a small change through, and the images drift from the app.
+      // No tolerance, since it lets a small change through, and the images drift from the app. Playwright still ignores a
+      // pixel that looks like the smoothed edge of text or a line, which nobody can see.
       toHaveScreenshot: { threshold: 0, maxDiffPixels: 0 },
     },
     use: {
