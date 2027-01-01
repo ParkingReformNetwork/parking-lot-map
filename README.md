@@ -48,7 +48,7 @@ You must first install the project's dependencies before running any of the belo
 
 Then open http://127.0.0.1:1234 in a browser. Hit `CTRL-C` to stop the server.
 
-When the server is running, you can make any changes you want to the project. Reload the page in the browser to see those changes. (You may need to force reload, e.g. hold the shift key while reloading on macOS.)
+When the server is running, you can make any changes you want to the project. The page in the browser updates when you save a file.
 
 ## Run tests
 
