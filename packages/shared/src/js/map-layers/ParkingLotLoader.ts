@@ -71,7 +71,7 @@ export default class ParkingLotLoader {
           );
         });
       this.loadingPromises.set(cityId, loadPromise);
-      loadPromise.finally(() => {
+      void loadPromise.finally(() => {
         this.loadingPromises.delete(cityId);
       });
     }

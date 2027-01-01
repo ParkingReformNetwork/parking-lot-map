@@ -15,7 +15,7 @@ function createDropdown(dropdownRequest: DropdownRequest): ChoicesJS {
     // We already sort entries in the JSON file.
     shouldSort: false,
   });
-  dropdown.setChoices(convertToChoicesJs(dropdownRequest));
+  void dropdown.setChoices(convertToChoicesJs(dropdownRequest));
   return dropdown;
 }
 
