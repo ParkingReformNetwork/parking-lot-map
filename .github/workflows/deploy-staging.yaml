@@ -2,6 +2,13 @@ name: Deploy to staging
 on:
   push:
     branches: [main]
+permissions:
+  contents: read
+# Two quick merges would otherwise copy files over each other. A running deploy finishes
+# first, since stopping it could leave the server with half the files.
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
 jobs:
   deploy_staging:
     if: github.repository_owner == 'ParkingReformNetwork'
@@ -39,7 +46,7 @@ jobs:
           tar -czf ../../../dist_contents__ct.tar.gz *
 
       - name: Copy 'primary' to server
-        uses: appleboy/scp-action@master
+        uses: appleboy/scp-action@ff85246acaad7bdce478db94a363cd2bf7c90345 # v1.0.0
         with:
           host: ${{ secrets.PRN_FTP_HOST }}
           username: ${{ secrets.PRN_SERVER_USERNAME }}
@@ -47,7 +54,7 @@ jobs:
           source: dist_contents__primary.tar.gz
           target: /var/www/${{ secrets.PRN_SERVER_HOST }}/plm-staging
       - name: Copy 'ct' to server
-        uses: appleboy/scp-action@master
+        uses: appleboy/scp-action@ff85246acaad7bdce478db94a363cd2bf7c90345 # v1.0.0
         with:
           host: ${{ secrets.PRN_FTP_HOST }}
           username: ${{ secrets.PRN_SERVER_USERNAME }}
@@ -56,7 +63,7 @@ jobs:
           target: /var/www/${{ secrets.PRN_SERVER_HOST }}/ct-parking-lots-staging
 
       - name: Extract on server
-        uses: appleboy/ssh-action@master
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
         with:
           host: ${{ secrets.PRN_FTP_HOST }}
           username: ${{ secrets.PRN_SERVER_USERNAME }}
