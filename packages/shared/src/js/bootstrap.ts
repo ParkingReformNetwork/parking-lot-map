@@ -5,7 +5,6 @@ import subscribeScorecard, {
 } from "./city-ui/scorecard";
 
 import initAbout from "./layout/about";
-import initFundraisingPopup from "./layout/fundraisingPopup";
 import maybeDisableFullScreenIcon from "./layout/iframe";
 import { createMap } from "./layout/map";
 import subscribeShareLink from "./layout/share";
@@ -34,7 +33,6 @@ export default async function bootstrapApp<T extends BaseCityStats>(
 ): Promise<void> {
   maybeDisableFullScreenIcon();
   initAbout();
-  initFundraisingPopup();
 
   const map = createMap();
   exposeTestHooks(map);
