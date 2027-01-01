@@ -14,11 +14,11 @@
     "@prn-parking-lots/shared": "workspace:*"
   },
   "devDependencies": {
-    "@biomejs/js-api": "6.0.0",
-    "@biomejs/wasm-nodejs": "2.5.2",
-    "@playwright/test": "^1.61.1",
+    "@biomejs/js-api": "^6.1.0",
+    "@biomejs/wasm-nodejs": "^2.6.12",
+    "@playwright/test": "^1.66.1",
     "@prn-parking-lots/ct": "workspace:*",
     "@prn-parking-lots/primary": "workspace:*",
-    "tsx": "^4.19.2"
+    "tsx": "^4.23.18"
   }
 }

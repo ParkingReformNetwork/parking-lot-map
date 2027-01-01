@@ -53,6 +53,12 @@ All PRs require passing lint, type checks, and tests.
 - Playwright tests start the server. If there are issues starting the server, try `rm -rf .parcel-cache` and retry
 - Note that packages/primary/tests has more tests than packages/ct/tests because we don't want to duplicate tests for the common functionality.
 - The `primary` and `ct` packages both serve on the same port, so their tests can't run concurrently. Either run the top-level `pnpm test` (which forces `--workspace-concurrency 1`), or scope to one package at a time with `pnpm -F <pkg> test`. Don't run `npx playwright test` or `pnpm -r test` directly across the whole workspace, since that allows both packages to run at once.
+- `pnpm test` runs the development server, but CI tests the production builds, which can behave differently. So check a change to styles or dependencies on a production build too: `pnpm -F primary build`, then `pnpm -F primary test-dist`, and the same for `ct`. Look at the page as well, with `pnpm -F primary serve-dist`.
+
+### Plans
+
+- `.claude/plans/` holds one plan per multi-step change that isn't finished, named for its feature. `ls` it before starting a change, and read a plan only when its name covers the work. Where the code has moved on from a plan, the code wins.
+- A PR that does a step of a plan also updates the plan. Run `/plan-advance` before opening it.
 
 ## Styling
 

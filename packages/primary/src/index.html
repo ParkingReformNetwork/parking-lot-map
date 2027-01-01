@@ -15,8 +15,9 @@
     ></script>
     <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(...args) {
-      dataLayer.push(args);
+    function gtag() {
+      // biome-ignore lint/complexity/noArguments: gtag.js ignores plain arrays, so rest parameters would silently stop all tracking.
+      dataLayer.push(arguments);
     }
     gtag("js", new Date());
 

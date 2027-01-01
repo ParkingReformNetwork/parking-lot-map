@@ -3,7 +3,7 @@ node_modules/
 /.fleet/
 dist/
 .parcel-cache/
-/.claude
+/.claude/settings.local.json
 
 /parking-lots-update.geojson
 /city-update.geojson
