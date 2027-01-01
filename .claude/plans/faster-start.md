@@ -1,7 +1,5 @@
 # Start the map without waiting for Google
 
-This comes after `analytics.md`, which fixes the snippet that PR 1 moves.
-
 ## Context
 
 The app starts on `window.onload` (`packages/shared/src/html/bootstrap.html`), so it waits for everything the page asks for.
