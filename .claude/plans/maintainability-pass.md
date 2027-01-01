@@ -67,7 +67,7 @@ The fix:
   exists. The second replaces “errors if city cannot be found in the original data and add not set”.
 - *Rejected: renaming the ID to `mc-allen-tx`, because it would break links to McAllen.*
 
-## PR 3: Remove the hidden parking lots toggle
+## PR 3 (done): Remove the hidden parking lots toggle
 
 Delete `#lots-toggle` from `primary`'s `index.html`, and `handleLotsToggle()` from `ParkingLotLoader.ts`.
 
