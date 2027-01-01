@@ -198,7 +198,7 @@ You can also run our integration tests on built dist folder with `pnpm -F primar
 
 ### Benchmark performance
 
-Against a running production build of `primary` (see above), run `PORT=8080 pnpm -F scripts benchmark`, with the port that `serve-dist` printed, to measure initial page load and the cost of switching cities with a headless browser. It writes `benchmark-results/latest.json`; compare two runs with `python3 packages/scripts/compare-benchmarks.py <before.json> <after.json>`. Options: `--runs N`, `--out <path>`, and `--headed`.
+Against a running production build of `primary` (see above), run `PORT=8080 pnpm -F scripts benchmark`, with the port that `serve-dist` printed, to measure initial page load and the cost of switching cities with a headless browser. It writes `benchmark-results/latest.json`; compare two runs with `pnpm -F scripts compare-benchmarks <before.json> <after.json>`. File paths start from the root of this repository. Options: `--runs N`, `--out <path>`, and `--headed`.
 
 ### Staging
 
