@@ -29,10 +29,10 @@ The repo gets little active development, so upkeep has to be cheap: few pull req
 - Biome 2.6 reports four errors: the formatting of `pnpm-workspace.yaml`, `header.html` and `icon-sprite.html`, and a floating promise in
   `ParkingLotLoader.ts`. It also wants its own version in `$schema`.
 
-## PR 2: Lock down the deploys
+## PR 2 (done): Lock down the deploys
 
-- Pin both `appleboy` actions. The latest releases are `scp-action` 1.0.0 and `ssh-action` 1.2.5, and `master` may be ahead of them, so
-  read the difference first.
+- Pin both `appleboy` actions to their latest releases, `scp-action` 1.0.0 and `ssh-action` 1.2.5. `master` is ahead of both, but with
+  nothing the deploys need.
 - All three workflows get `permissions: contents: read`.
 - The staging deploy gets a `concurrency` group, so two quick merges can't copy files over each other.
 
