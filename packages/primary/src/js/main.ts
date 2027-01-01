@@ -17,6 +17,10 @@ export default async function initApp(): Promise<void> {
       parkingLots: PARKING_LOT_GEOJSON_MODULES,
     },
     dropdownRequest: createDropdownRequest(CITY_STATS_DATA),
+    dropdownText: {
+      searchPlaceholder: "Find a city or state",
+      noMatches: "No matching cities",
+    },
     scorecardFormatter: formatScorecard,
     initialCity: parseCityId("atlanta-ga"),
   });

@@ -17,6 +17,10 @@ export default async function initApp(): Promise<void> {
       parkingLots: PARKING_LOT_GEOJSON_MODULES,
     },
     dropdownRequest: createDropdownRequest(CITY_STATS_DATA),
+    dropdownText: {
+      searchPlaceholder: "Find a town or county",
+      noMatches: "No matching towns",
+    },
     scorecardFormatter: formatScorecard,
     initialCity: parseCityId("stratford-center"),
   });

@@ -65,6 +65,37 @@ test("closing the picker clears its search", async ({ page }) => {
   await expect(aurora).toBeVisible();
 });
 
+test("the picker's search lists every match, and Enter chooses the best", async ({
+  page,
+}) => {
+  const names = Object.values(await readCityStats()).map(({ name }) => name);
+  await loadMap(page);
+  const search = page.getByRole("searchbox", {
+    name: "Find a city or state",
+  });
+  const matches = page.locator(".choices__item--choice");
+  await page.click(".choices");
+  await search.fill("California");
+  await expect(matches).toHaveText(names.filter((name) => name.endsWith("CA")));
+
+  // Not the first in the alphabet of those that match.
+  await search.fill("New York");
+  await expect(matches.first()).toHaveText("New York, NY");
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".scorecard-title")).toHaveText(
+    "Parking lots in New York, NY",
+  );
+});
+
+test("the picker says when no city matches", async ({ page }) => {
+  await loadMap(page);
+  await page.click(".choices");
+  await page.locator(".choices__input--cloned").fill("Boise");
+  await expect(page.locator(".choices__list--dropdown")).toHaveText(
+    "No matching cities",
+  );
+});
+
 test("correctly load the city score card", async ({ page }) => {
   let albanyLoaded = false;
   page.route("**/*", (route) => {

@@ -1,51 +1,25 @@
 import { expect, test } from "@playwright/test";
-import {
-  convertToChoicesJs,
-  createChoice,
-} from "../src/js/city-ui/dropdownUtils";
+import type { SearchableCity } from "../src/js/city-ui/citySearch";
+import { convertToChoicesJs } from "../src/js/city-ui/dropdownUtils";
 import { parseCityId } from "../src/js/model/cityId";
 
-test.describe("createChoice()", () => {
-  test("city and state", () => {
-    expect(
-      createChoice({ id: parseCityId("tempe-az"), name: "Tempe, AZ" }),
-    ).toEqual({
-      value: "tempe-az",
-      label: "Tempe, AZ",
-      customProperties: { city: "Tempe", context: "AZ" },
-    });
-  });
-
-  test("city and descriptor", () => {
-    expect(
-      createChoice({
-        id: parseCityId("tempe-rail-station"),
-        name: "Tempe - rail station",
-      }),
-    ).toEqual({
-      value: "tempe-rail-station",
-      label: "Tempe - rail station",
-      customProperties: { city: "Tempe", context: "rail station" },
-    });
-  });
-
-  test("only city", () => {
-    expect(createChoice({ id: parseCityId("tempe"), name: "Tempe" })).toEqual({
-      value: "tempe",
-      label: "Tempe",
-      customProperties: { city: "Tempe", context: "" },
-    });
-  });
-});
+function createCity(id: string, name: string): SearchableCity {
+  return {
+    id: parseCityId(id),
+    name,
+    nicknames: [],
+    state: { code: "NY", name: "New York" },
+  };
+}
 
 test.describe("convertToChoicesJs()", () => {
-  const city1 = { id: parseCityId("city1"), name: "City 1" };
-  const city2 = { id: parseCityId("city2"), name: "City 2" };
-  const city3 = { id: parseCityId("city2"), name: "City 3" };
+  const city1 = createCity("city1", "City 1");
+  const city2 = createCity("city2", "City 2");
+  const city3 = createCity("city3", "City 3");
 
-  const city1Choice = createChoice({ id: city1.id, name: city1.name });
-  const city2Choice = createChoice({ id: city2.id, name: city2.name });
-  const city3Choice = createChoice({ id: city3.id, name: city3.name });
+  const city1Choice = { value: "city1", label: "City 1" };
+  const city2Choice = { value: "city2", label: "City 2" };
+  const city3Choice = { value: "city3", label: "City 3" };
 
   test("use groups", () => {
     const input = [

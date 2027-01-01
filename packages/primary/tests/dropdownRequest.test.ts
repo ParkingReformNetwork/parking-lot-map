@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { readCityStats } from "@prn-parking-lots/shared/tests/integrationUtils.ts";
 import createDropdownRequest from "../src/js/dropdownRequest";
+import { NICKNAMES, STATE_NAMES } from "../src/js/searchTerms";
 
 test("createDropdownRequest", () => {
   const common = {
@@ -17,9 +19,9 @@ test("createDropdownRequest", () => {
       name: "City 1, NY",
       contribution: null,
     },
-    "city2-ny": {
+    "new-york-ny": {
       ...common,
-      name: "City 2, NY",
+      name: "New York, NY",
       contribution: "some-email@web.com",
     },
   };
@@ -28,12 +30,40 @@ test("createDropdownRequest", () => {
     value: [
       {
         label: "Official maps",
-        cities: [{ id: "city1-ny", name: "City 1, NY" }],
+        cities: [
+          {
+            id: "city1-ny",
+            name: "City 1, NY",
+            nicknames: [],
+            state: { code: "NY", name: "New York" },
+          },
+        ],
       },
       {
         label: "Community maps",
-        cities: [{ id: "city2-ny", name: "City 2, NY" }],
+        cities: [
+          {
+            id: "new-york-ny",
+            name: "New York, NY",
+            nicknames: ["NYC"],
+            state: { code: "NY", name: "New York" },
+          },
+        ],
       },
     ],
   });
+});
+
+test("every city's name ends with the code of a known state", async () => {
+  const names = Object.values(await readCityStats()).map(({ name }) => name);
+  const unknown = names.filter(
+    (name) => !((name.split(", ")[1] ?? "") in STATE_NAMES),
+  );
+  expect(unknown).toEqual([]);
+});
+
+test("every nickname belongs to a city on the map", async () => {
+  const stats = await readCityStats();
+  const unknown = Object.keys(NICKNAMES).filter((id) => !(id in stats));
+  expect(unknown).toEqual([]);
 });

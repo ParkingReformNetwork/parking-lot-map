@@ -7,7 +7,7 @@ test("createDropdownRequest", () => {
     percentage: "",
     population: "",
     transitStation: null,
-    county: "",
+    county: "Hartford County",
   };
   const input = {
     city1: {
@@ -19,11 +19,16 @@ test("createDropdownRequest", () => {
       name: "City 2",
     },
   };
+  const commonExpected = {
+    nicknames: [],
+    state: { code: "CT", name: "Connecticut" },
+    county: "Hartford County",
+  };
   expect(createDropdownRequest(input)).toEqual({
     useGroups: false,
     value: [
-      { id: "city1", name: "City 1" },
-      { id: "city2", name: "City 2" },
+      { ...commonExpected, id: "city1", name: "City 1" },
+      { ...commonExpected, id: "city2", name: "City 2" },
     ],
   });
 });
