@@ -43,6 +43,21 @@ export async function formatJson(content: string): Promise<string> {
   return formatted;
 }
 
+export async function readJson<T>(
+  filePath: string,
+  description: string,
+): Promise<T> {
+  try {
+    const raw = await fs.readFile(filePath, "utf8");
+    return JSON.parse(raw) as T;
+  } catch (err: unknown) {
+    const { message } = err as Error;
+    throw new Error(
+      `Issue reading the ${description} file path ${filePath}: ${message}`,
+    );
+  }
+}
+
 export async function writeJson(
   filePath: string,
   data: unknown,

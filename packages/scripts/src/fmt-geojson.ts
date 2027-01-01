@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 
-import { formatJson } from "./formatJson.ts";
+import { formatJson } from "./json.ts";
 import { runScript } from "./runScript.ts";
 
 // Formats the data .geojson files, which `biome check` skips. With `--check`,

@@ -1,21 +1,15 @@
-import {
-  determineArgs,
-  findCityId,
-  readCityStats,
-  updateParkingLots,
-} from "./base.ts";
+import { determineArgs } from "./args.ts";
+import { findCityId, readCityStats } from "./cityId.ts";
+import { readNewShape } from "./newShape.ts";
+import { writeParkingLots } from "./parkingLots.ts";
 import { runScript } from "./runScript.ts";
 
 async function main(): Promise<void> {
   const { pkg, cityName } = determineArgs("update-lots", process.argv.slice(2));
   const cityId = findCityId(await readCityStats(pkg), cityName);
 
-  await updateParkingLots(
-    cityId,
-    false,
-    "parking-lots-update.geojson",
-    `packages/${pkg}/data/parking-lots/${cityId}.geojson`,
-  );
+  const shape = await readNewShape("parking-lots-update.geojson");
+  await writeParkingLots(pkg, cityId, shape);
 
   console.log(
     "File updated! Now, " +

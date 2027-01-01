@@ -1,5 +1,3 @@
-import { kebabCase } from "lodash-es";
-
 import type {
   BaseCityStats,
   CityEntry,
@@ -12,16 +10,6 @@ export function parseCityId(raw: string): CityId {
     throw new Error("City ID cannot be empty.");
   }
   return raw as CityId;
-}
-
-/**
- * Parse the geojson's `Name` property into the city ID.
- *
- * @param jsonCityName: the `Name` property from JSON, e.g. `"My City, AZ"`
- * @return: the city ID, e.g. `st-louis-mo`.
- */
-export function parseCityIdFromJson(jsonCityName: string): CityId {
-  return parseCityId(kebabCase(jsonCityName));
 }
 
 export function cityIdKeys<V>(record: Record<CityId, V>): CityId[] {

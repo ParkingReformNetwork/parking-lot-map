@@ -59,6 +59,9 @@ importers:
       '@prn-parking-lots/shared':
         specifier: workspace:*
         version: link:../shared
+      lodash-es:
+        specifier: ^4.18.1
+        version: 4.18.1
     devDependencies:
       '@biomejs/js-api':
         specifier: ^6.1.0
@@ -87,9 +90,6 @@ importers:
       leaflet:
         specifier: 2.0.0-beta.6
         version: 2.0.0-beta.6
-      lodash-es:
-        specifier: ^4.18.1
-        version: 4.18.1
 
 packages:
 
