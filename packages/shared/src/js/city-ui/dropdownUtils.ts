@@ -3,44 +3,20 @@ import type {
   Group as ChoicesJsGroup,
 } from "choices.js";
 
-import type { CityId } from "../model/types";
-
-interface DropdownChoice {
-  value: string;
-  label: string;
-  customProperties: {
-    city: string;
-    /** E.g. "NY" or "rail station" */
-    context: string;
-  };
-}
-
-export interface DropdownChoiceRequest {
-  id: CityId;
-  name: string;
-}
+import type { SearchableCity } from "./citySearch";
 
 export interface DropdownGroupRequest {
   label: string;
-  cities: Array<DropdownChoiceRequest>;
-}
-
-export function createChoice(choiceId: DropdownChoiceRequest): DropdownChoice {
-  const { name, id } = choiceId;
-  const [city, context] = name.split(/,\s|\s-\s/);
-  return {
-    value: id,
-    label: name,
-    customProperties: {
-      city,
-      context: context ?? "",
-    },
-  };
+  cities: SearchableCity[];
 }
 
 export type DropdownRequest =
-  | { useGroups: false; value: DropdownChoiceRequest[] }
+  | { useGroups: false; value: SearchableCity[] }
   | { useGroups: true; value: DropdownGroupRequest[] };
+
+function createChoice({ id, name }: SearchableCity): ChoicesJsChoice {
+  return { value: id, label: name };
+}
 
 export function convertToChoicesJs(
   request: DropdownRequest,
@@ -56,4 +32,10 @@ export function convertToChoicesJs(
       disabled: false,
       choices: cities.map(createChoice),
     }));
+}
+
+export function getCities(request: DropdownRequest): SearchableCity[] {
+  return request.useGroups
+    ? request.value.flatMap(({ cities }) => cities)
+    : request.value;
 }

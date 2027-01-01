@@ -1,20 +1,64 @@
-import ChoicesJS from "choices.js";
+// This build leaves out the fuzzy search of Choices.js, since `citySearch.ts` replaces it.
+import ChoicesJS from "choices.js/search-prefix";
 import { parseCityId } from "../model/cityId";
 import type { ViewStateManager } from "../state/ViewState";
-import { convertToChoicesJs, type DropdownRequest } from "./dropdownUtils";
+import { indexCity, type SearchableCity, searchCities } from "./citySearch";
+import {
+  convertToChoicesJs,
+  type DropdownRequest,
+  getCities,
+} from "./dropdownUtils";
 
-function createDropdown(dropdownRequest: DropdownRequest): ChoicesJS {
+export interface DropdownText {
+  /** Also what a screen reader calls the search box. */
+  searchPlaceholder: string;
+  noMatches: string;
+}
+
+type Searcher = ChoicesJS["_searcher"];
+
+function createSearcher(cities: SearchableCity[]): Searcher {
+  // By name, since the headings that explain the order of the full list are hidden during a search.
+  const indexedCities = [...cities]
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map(indexCity);
+  let choices: Parameters<Searcher["index"]>[0] = [];
+  return {
+    index: (data) => {
+      choices = data;
+    },
+    reset: () => {
+      choices = [];
+    },
+    isEmptyIndex: () => choices.length === 0,
+    search: (query) =>
+      searchCities(indexedCities, query).map((cityId, i) => ({
+        item: choices.find(({ value }) => value === cityId)!,
+        score: i,
+        rank: i + 1,
+      })),
+  };
+}
+
+function createDropdown(
+  dropdownRequest: DropdownRequest,
+  text: DropdownText,
+): ChoicesJS {
   const dropdown = new ChoicesJS("#city-dropdown", {
     position: "bottom",
     allowHTML: false,
     itemSelectText: "",
     searchEnabled: true,
-    searchResultLimit: 6,
-    searchFields: ["customProperties.city", "customProperties.context"],
+    searchResultLimit: -1,
+    searchPlaceholderValue: text.searchPlaceholder,
+    noResultsText: text.noMatches,
     // Disabling this option allows us to properly handle groups.
     // We already sort entries in the JSON file.
     shouldSort: false,
   });
+  dropdown._searcher = createSearcher(getCities(dropdownRequest));
+  // So that a phone doesn't replace the name of a town as it is typed.
+  dropdown.input.element.setAttribute("autocorrect", "off");
   void dropdown.setChoices(convertToChoicesJs(dropdownRequest));
 
   // Choices.js keeps the search after some ways of closing, and highlights the current city only when it redraws the list.
@@ -30,9 +74,10 @@ function createDropdown(dropdownRequest: DropdownRequest): ChoicesJS {
 
 export default function initDropdown(
   dropdownRequest: DropdownRequest,
+  text: DropdownText,
   viewState: ViewStateManager,
 ): void {
-  const dropdown = createDropdown(dropdownRequest);
+  const dropdown = createDropdown(dropdownRequest, text);
 
   viewState.subscribeToCity("set dropdown to city", (cityId) =>
     dropdown.setChoiceByValue(cityId),
