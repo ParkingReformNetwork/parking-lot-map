@@ -4,29 +4,12 @@ import type { CityId, ParkingLotGeoJSONModules } from "../model/types";
 import type { ViewStateManager } from "../state/ViewState";
 import { STYLES } from "./styles";
 
-function handleLotsToggle(map: LeafletMap, parkingLayer: GeoJSON): void {
-  if (window.location.href.indexOf("#lots-toggle") === -1) return;
-
-  const toggle = document.querySelector<HTMLElement>("#lots-toggle");
-  if (toggle) {
-    toggle.hidden = false;
-  }
-  document.querySelector("#lots-toggle-off")?.addEventListener("click", () => {
-    parkingLayer.removeFrom(map);
-  });
-  document.querySelector("#lots-toggle-on")?.addEventListener("click", () => {
-    parkingLayer.addTo(map);
-  });
-}
-
 function createParkingLotsLayer(map: LeafletMap): GeoJSON {
-  const parkingLayer = new GeoJSON(undefined, {
+  return new GeoJSON(undefined, {
     style() {
       return STYLES.parkingLots;
     },
   }).addTo(map);
-  handleLotsToggle(map, parkingLayer);
-  return parkingLayer;
 }
 
 /**
