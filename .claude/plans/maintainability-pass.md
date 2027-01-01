@@ -50,7 +50,7 @@ and in CI. The tests also load map tiles from Stadia Maps.
 - Delete `blockOtherSites()`, and the route in `analytics.test.ts` that stops visits from being counted.
 - No new test. *Rejected: blocking in `loadMap()`, because several tests open the page without it.*
 
-## PR 2: Look up cities by the name on the map
+## PR 2 (done): Look up cities by the name on the map
 
 Two bugs with one cause, which is that the scripts turn the name into an ID without looking at the data:
 
@@ -63,6 +63,9 @@ The fix:
 - The `update-*` scripts find the ID in `city-stats.json` by `name`. If it isn't there, the error says to use the name on the
   map, or `add-city` for a new city.
 - `add-city` stops before it writes anything if the name or the ID is taken.
+- `add-city` writes the parking lots before the boundary. Otherwise, a bad file of parking lots left a boundary behind, and the
+  next run added a second one.
+- `findCityId()` and `createNewCityId()` are in `base.ts`, next to `readCityStats()`.
 - Unit tests: the ID comes from the data and not from the name, an unknown name is an error, and so is adding a city that
   exists. The second replaces “errors if city cannot be found in the original data and add not set”.
 - *Rejected: renaming the ID to `mc-allen-tx`, because it would break links to McAllen.*
