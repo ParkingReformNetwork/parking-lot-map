@@ -1,0 +1,3 @@
+# A new worktree from worktrunk starts with its dependencies installed.
+[post-start]
+install = "pnpm install --frozen-lockfile"
