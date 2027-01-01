@@ -6,17 +6,22 @@ jobs:
   deploy_prod:
     if: github.repository_owner == 'ParkingReformNetwork'
     runs-on: ubuntu-latest
+    env:
+      SITES_DIR: /var/www/${{ secrets.PRN_SERVER_HOST }}
     steps:
-      - name: Copy from staging to production
-        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
+      - name: Check out repository code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up SSH
+        uses: ./.github/actions/setup-ssh
         with:
           host: ${{ secrets.PRN_FTP_HOST }}
           username: ${{ secrets.PRN_SERVER_USERNAME }}
-          key: ${{ secrets.PRN_SERVER_PRIVATE_KEY }}
-          script: |
-            rsync --archive --verbose --compress --delete --no-times \
-              /var/www/${{ secrets.PRN_SERVER_HOST }}/plm-staging/ \
-              /var/www/${{ secrets.PRN_SERVER_HOST }}/parking-lot-map/
-            rsync --archive --verbose --compress --delete --no-times \
-              /var/www/${{ secrets.PRN_SERVER_HOST }}/ct-parking-lots-staging/ \
-              /var/www/${{ secrets.PRN_SERVER_HOST }}/ct-parking-lots/
+          private-key: ${{ secrets.PRN_SERVER_PRIVATE_KEY }}
+      - name: Copy from staging to production
+        run: |
+          ssh prn-server bash -s -- "$SITES_DIR" <<'EOF'
+          set -euo pipefail
+          cd "$1"
+          rsync --archive --verbose --compress --delete --no-times plm-staging/ parking-lot-map/
+          rsync --archive --verbose --compress --delete --no-times ct-parking-lots-staging/ ct-parking-lots/
+          EOF
