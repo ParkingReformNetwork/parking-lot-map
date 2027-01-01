@@ -19,6 +19,17 @@ test("every city is in the toggle", async ({ page }) => {
   expect(dropdownValues).toEqual(expectedCities);
 });
 
+test("the list of cities is hidden until the picker is opened", async ({
+  page,
+}) => {
+  // Without its styles, the picker shows the whole list across the page.
+  await loadMap(page);
+  const list = page.locator(".choices__list--dropdown");
+  await expect(list).toBeHidden();
+  await page.click(".choices");
+  await expect(list).toBeVisible();
+});
+
 test("correctly load the city score card", async ({ page }) => {
   let albanyLoaded = false;
   page.route("**/*", (route) => {

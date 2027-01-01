@@ -17,5 +17,18 @@ jobs:
       - name: Typecheck
         run: pnpm check
 
-      - name: Run tests
-        run: pnpm test
+      - name: Test 'shared'
+        run: pnpm -F shared test
+      - name: Test 'scripts'
+        run: pnpm -F scripts test
+
+      # Test what we ship, since a production build can break when the development server doesn't.
+      - name: Build 'primary'
+        run: pnpm -F primary build
+      - name: Build 'ct'
+        run: pnpm -F ct build
+
+      - name: Test 'primary'
+        run: pnpm -F primary test-dist
+      - name: Test 'ct'
+        run: pnpm -F ct test-dist
