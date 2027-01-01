@@ -135,11 +135,11 @@ away.
   back.
 - `ct`'s `integration.test.ts` becomes part of its `cityPicker.test.ts`.
 
-## PR 7: Split the scripts' shared code by subject
+## PR 7 (done): Split the scripts' shared code by subject
 
 `base.ts` holds the arguments, reading files, the boundaries and the parking lots.
 
-- **Split it** into `args.ts`, `cityBoundaries.ts` and `parkingLots.ts`. `readJson()` joins `writeJson()` in `formatJson.ts`,
+- **Split it** into `args.ts`, `cityId.ts`, `newShape.ts`, `cityBoundaries.ts` and `parkingLots.ts`. `readJson()` joins `writeJson()` in `formatJson.ts`,
   renamed to `json.ts`.
 - **No more `addCity: boolean`.** PR 2 checks whether the city exists before anything is written, so both scripts can share:
   - `readNewShape(path)`, which checks that the file has one feature. That check is written twice today.
@@ -147,10 +147,11 @@ away.
     replaced.
   - `createParkingLots(cityId, shape)`, also pure. Every file of parking lots holds only its ID and its shape, so an update
     writes the same as an addition.
+  - `add-city` reads both new shapes before it writes, so the order of its writes no longer matters.
 - **Tests call the pure functions**, and so no longer rewrite `tests/data/`. Delete the files there that were only for that, and
   the warning in `AGENTS.md`.
-- **`parseCityIdFromJson()` becomes `createCityId()` in the scripts**, with its tests and `lodash-es`. It reads no JSON, and
-  only `add-city` still needs it.
+- **`parseCityIdFromJson()` and `createNewCityId()` become one `createCityId()` in the scripts**, with their tests and
+  `lodash-es`. Only `add-city` needs it.
 - `runScript()` drops its check for a test environment, since no test imports a script that calls it.
 - In `dataFolder.test.ts`, check the order with `compareIds()`, which is what writes it. Its first test names a file that no
   longer exists, and one in `base.test.ts` says “exactly 1 argument” for two.

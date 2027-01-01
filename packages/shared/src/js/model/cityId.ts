@@ -1,5 +1,3 @@
-import { kebabCase } from "lodash-es";
-
 import type {
   BaseCityStats,
   CityEntry,
@@ -25,16 +23,6 @@ export function extractCityIdFromUrl(windowUrl: string): CityId | null {
   const arg = anchor.split("=")[1];
   if (!arg) return null;
   return parseCityId(arg.toLowerCase().replace(".", ""));
-}
-
-/**
- * Parse the geojson's `Name` property into the city ID.
- *
- * @param jsonCityName: the `Name` property from JSON, e.g. `"My City, AZ"`
- * @return: the city ID, e.g. `st-louis-mo`.
- */
-export function parseCityIdFromJson(jsonCityName: string): CityId {
-  return parseCityId(kebabCase(jsonCityName));
 }
 
 export function determineShareUrl(windowUrl: string, cityId: CityId): string {

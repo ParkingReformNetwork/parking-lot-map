@@ -11,7 +11,8 @@
     "benchmark": "tsx src/benchmark.ts"
   },
   "dependencies": {
-    "@prn-parking-lots/shared": "workspace:*"
+    "@prn-parking-lots/shared": "workspace:*",
+    "lodash-es": "^4.18.1"
   },
   "devDependencies": {
     "@biomejs/js-api": "^6.1.0",

@@ -4,17 +4,12 @@ import type {
   BaseCityStats,
   CityId,
 } from "@prn-parking-lots/shared/src/js/model/types.ts";
-import {
-  compareIds,
-  createNewCityId,
-  determineArgs,
-  type Pkg,
-  readCityStats,
-  readJson,
-  updateCoordinates,
-  updateParkingLots,
-} from "./base.ts";
-import { writeJson } from "./formatJson.ts";
+import { determineArgs, type Pkg } from "./args.ts";
+import { writeBoundary } from "./cityBoundaries.ts";
+import { compareIds, createCityId, readCityStats } from "./cityId.ts";
+import { readJson, writeJson } from "./json.ts";
+import { readNewShape } from "./newShape.ts";
+import { writeParkingLots } from "./parkingLots.ts";
 import { runScript } from "./runScript.ts";
 
 function buildPrimaryEntry(cityName: string): PrimaryCityStats {
@@ -68,23 +63,14 @@ async function addScoreCard<T extends BaseCityStats>(
 
 async function main(): Promise<void> {
   const { pkg, cityName } = determineArgs("add-city", process.argv.slice(2));
-  const cityId = createNewCityId(await readCityStats(pkg), cityName);
+  const cityId = createCityId(await readCityStats(pkg), cityName);
 
-  // The lots go first: if either update file is bad, no boundary has been added
-  // yet, so running this again doesn't add a second one.
-  await updateParkingLots(
-    cityId,
-    true,
-    "parking-lots-update.geojson",
-    `packages/${pkg}/data/parking-lots/${cityId}.geojson`,
-  );
+  // Read both files before writing, so that a bad one leaves nothing half added.
+  const parkingLots = await readNewShape("parking-lots-update.geojson");
+  const boundary = await readNewShape("city-update.geojson");
 
-  await updateCoordinates(
-    cityId,
-    true,
-    `packages/${pkg}/data/city-boundaries.geojson`,
-    "city-update.geojson",
-  );
+  await writeParkingLots(pkg, cityId, parkingLots);
+  await writeBoundary(pkg, cityId, boundary);
 
   if (pkg === "ct") {
     await addScoreCard(pkg, cityId, buildCtEntry(cityName));

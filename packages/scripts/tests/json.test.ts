@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 
-import { writeJson } from "../src/formatJson";
+import { readJson, writeJson } from "../src/json";
 
 for (const pkg of ["primary", "ct"]) {
   test(`writeJson() leaves ${pkg}'s unedited boundaries as they are`, async () => {
@@ -16,3 +16,9 @@ for (const pkg of ["primary", "ct"]) {
     expect(isUnchanged).toBe(true);
   });
 }
+
+test("readJson() names the file it could not read", async () => {
+  await expect(readJson("tests/data/does-not-exist", "update")).rejects.toThrow(
+    /update file path tests\/data\/does-not-exist/,
+  );
+});

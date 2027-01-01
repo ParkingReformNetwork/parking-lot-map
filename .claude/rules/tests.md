@@ -21,7 +21,7 @@ that the parts are connected: that a click reaches the module, and that its answ
 | The connection: an action reaches the code, and the result shows | Browser | `integration.test.ts` of an app |
 | The city data: what is sorted, and which files agree | Data | `packages/scripts/tests/dataFolder.test.ts` |
 | How it looks | Screenshot, never a CSS class | `tests/screenshots.ts` of an app |
-| What a script writes | Unit, on the files in `tests/data/` | `packages/scripts/tests/` |
+| What a script writes | Unit, on the function that builds it | `packages/scripts/tests/` |
 
 - **Ask of each browser test**: if the module under it were certainly correct, could this test
   still fail? If not, it tests the module again.
