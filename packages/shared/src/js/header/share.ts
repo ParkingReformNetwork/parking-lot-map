@@ -55,15 +55,12 @@ function announceCopy(status: HTMLElement, isCopied: boolean): void {
   }, 1000);
 }
 
-export default function subscribeShareLink(viewState: ViewStateManager): void {
+export default function initShareButton(viewState: ViewStateManager): void {
   const shareIcon = document.querySelector<HTMLButtonElement>(
     ".header-share-icon-container",
   );
-  const fullScreenIcon = document.querySelector<HTMLAnchorElement>(
-    ".header-full-screen-icon-container",
-  );
   const status = document.querySelector<HTMLElement>(".header-share-status");
-  if (!shareIcon || !fullScreenIcon || !status) return;
+  if (!shareIcon || !status) return;
 
   shareIcon.addEventListener("click", async () => {
     const shareUrl = determineShareUrl(
@@ -73,9 +70,5 @@ export default function subscribeShareLink(viewState: ViewStateManager): void {
     const isCopied = await copyToClipboard(shareUrl);
     if (isCopied) showTick(shareIcon);
     announceCopy(status, isCopied);
-  });
-
-  viewState.subscribeToCity("update share link", (cityId) => {
-    fullScreenIcon.href = determineShareUrl(window.location.href, cityId);
   });
 }

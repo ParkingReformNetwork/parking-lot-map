@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type FrameLocator, type Page } from "@playwright/test";
 
 export async function openMap(page: Page, hash = ""): Promise<void> {
   await page.goto(hash);
@@ -7,7 +7,10 @@ export async function openMap(page: Page, hash = ""): Promise<void> {
 }
 
 /** Check that both the score card and the city picker show the city. */
-export async function expectCity(page: Page, name: string): Promise<void> {
+export async function expectCity(
+  page: Page | FrameLocator,
+  name: string,
+): Promise<void> {
   await expect(page.locator(".scorecard-title")).toHaveText(
     `Parking lots in ${name}`,
   );
@@ -15,9 +18,12 @@ export async function expectCity(page: Page, name: string): Promise<void> {
 }
 
 /** Choose a city from the city picker, resolving once the page shows it. */
-export async function chooseCity(page: Page, name: string): Promise<void> {
-  await page.click(".choices");
-  await page.click(`.choices__item--choice >> text="${name}"`);
+export async function chooseCity(
+  page: Page | FrameLocator,
+  name: string,
+): Promise<void> {
+  await page.locator(".choices").click();
+  await page.locator(`.choices__item--choice >> text="${name}"`).click();
   await expectCity(page, name);
 }
 

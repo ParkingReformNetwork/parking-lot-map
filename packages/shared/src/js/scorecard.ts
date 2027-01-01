@@ -1,4 +1,3 @@
-import { iconHtml } from "./icons";
 import { getCityEntry } from "./model/cityId";
 import { determineShareUrl } from "./model/cityUrl";
 import type { BaseCityStats, CityEntryCollection, CityId } from "./model/types";
@@ -33,7 +32,7 @@ export function formatReformLine(
 ): string {
   let result = `Parking reforms ${reformStatus}`;
   if (url) {
-    result += ` (<a class="external-link" title="view parking reform details" href="${url}" target="_blank">details ${iconHtml("arrow-right")}</a>)`;
+    result += ` (<a class="external-link" title="view parking reform details" href="${url}" target="_blank">details</a>)`;
   }
   return result;
 }

@@ -4,10 +4,17 @@
     <title>Parking Lot Map - Parking Reform Network</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta
-      name="description"
-      content="See how much land parking takes up in more than 100 US cities. Pick a city to see its parking lots, parking score, and parking reforms."
-    >
+    <include
+      src="packages/shared/src/html/page-tags.html"
+      locals='{
+        "title": "Parking Lot Map - Parking Reform Network",
+        "description": "See how much land parking takes up in more than 100 US cities. Pick a city to see its parking lots, parking score, and parking reforms.",
+        "url": "https://parkingreform.org/resources/parking-lot-map/",
+        "image": "https://parkingreform.org/wp-content/uploads/2023/03/lotmapbanner.png",
+        "imageAlt": "Background image is a map showing where the parking lots are in Columbus. The banner Reads &#34;PARKING LOT MAPS&#34; and has a logo for the Parking Reform Network in the corner."
+      }'
+    ></include>
+
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script>
     window.dataLayer = window.dataLayer || [];
@@ -27,59 +34,13 @@
     });
     </script>
 
-    <meta
-      property="og:image"
-      content="https://parkingreform.org/wp-content/uploads/2023/03/lotmapbanner.png"
-    >
-    <meta property="og:image:width" content="1600">
-    <meta property="og:image:height" content="900">
-    <meta
-      property="og:image:alt"
-      content='Background image is a map showing where the parking lots are in Columbus. The banner Reads "PARKING LOT MAPS" and has a logo for the Parking Reform Network in the corner.'
-    >
-    <meta property="og:locale" content="en_US">
-    <meta property="og:type" content="website">
-    <meta
-      property="og:title"
-      content="Parking Lot Map &#x2d; Parking Reform Network"
-    >
-    <meta
-      property="og:description"
-      content="See how much land parking takes up in more than 100 US cities. Pick a city to see its parking lots, parking score, and parking reforms."
-    >
-    <meta
-      property="og:url"
-      content="https://parkingreform.org/resources/parking-lot-map/"
-    >
-    <meta property="og:site_name" content="Parking Reform Network">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta
-      name="twitter:title"
-      content="Parking Lot Map &#x2d; Parking Reform Network"
-    >
-    <meta
-      name="twitter:description"
-      content="See how much land parking takes up in more than 100 US cities. Pick a city to see its parking lots, parking score, and parking reforms."
-    >
-    <meta
-      name="twitter:image"
-      content="https://parkingreform.org/wp-content/uploads/2023/03/lotmapbanner.png"
-    >
-    <meta
-      name="twitter:image:alt"
-      content='Background image is a map showing where the parking lots are in Columbus. The banner Reads "PARKING LOT MAPS" and has a logo for the Parking Reform Network in the corner.'
-    >
-
     <link rel="stylesheet" href="../../shared/src/css/style.scss">
   </head>
 
   <body>
     <include src="packages/shared/src/html/icon-sprite.html"></include>
 
-    <include
-      src="packages/shared/src/html/header.html"
-      locals='{"fullscreenUrl": "https://parkingreform.org/parking-lot-map/"}'
-    ></include>
+    <include src="packages/shared/src/html/header.html"></include>
 
     <dialog id="about-popup" class="about-popup" aria-label="about the map">
       <header class="about-popup-header">
@@ -97,10 +58,7 @@
               class="external-link"
               href="https://parkingreform.org/resources/parking-lot-map/"
               target="_blank"
-              >Methodology and key takeaways
-              <svg aria-hidden="true">
-                <use href="#icon-arrow-right"></use>
-              </svg></a
+              >Methodology and key takeaways</a
             >
           </li>
           <li>
@@ -108,10 +66,7 @@
               class="external-link"
               href="https://parkingreform.org/resources/mandates-map"
               target="_blank"
-              >Parking Reform Map
-              <svg aria-hidden="true">
-                <use href="#icon-arrow-right"></use>
-              </svg></a
+              >Parking Reform Map</a
             >
           </li>
           <include
@@ -203,10 +158,7 @@
               class="external-link"
               href="https://parkingreform.org/resources/parking-lot-map/parking-lot-map-boundary-methodology/"
               target="_blank"
-              >how we drew the boundary of each central city
-              <svg aria-hidden="true">
-                <use href="#icon-arrow-right"></use>
-              </svg></a
+              >how we drew the boundary of each central city</a
             >.
           </p>
         </dd>
@@ -222,69 +174,59 @@
           class="external-link"
           href="https://www.linkedin.com/in/thomas-carpenito/"
           target="_blank"
-          >Thomas Carpenito
-          <svg aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a
+          >Thomas Carpenito</a
         >
         with the assistance of
         <a
           class="external-link"
           href="https://www.linkedin.com/in/arellanoeric/"
           target="_blank"
-          >Eric Arellano
-          <svg aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a
+          >Eric Arellano</a
         >,
         <a
           class="external-link"
           href="https://www.linkedin.com/in/tung-lin-bb1745163/"
           target="_blank"
-          >Tung Lin
-          <svg aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a
+          >Tung Lin</a
         >,
         <a
           class="external-link"
           href="https://www.geocadder.bg/en/"
           target="_blank"
-          >Geocadder
-          <svg aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a
+          >Geocadder</a
         >,
         <a
           class="external-link"
           href="https://www.linkedin.com/in/davidrhunt/"
           target="_blank"
-          >David Hunt
-          <svg aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a
+          >David Hunt</a
         >,
         <a
           class="external-link"
           href="https://www.linkedin.com/in/ellen-schwartz-614847132/"
           target="_blank"
-          >Ellen Schwartz
-          <svg aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a
+          >Ellen Schwartz</a
         >,
         <a
           class="external-link"
           href="https://www.linkedin.com/in/tony-jordan-pdx/"
           target="_blank"
-          >Tony Jordan
-          <svg aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a
+          >Tony Jordan</a
         >,
         <a
           class="external-link"
           href="https://www.linkedin.com/in/pameeela/"
           target="_blank"
-          >Pamela Barone
-          <svg aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a
+          >Pamela Barone</a
         >,
         <a class="external-link" href="https://nathanwyand.com/" target="_blank"
-          >Nathan Wyand
-          <svg aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a
+          >Nathan Wyand</a
         >, and
         <a
           class="external-link"
           href="https://www.linkedin.com/in/justin-sawyer-59b0525/"
           target="_blank"
-          >Justin Sawyer
-          <svg aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a
+          >Justin Sawyer</a
         >.
         <include
           src="packages/shared/src/html/about-popup-credits-tail.html"
