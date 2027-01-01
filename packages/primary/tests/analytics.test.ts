@@ -22,3 +22,14 @@ test("analytics commands are queued in the format gtag.js requires", async ({
     { type: "[object Arguments]", command: "config" },
   ]);
 });
+
+test("the map does not wait for analytics", async ({ page }) => {
+  // Never answer the request.
+  await page.route(/googletagmanager\.com/, () => {});
+  const analyticsRequest = page.waitForRequest(/googletagmanager\.com\/gtag/);
+
+  await page.goto("");
+
+  await expect(page.locator(".scorecard-title")).toBeVisible();
+  await analyticsRequest;
+});
