@@ -145,7 +145,7 @@ interface RunResult {
   resources: Record<string, number>;
 }
 
-// Select a city from the Choices.js dropdown and time how long until the
+// Select a city in the city picker and time how long until the
 // browser has actually PAINTED the new scorecard -- i.e. what the user
 // perceives.
 //
@@ -159,7 +159,7 @@ interface RunResult {
 //
 // Runs in-page so the timing isn't polluted by CDP round-trips. Choices.js's
 // handler synchronously updates the native select and dispatches `change` on
-// it, which the app's own listener (packages/shared/src/js/city-ui/dropdown.ts)
+// it, which the app's own listener (packages/shared/src/js/city-ui/cityPicker.ts)
 // picks up; Observable.notify() then runs every state subscriber
 // synchronously, so when `dispatchEvent` returns, all the JS is done: the
 // scorecard's DOM has been updated. BUT the browser has not yet laid
@@ -309,7 +309,7 @@ async function runOnce(browser: Browser): Promise<RunResult> {
     }, CHOICE_ITEM);
     const { numCities } = initial;
 
-    // Change the city via the dropdown and measure the cost of updating to a
+    // Change the city via the city picker and measure the cost of updating to a
     // different place: this isolates the city-change hot path from the noise
     // of the initial resource load.
     const cityChange = await timeCityChange(

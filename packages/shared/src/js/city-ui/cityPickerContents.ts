@@ -5,26 +5,26 @@ import type {
 
 import type { SearchableCity } from "./citySearch";
 
-export interface DropdownGroupRequest {
+export interface CityPickerGroup {
   label: string;
   cities: SearchableCity[];
 }
 
-export type DropdownRequest =
-  | { useGroups: false; value: SearchableCity[] }
-  | { useGroups: true; value: DropdownGroupRequest[] };
+export type CityPickerContents =
+  | { useGroups: false; cities: SearchableCity[] }
+  | { useGroups: true; groups: CityPickerGroup[] };
 
 function createChoice({ id, name }: SearchableCity): ChoicesJsChoice {
   return { value: id, label: name };
 }
 
 export function convertToChoicesJs(
-  request: DropdownRequest,
+  contents: CityPickerContents,
 ): ChoicesJsGroup[] | ChoicesJsChoice[] {
-  if (!request.useGroups) {
-    return request.value.map(createChoice);
+  if (!contents.useGroups) {
+    return contents.cities.map(createChoice);
   }
-  return request.value
+  return contents.groups
     .filter(({ cities }) => cities.length > 0)
     .map(({ label, cities }) => ({
       label,
@@ -34,8 +34,8 @@ export function convertToChoicesJs(
     }));
 }
 
-export function getCities(request: DropdownRequest): SearchableCity[] {
-  return request.useGroups
-    ? request.value.flatMap(({ cities }) => cities)
-    : request.value;
+export function getCities(contents: CityPickerContents): SearchableCity[] {
+  return contents.useGroups
+    ? contents.groups.flatMap(({ cities }) => cities)
+    : contents.cities;
 }
