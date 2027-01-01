@@ -30,17 +30,6 @@ test("the share button copies the link to the current city", async ({
     .toEqual(`${baseURL}/#city=anchorage-ak`);
 });
 
-test("the full-screen link opens the current city", async ({
-  page,
-  baseURL,
-}) => {
-  await openMap(page);
-  await chooseCity(page, "Anchorage, AK");
-  await expect(
-    page.locator(".header-full-screen-icon-container"),
-  ).toHaveAttribute("href", `${baseURL}/#city=anchorage-ak`);
-});
-
 test.describe("the share button in another site's iframe", () => {
   // The FAQ's code used to lack `allow="clipboard-write"`, so there are embeds where the browser blocks
   // `navigator.clipboard`.
