@@ -5,6 +5,7 @@ import { brotliCompress, gzip } from "node:zlib";
 import { defineConfig, type Plugin, type UserConfig } from "vite";
 
 const REPO_ROOT = resolve(import.meta.dirname, "../..");
+const INCLUDES_DIR = resolve(import.meta.dirname, "src/html");
 
 function expandIncludes(html: string): string {
   return html.replace(
@@ -34,6 +35,13 @@ function expandIncludes(html: string): string {
 function htmlIncludes(): Plugin {
   return {
     name: "html-includes",
+    configureServer({ watcher, ws }) {
+      // Vite watches only the app's `src/` and the modules it imports, and an included file is neither.
+      watcher.add(INCLUDES_DIR);
+      watcher.on("change", (file) => {
+        if (file.startsWith(INCLUDES_DIR)) ws.send({ type: "full-reload" });
+      });
+    },
     transformIndexHtml: {
       order: "pre",
       handler(html, { server }) {
