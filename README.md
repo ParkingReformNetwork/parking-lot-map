@@ -46,7 +46,7 @@ You must first install the project's dependencies before running any of the belo
 ❯ pnpm -F ct start
 ```
 
-Then open http://127.0.0.1:1234 in a browser. Hit `CTRL-C` to stop the server.
+Then open the URL it prints in a browser. This is http://127.0.0.1:1234, unless another server is already using that port. Hit `CTRL-C` to stop the server.
 
 When the server is running, you can make any changes you want to the project. The page in the browser updates when you save a file.
 
@@ -176,11 +176,11 @@ We use the typical forking model to make contributions by opening Pull Requests.
 
 You can preview what a build will look like by running `pnpm -F primary build` or `pnpm -F ct build`. Then use either `pnpm -F primary serve-dist` or `pnpm -F ct serve-dist` to start the server.
 
-You can also run our integration tests on built dist folder with `pnpm -F primary test-dist` and `pnpm -F ct test-dist` (make sure the server is not already running).
+You can also run our integration tests on built dist folder with `pnpm -F primary test-dist` and `pnpm -F ct test-dist`.
 
 ### Benchmark performance
 
-Against a running production build of `primary` (see above), run `pnpm -F scripts benchmark` to measure initial page load and the cost of switching cities with a headless browser. It writes `benchmark-results/latest.json`; compare two runs with `python3 packages/scripts/compare-benchmarks.py <before.json> <after.json>`. Options: `--runs N`, `--out <path>`, `--headed`, and `PORT` to override the port.
+Against a running production build of `primary` (see above), run `PORT=8080 pnpm -F scripts benchmark`, with the port that `serve-dist` printed, to measure initial page load and the cost of switching cities with a headless browser. It writes `benchmark-results/latest.json`; compare two runs with `python3 packages/scripts/compare-benchmarks.py <before.json> <after.json>`. Options: `--runs N`, `--out <path>`, and `--headed`.
 
 ### Staging
 

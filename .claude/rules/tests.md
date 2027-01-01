@@ -2,6 +2,7 @@
 paths:
   - "packages/*/tests/**"
   - "packages/*/playwright.config.js"
+  - "packages/shared/playwrightConfig.ts"
 ---
 
 # Tests
