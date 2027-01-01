@@ -1,0 +1,46 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(gh pr merge:*)",
+      "Bash(gh api *pulls/*/merge*)",
+      "Bash(gh workflow run:*)",
+      "Bash(gh api *dispatches*)"
+    ],
+    "allow": [
+      "Bash(pnpm lint)",
+      "Bash(pnpm check)",
+      "Bash(pnpm test:*)",
+      "Bash(pnpm -F primary test:*)",
+      "Bash(pnpm -F primary test-dist:*)",
+      "Bash(pnpm -F ct test:*)",
+      "Bash(pnpm -F ct test-dist:*)",
+      "Bash(pnpm -F shared test:*)",
+      "Bash(pnpm -F scripts test:*)",
+      "Bash(pnpm audit)",
+      "Bash(pnpm outdated:*)",
+      "Bash(pnpm why:*)",
+      "Bash(gh pr view:*)",
+      "Bash(gh pr list:*)",
+      "Bash(gh pr diff:*)",
+      "Bash(gh pr checks:*)",
+      "Bash(gh run list:*)",
+      "Bash(gh run view:*)",
+      "Bash(gh issue view:*)",
+      "Bash(gh issue list:*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/format-file.sh",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
