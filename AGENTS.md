@@ -86,9 +86,12 @@ While iterating, run one package's tests matching a file name with `pnpm -F prim
 - **Other sessions may be at work in other worktrees.** Tests start their own server, so they are safe
   to run at the same time. `pnpm start` takes the next port when 1234 is taken, so open the URL it
   prints: 1234 may be another worktree's. Stop only the servers you started.
-- **Use one worktree per session.** Sessions in the same one share its Git index, its `dist/`, and the
-  files in `packages/scripts/tests/data/`, which tests rewrite while they run. Even separate worktrees
-  share `git stash`, so set work aside with a commit instead.
+- **Don't create a worktree unless asked.** Work in the checkout your session started in, and start each
+  change with a new branch there: `git switch --no-track -c <branch> origin/main`. If the checkout has
+  uncommitted changes you didn't make, or another session is using it, ask rather than add a worktree:
+  sessions in the same one share its Git index, its `dist/`, and the files in
+  `packages/scripts/tests/data/`, which tests rewrite while they run.
+- **Worktrees share `git stash`**, so set work aside with a commit instead.
 - **A change to styles, dependencies or the build** also needs a production build, which can behave
   differently, and is what CI tests: `pnpm -F primary build`, then `pnpm -F primary test-dist`, and
   the same for `ct`.
