@@ -230,6 +230,43 @@ test.describe("the share feature", () => {
   });
 });
 
+test.describe("the address bar", () => {
+  test("keeps the chosen city after a reload", async ({ page, baseURL }) => {
+    await loadMap(page);
+    const title = page.locator(".scorecard-title");
+    await expect(title).toHaveText("Parking lots in Atlanta, GA");
+    expect(page.url()).toEqual(`${baseURL}/`);
+
+    await page.click(".choices");
+    await page.click('.choices__item--choice >> text="Anchorage, AK"');
+    await expect(page).toHaveURL(`${baseURL}/#city=anchorage-ak`);
+
+    await page.reload();
+    await expect(title).toHaveText("Parking lots in Anchorage, AK");
+  });
+
+  test("moves the map when it is edited", async ({ page }) => {
+    const editAddress = (hash: string) =>
+      page.evaluate((newHash) => {
+        window.location.hash = newHash;
+      }, hash);
+    await loadMap(page, "#city=tucson-az");
+    const title = page.locator(".scorecard-title");
+
+    await editAddress("city=anchorage-ak");
+    await expect(title).toHaveText("Parking lots in Anchorage, AK");
+    await expect(page.locator("#anchorage-ak")).toBeInViewport();
+
+    // An unknown city is ignored, and going back still works after it.
+    await editAddress("city=bad-city");
+    await expect(page).toHaveURL(/#city=bad-city$/);
+    await expect(title).toHaveText("Parking lots in Anchorage, AK");
+    await page.goBack();
+    await page.goBack();
+    await expect(title).toHaveText("Parking lots in Tucson, AZ");
+  });
+});
+
 /** Drag the map sideways by exactly `distance` pixels. */
 async function dragMap(page: Page, distance: number): Promise<void> {
   // With inertia, the map keeps sliding by an amount that depends on how fast the mouse events arrive.
