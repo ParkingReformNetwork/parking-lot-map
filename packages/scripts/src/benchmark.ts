@@ -149,10 +149,8 @@ interface RunResult {
 // browser has actually PAINTED the new scorecard -- i.e. what the user
 // perceives.
 //
-// Choices.js only mirrors the currently-selected option into the underlying
-// native `<select>` (the rest of the choices exist only in its own internal
-// store, rendered as `.choices__item--choice` divs) -- so we can't just set
-// `select.value`. Instead we dispatch the same event Choices.js itself
+// Setting `select.value` would skip the work that Choices.js does when a
+// visitor chooses a city. Instead we dispatch the same event Choices.js itself
 // listens for: it binds `mousedown` in the capture phase on its outer
 // container (see `Choices.prototype._onMouseDown` in choices.js) and walks
 // up from `event.target` to find the `[data-choice]` item, so a synthetic
@@ -306,8 +304,6 @@ async function runOnce(browser: Browser): Promise<RunResult> {
         dataUrl: largest ? largest.name : "",
         scorecardReadyMs: bench.scorecardReady,
         paintedMs: bench.painted,
-        // The native `<select>` only mirrors the currently-selected option;
-        // Choices.js renders the full list as `.choices__item--choice` divs.
         numCities: document.querySelectorAll(selector).length,
       };
     }, CHOICE_ITEM);
