@@ -72,6 +72,12 @@ from the code, the types or the test name, leave it out.
   is likely to relitigate the decision. **Mark anything unresolved `**Open:**`** so it is greppable.
 - **The README covers what someone runs**, not how the build is wired.
 
+## What a visitor reads
+
+Visitors range from parking experts to people who have never thought about parking, in many countries.
+Before you write anything they read, even as a draft in a plan, read
+`.claude/rules/writing-for-visitors.md`.
+
 ## Verifying a change
 
 Run `pnpm lint && pnpm check && pnpm test` before saying a change works, however narrow the change.
