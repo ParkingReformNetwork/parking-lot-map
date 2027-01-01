@@ -7,7 +7,6 @@
   },
   "dependencies": {
     "choices.js": "^11.2.4",
-    "leaflet": "2.0.0-beta.6",
-    "lodash-es": "^4.18.1"
+    "leaflet": "2.0.0-beta.6"
   }
 }

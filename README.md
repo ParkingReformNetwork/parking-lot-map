@@ -22,7 +22,7 @@ All the commands take place in a _terminal_, a text-based interface for interact
 You will also need to install:
 
 - Git, which we use for "version control": https://git-scm.com/book/en/v2/Getting-Started-Installing-Git
-- NPM, which is how we run JavaScript and our tests. Use the LTS at https://nodejs.dev/en/download/
+- Node.js, which is how we run JavaScript and our tests. Use the LTS at https://nodejs.dev/en/download/
 
 To run the below commands, open your terminal app. Make sure you have `git clone`d the fork of your repository somewhere on your machine. Then, use `cd <directory>` to navigate there, e.g. `cd code/parking-lot-map`.
 

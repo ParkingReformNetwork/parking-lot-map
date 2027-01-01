@@ -89,8 +89,7 @@ While iterating, run one package's tests matching a file name with `pnpm -F prim
 - **Don't create a worktree unless asked.** Work in the checkout your session started in, and start each
   change with a new branch there: `git switch --no-track -c <branch> origin/main`. If the checkout has
   uncommitted changes you didn't make, or another session is using it, ask rather than add a worktree:
-  sessions in the same one share its Git index, its `dist/`, and the files in
-  `packages/scripts/tests/data/`, which tests rewrite while they run.
+  sessions in the same one share its Git index and its `dist/`.
 - **Worktrees share `git stash`**, so set work aside with a commit instead.
 - **A change to styles, dependencies or the build** also needs a production build, which can behave
   differently, and is what CI tests: `pnpm -F primary build`, then `pnpm -F primary test-dist`, and

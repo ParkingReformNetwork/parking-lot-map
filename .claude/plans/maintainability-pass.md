@@ -62,13 +62,14 @@ away. `primary` groups its files in `header/` and `map/`, as `packages/shared/sr
   back.
 - `ct`'s `integration.test.ts` becomes part of its `cityPicker.test.ts`.
 
-## PR 2: Split the scripts' shared code by subject
+## PR 2 (done): Split the scripts' shared code by subject
 
 `base.ts` holds the arguments, the city IDs, reading files, the boundaries and the parking lots.
 
-- **Split it** into `args.ts`, `cityStats.ts`, `cityBoundaries.ts` and `parkingLots.ts`. `cityStats.ts` gets `readCityStats()`,
-  `findCityId()` and `createNewCityId()`. `readJson()` joins `writeJson()` in `formatJson.ts`, renamed to `json.ts`.
-- **No more `addCity: boolean`.** `findCityId()` and `createNewCityId()` check whether the city exists before anything is
+- **Split it** into `args.ts`, `cityId.ts`, `newShape.ts`, `cityBoundaries.ts` and `parkingLots.ts`. `cityId.ts` gets
+  `readCityStats()`, `findCityId()`, `createCityId()` and `compareIds()`. `readJson()` joins `writeJson()` in `formatJson.ts`,
+  renamed to `json.ts`.
+- **No more `addCity: boolean`.** `findCityId()` and `createCityId()` check whether the city exists before anything is
   written, so the scripts can share:
   - `readNewShape(path)`, which checks that the file has one feature. That check is written twice today.
   - `setBoundary(boundaries, cityId, shape)`, which is pure, and returns the boundaries in order with this one added or
@@ -79,7 +80,7 @@ away. `primary` groups its files in `header/` and `map/`, as `packages/shared/sr
   leaves no boundary behind for the next run to add again.
 - **Tests call the pure functions**, and so no longer rewrite `tests/data/`. Delete the files there that were only for that, and
   the warning in `AGENTS.md`.
-- **`parseCityIdFromJson()` moves into `createNewCityId()`**, its only caller, with its tests and `lodash-es`. It reads no JSON.
+- **`parseCityIdFromJson()` and `createNewCityId()` become one `createCityId()`**, with their tests and `lodash-es`.
 - `runScript()` drops its check for a test environment, since no test imports a script that calls it.
 - In `dataFolder.test.ts`, check the order with `compareIds()`, which is what writes it. Its first test names a file that no
   longer exists, and one in `base.test.ts` says “exactly 1 argument” for two.
