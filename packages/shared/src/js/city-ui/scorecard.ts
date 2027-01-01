@@ -8,7 +8,10 @@ import type {
 import type { ViewStateManager } from "../state/ViewState";
 
 export interface ScorecardValues {
-  header: string;
+  title: string;
+  percentageLine: string;
+  isCommunityMaintained: boolean;
+  /** HTML, since some entries have a link. */
   listEntries: string[];
 }
 
@@ -16,38 +19,15 @@ export type ScorecardFormatter<T extends BaseCityStats> = (
   stats: T,
 ) => ScorecardValues;
 
-function generateScorecard(values: ScorecardValues): string {
-  const accordion = `<details class="scorecard-accordion">
-      <summary class="scorecard-accordion-toggle">
-        <span id="scorecard-accordion-title" class="scorecard-accordion-title">Additional details</span>
-        <div class="scorecard-accordion-icon-container" aria-hidden="true">
-          <svg class="chevron-down-icon" title="expand additional details"><use href="#icon-chevron-down"></use></svg>
-          <svg class="chevron-up-icon" title="collapse additional details"><use href="#icon-chevron-up"></use></svg>
-        </div>
-      </summary>
-      <section
-        class="scorecard-accordion-content"
-        aria-describedby="scorecard-accordion-title"
-      >
-        <ul>
-        ${values.listEntries.map((e) => `<li>${e}</li>`).join("\n")}
-        </ul>
-      </section>
-    </details>
-  `;
-  const lotsError = `<div class="scorecard-lots-error" role="alert"></div>`;
-  return values.header + lotsError + accordion;
-}
-
 export function formatHeader(args: {
   name: string;
   percentage: string;
   boundaryDescription: string;
-}): string {
-  return `
-    <h1 class="scorecard-title">Parking lots in ${args.name}</h1>
-    <p>${args.percentage} of the ${args.boundaryDescription} is off-street parking</p>
-    `;
+}): Pick<ScorecardValues, "title" | "percentageLine"> {
+  return {
+    title: `Parking lots in ${args.name}`,
+    percentageLine: `${args.percentage} of the ${args.boundaryDescription} is off-street parking`,
+  };
 }
 
 export function formatReformLine(
@@ -74,7 +54,7 @@ function reloadAtCity(cityId: CityId): void {
 /**
  * Say that the current city's parking lots are missing. Otherwise, the empty boundary looks like a city with no parking.
  *
- * The message goes away with the city, since the score card is drawn again.
+ * `subscribeScorecard` removes the message when the city changes.
  *
  * *Rejected: trying again without a reload, because browsers remember that an `import()` failed. Also, after a deploy
  * the old page may ask for a file that no longer exists.*
@@ -96,11 +76,33 @@ export default function subscribeScorecard<T extends BaseCityStats>(
   cityEntries: CityEntryCollection<T>,
   scorecardFormatter: ScorecardFormatter<T>,
 ): void {
-  viewState.subscribeToCity("generate scorecard", (cityId) => {
-    const scorecardContainer = document.querySelector(".scorecard-container");
-    if (!scorecardContainer) return;
-    scorecardContainer.innerHTML = generateScorecard(
-      scorecardFormatter(getCityEntry(cityEntries, cityId).stats),
-    );
+  const container = document.querySelector<HTMLElement>(".scorecard-container");
+  const title = document.querySelector(".scorecard-title");
+  const percentage = document.querySelector(".scorecard-percentage");
+  const communityWarning = document.querySelector<HTMLElement>(
+    ".community-contribution-warning",
+  );
+  const lotsError = document.querySelector(".scorecard-lots-error");
+  const detailsList = document.querySelector(".scorecard-details-list");
+  if (
+    !container ||
+    !title ||
+    !percentage ||
+    !communityWarning ||
+    !lotsError ||
+    !detailsList
+  )
+    return;
+
+  viewState.subscribeToCity("update scorecard", (cityId) => {
+    const values = scorecardFormatter(getCityEntry(cityEntries, cityId).stats);
+    title.textContent = values.title;
+    percentage.textContent = values.percentageLine;
+    communityWarning.hidden = !values.isCommunityMaintained;
+    lotsError.replaceChildren();
+    detailsList.innerHTML = values.listEntries
+      .map((entry) => `<li>${entry}</li>`)
+      .join("");
+    container.hidden = false;
   });
 }
