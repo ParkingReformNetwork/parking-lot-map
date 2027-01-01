@@ -49,7 +49,7 @@ jobs:
       - name: Check that no image changed
         id: compare
         run: |
-          changed=$(git status --porcelain --untracked-files=all 'packages/*/tests/screenshots')
+          changed=$(git status --porcelain --untracked-files=all 'packages/*/tests/screenshots/*')
           if [[ -n $changed ]]; then
             echo "$changed"
             echo "::error::This changes how the maps look. If you meant it to, update the images: see 'Update the screenshots' in the README."
