@@ -13,6 +13,8 @@ jobs:
   deploy_staging:
     if: github.repository_owner == 'ParkingReformNetwork'
     runs-on: ubuntu-latest
+    env:
+      SITES_DIR: /var/www/${{ secrets.PRN_SERVER_HOST }}
     steps:
       - name: Check out repository code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -29,38 +31,13 @@ jobs:
       - name: Test 'ct'
         run: pnpm -F ct test-dist
 
-      - name: Archive dist/ contents
-        run: |
-          cd packages/primary/dist
-          tar -czf ../../../dist_contents__primary.tar.gz *
-          cd ../../ct/dist
-          tar -czf ../../../dist_contents__ct.tar.gz *
-
+      - name: Set up SSH
+        uses: ./.github/actions/setup-ssh
+        with:
+          host: ${{ secrets.PRN_FTP_HOST }}
+          username: ${{ secrets.PRN_SERVER_USERNAME }}
+          private-key: ${{ secrets.PRN_SERVER_PRIVATE_KEY }}
       - name: Copy 'primary' to server
-        uses: appleboy/scp-action@ff85246acaad7bdce478db94a363cd2bf7c90345 # v1.0.0
-        with:
-          host: ${{ secrets.PRN_FTP_HOST }}
-          username: ${{ secrets.PRN_SERVER_USERNAME }}
-          key: ${{ secrets.PRN_SERVER_PRIVATE_KEY }}
-          source: dist_contents__primary.tar.gz
-          target: /var/www/${{ secrets.PRN_SERVER_HOST }}/plm-staging
+        run: rsync --recursive --compress --verbose packages/primary/dist/ "prn-server:$SITES_DIR/plm-staging/"
       - name: Copy 'ct' to server
-        uses: appleboy/scp-action@ff85246acaad7bdce478db94a363cd2bf7c90345 # v1.0.0
-        with:
-          host: ${{ secrets.PRN_FTP_HOST }}
-          username: ${{ secrets.PRN_SERVER_USERNAME }}
-          key: ${{ secrets.PRN_SERVER_PRIVATE_KEY }}
-          source: dist_contents__ct.tar.gz
-          target: /var/www/${{ secrets.PRN_SERVER_HOST }}/ct-parking-lots-staging
-
-      - name: Extract on server
-        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
-        with:
-          host: ${{ secrets.PRN_FTP_HOST }}
-          username: ${{ secrets.PRN_SERVER_USERNAME }}
-          key: ${{ secrets.PRN_SERVER_PRIVATE_KEY }}
-          script: |
-            tar -xzf /var/www/${{ secrets.PRN_SERVER_HOST }}/plm-staging/dist_contents__primary.tar.gz -C /var/www/${{ secrets.PRN_SERVER_HOST }}/plm-staging
-            rm /var/www/${{ secrets.PRN_SERVER_HOST }}/plm-staging/dist_contents__primary.tar.gz
-            tar -xzf /var/www/${{ secrets.PRN_SERVER_HOST }}/ct-parking-lots-staging/dist_contents__ct.tar.gz -C /var/www/${{ secrets.PRN_SERVER_HOST }}/ct-parking-lots-staging
-            rm /var/www/${{ secrets.PRN_SERVER_HOST }}/ct-parking-lots-staging/dist_contents__ct.tar.gz
+        run: rsync --recursive --compress --verbose packages/ct/dist/ "prn-server:$SITES_DIR/ct-parking-lots-staging/"

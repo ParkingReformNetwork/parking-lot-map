@@ -10,8 +10,6 @@ The repo gets little active development, so upkeep has to be cheap: few pull req
   has none.
 - **Dependabot's security updates are on, but fail.** They report `security_update_not_possible` for most of the open alerts, which are
   in packages that ours pull in, such as `follow-redirects` and `browserslist`.
-- **The deploys trust a download that nobody checks.** `appleboy/scp-action` and `appleboy/ssh-action` are pinned to a commit, but each
-  downloads a program when it runs, without verifying a checksum, and gives it the server's SSH key.
 
 ## Decisions
 
@@ -24,15 +22,16 @@ The repo gets little active development, so upkeep has to be cheap: few pull req
   checking the checksums ourselves, because its scripts download and run the program in one step.*
 - *Rejected: caching dependencies in CI, because installing them takes about 5 seconds.*
 
-## PR 1: Deploy without the `appleboy` actions
+## PR 1 (done): Deploy without the `appleboy` actions
 
 - A local action, `.github/actions/setup-ssh`, which both deploys use. It writes the key to a file that only the runner's user can read,
   writes `known_hosts`, and adds an entry to `~/.ssh/config`, so that the later steps only run `ssh` and `rsync`.
   Prod needs a checkout step first, as it has none today and a local action is read from the repo.
 - Pass secrets to scripts through `env`, rather than writing `${{ secrets.… }}` inside them. A local action can't read secrets, so the
   workflows pass them as inputs.
-- Check the server's identity against a new secret, `PRN_SERVER_KNOWN_HOSTS`. Don't turn off `StrictHostKeyChecking`, and don't run
-  `ssh-keyscan` in the workflow, since it trusts whichever server answers.
+- Check the server's identity against its public key, committed as `.github/actions/setup-ssh/known_hosts`. It was scanned once, since
+  nobody here can log in to the server to compare it. Don't turn off `StrictHostKeyChecking`, and don't run `ssh-keyscan` in a deploy,
+  since it trusts whichever server answers.
 - Staging: `rsync` each `dist/` straight to its folder on the server, which replaces the steps that archive, copy and extract. Leave out
   `--delete`, because today's deploy doesn't remove old files either.
 - Prod: run the same two `rsync` commands on the server over `ssh`. Start the remote script with `set -e`, so that a failed first copy
@@ -52,13 +51,6 @@ The repo gets little active development, so upkeep has to be cheap: few pull req
 - `.github/dependabot.yml` for npm and GitHub Actions, as Decisions describes. It comes last, so that it opens with nothing to do.
 - For GitHub Actions, list both `/` and `/.github/actions/setup` under `directories`. `/` covers only the workflows, so the `setup-node`
   pin would otherwise never be updated.
-
-## For me to do in GitHub's settings
-
-- Before PR 1 lands, add the secret `PRN_SERVER_KNOWN_HOSTS`: the output of `ssh-keyscan` for the host in `PRN_FTP_HOST`, once its
-  fingerprint is checked against one from the server itself.
-- Turn on push protection, the one security setting still off.
-- Under Actions > General, require actions to be pinned to a full-length commit SHA, so that an unpinned one can't come back.
 
 ## Verification
 

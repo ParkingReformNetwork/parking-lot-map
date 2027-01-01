@@ -1,0 +1,38 @@
+name: Set up SSH
+description: Let later steps reach the server as `prn-server`, with ssh and rsync. Check out the code first.
+inputs:
+  host:
+    description: The server's hostname
+    required: true
+  username:
+    description: The user to log in as
+    required: true
+  private-key:
+    description: The user's private SSH key
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Write the SSH config
+      shell: bash
+      env:
+        SERVER: ${{ inputs.host }}
+        USERNAME: ${{ inputs.username }}
+        PRIVATE_KEY: ${{ inputs.private-key }}
+      run: |
+        umask 077
+        mkdir -p ~/.ssh
+        printf '%s\n' "$PRIVATE_KEY" | tr -d '\r' > ~/.ssh/prn_server
+        cp "$GITHUB_ACTION_PATH/known_hosts" ~/.ssh/prn_known_hosts
+        cat >> ~/.ssh/config <<EOF
+        Host prn-server
+          HostName $SERVER
+          User $USERNAME
+          IdentityFile ~/.ssh/prn_server
+          IdentitiesOnly yes
+          HostKeyAlias prn-server
+          UserKnownHostsFile ~/.ssh/prn_known_hosts
+          StrictHostKeyChecking yes
+          BatchMode yes
+          ConnectTimeout 30
+        EOF
