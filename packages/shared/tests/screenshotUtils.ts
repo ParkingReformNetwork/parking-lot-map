@@ -5,16 +5,7 @@ import {
   type Page,
 } from "@playwright/test";
 
-/** Leaves out the map's background, which other sites serve and can change at any time. */
-export async function blockOtherSites(page: Page): Promise<void> {
-  await page.route(
-    ({ hostname }) => !["127.0.0.1", "localhost"].includes(hostname),
-    (route) => route.abort(),
-  );
-}
-
 export async function openMap(page: Page, hash = ""): Promise<void> {
-  await blockOtherSites(page);
   await page.goto(hash);
   // The app shows the score card last, so by now every button works.
   await expect(page.locator(".scorecard-container")).toBeVisible();

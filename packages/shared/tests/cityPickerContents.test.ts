@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
+import { convertToChoicesJs } from "../src/js/city-ui/cityPickerContents";
 import type { SearchableCity } from "../src/js/city-ui/citySearch";
-import { convertToChoicesJs } from "../src/js/city-ui/dropdownUtils";
 import { parseCityId } from "../src/js/model/cityId";
 
 function createCity(id: string, name: string): SearchableCity {
@@ -27,7 +27,7 @@ test.describe("convertToChoicesJs()", () => {
       { label: "hidden", cities: [] },
       { label: "group 2", cities: [city2, city3] },
     ];
-    expect(convertToChoicesJs({ useGroups: true, value: input })).toEqual([
+    expect(convertToChoicesJs({ useGroups: true, groups: input })).toEqual([
       {
         value: "group 1",
         label: "group 1",
@@ -45,7 +45,7 @@ test.describe("convertToChoicesJs()", () => {
 
   test("don't use groups", () => {
     const input = [city1, city2, city3];
-    expect(convertToChoicesJs({ useGroups: false, value: input })).toEqual([
+    expect(convertToChoicesJs({ useGroups: false, cities: input })).toEqual([
       city1Choice,
       city2Choice,
       city3Choice,

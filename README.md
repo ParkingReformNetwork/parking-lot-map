@@ -136,7 +136,7 @@ Then, save your changes in Git (in a new branch) and open a pull request. See th
 
 Export the GeoJSON file and save it as the file `parking-lots-update.geojson` in the root of this repository. If the file already exists, overwrite it with your new data.
 
-Then, determine the city/state name. This is the same as what we show in the city toggle on the site, e.g. `St. Louis, MO`.
+Then, determine the city/state name. This is the same as what we show in the city picker on the site, e.g. `St. Louis, MO`.
 
 Now, run the following command, but replace the last part with the city/state name (in single quotes!). If you're adding to the Connecticut map, replace 'primary' with 'ct'.
 
@@ -152,7 +152,7 @@ Then, save your changes in Git (in a new branch) and open a pull request. See th
 
 Export the GeoJSON file and save it as the file `city-update.geojson` in the root of this repository. If the file already exists, overwrite it with your new data.
 
-Then, determine the city/state name. This is the same as what we show in the city toggle on the site, e.g. `St. Louis, MO`.
+Then, determine the city/state name. This is the same as what we show in the city picker on the site, e.g. `St. Louis, MO`.
 
 Now, run the following command, but replace the last part with the city/state name (in single quotes!). If you're adding to the Connecticut map, replace 'primary' with 'ct'.
 

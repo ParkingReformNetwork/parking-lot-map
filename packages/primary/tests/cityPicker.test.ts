@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { readCityStats } from "@prn-parking-lots/shared/tests/integrationUtils.ts";
-import createDropdownRequest from "../src/js/dropdownRequest";
+import createCityPickerContents from "../src/js/cityPicker";
 import { NICKNAMES, STATE_NAMES } from "../src/js/searchTerms";
 
-test("createDropdownRequest", () => {
+test("createCityPickerContents", () => {
   const common = {
     percentage: "",
     cityType: "",
@@ -25,9 +25,9 @@ test("createDropdownRequest", () => {
       contribution: "some-email@web.com",
     },
   };
-  expect(createDropdownRequest(input)).toEqual({
+  expect(createCityPickerContents(input)).toEqual({
     useGroups: true,
-    value: [
+    groups: [
       {
         label: "Official maps",
         cities: [

@@ -39,7 +39,7 @@ What the map does stays as it is. The problems, roughly by how much they get in 
   could hide a missing city goes away with PR 11.*
 - **For `/test-rigor`, not this pass**: the browser tests of both apps, where `ct` repeats two of `primary`'s.
 
-## PR 1: Keep test runs out of Google Analytics
+## PR 1 (done): Keep test runs out of Google Analytics
 
 A bug: every browser test of `primary` that stays open long enough sends a visit to the live Google Analytics, on our computers
 and in CI. The tests also load map tiles from Stadia Maps.
@@ -74,7 +74,7 @@ The fix:
 
 Delete `#lots-toggle` from `primary`'s `index.html`, and `handleLotsToggle()` from `ParkingLotLoader.ts`.
 
-## PR 4: Call the city picker one thing
+## PR 4 (done): Call the city picker one thing
 
 Only names change, and no screenshot does. The left column has the names after #407.
 
@@ -127,7 +127,7 @@ away.
 - **One way to open the map.** `loadMap()` and `openMap()` do the same job, so keep `openMap()`, which waits for the score card.
   Put it with `setZoom()` and `zoomOut()` in `packages/shared/tests/mapUtils.ts`.
 - **Add `chooseCity(page, name)` and `expectCity(page, name)`** there. They replace 6 copies of the clicks and most of the 11
-  uses of `.scorecard-title`. `getCurrentCity()` and `getAllDropdownValues()` go away, since they read the page without waiting
+  uses of `.scorecard-title`. `getCurrentCity()` and `getAllCityPickerValues()` go away, since they read the page without waiting
   for it.
 - “correctly load the city score card” formats every line again. Have it check the title and one detail, since
   `formatScorecard()` has unit tests. PR 10 then doesn't need to change it.

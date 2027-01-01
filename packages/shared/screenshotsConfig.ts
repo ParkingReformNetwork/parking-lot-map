@@ -1,4 +1,5 @@
 import { defineConfig, type PlaywrightTestConfig } from "@playwright/test";
+import { BLOCK_OTHER_SITES } from "./playwrightConfig.ts";
 
 const URL = "http://127.0.0.1:8080";
 
@@ -21,7 +22,9 @@ export default function screenshotsConfig(): PlaywrightTestConfig {
       // The smallest embed we support, where a part of the page is the most likely to run out of room.
       viewport: { width: 335, height: 600 },
       // Chromium otherwise redraws only part of what changed, which can leave the edges of text a shade off.
-      launchOptions: { args: ["--disable-partial-raster"] },
+      launchOptions: {
+        args: ["--disable-partial-raster", BLOCK_OTHER_SITES],
+      },
     },
     webServer: {
       command:

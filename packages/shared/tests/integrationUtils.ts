@@ -47,7 +47,7 @@ export async function readCityStats<T extends BaseCityStats>(): Promise<
   return JSON.parse(raw.toString()) as CityStatsCollection<T>;
 }
 
-export async function getAllDropdownValues(page: Page): Promise<string[]> {
+export async function getAllCityPickerValues(page: Page): Promise<string[]> {
   const result = await page.$$eval(".choices__item--choice", (elements) =>
     Array.from(elements.map((opt) => opt.textContent?.trim() ?? "")),
   );
@@ -60,10 +60,10 @@ export async function getCurrentCity(
 ): Promise<{ scorecardTitle: string; cityId: CityId }> {
   const [scorecardTitle, cityId] = await page.evaluate(() => {
     const title = document.querySelector(".scorecard-title")!.textContent!;
-    const cityToggle = (
-      document.querySelector("#city-dropdown") as HTMLSelectElement
+    const cityPickerValue = (
+      document.querySelector("#city-picker") as HTMLSelectElement
     ).value;
-    return [title, cityToggle];
+    return [title, cityPickerValue];
   });
   return { scorecardTitle, cityId: parseCityId(cityId) };
 }

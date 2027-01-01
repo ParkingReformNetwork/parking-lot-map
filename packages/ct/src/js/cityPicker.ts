@@ -1,15 +1,15 @@
-import type { DropdownRequest } from "@prn-parking-lots/shared/src/js/city-ui/dropdownUtils";
+import type { CityPickerContents } from "@prn-parking-lots/shared/src/js/city-ui/cityPickerContents";
 import { cityIdEntries } from "@prn-parking-lots/shared/src/js/model/cityId.ts";
 import type { CityStatsCollection } from "@prn-parking-lots/shared/src/js/model/types";
 
 import type { CityStats } from "./types";
 
-export default function createDropdownRequest(
+export default function createCityPickerContents(
   data: CityStatsCollection<CityStats>,
-): DropdownRequest {
+): CityPickerContents {
   return {
     useGroups: false,
-    value: cityIdEntries(data).map(([id, { name, county }]) => ({
+    cities: cityIdEntries(data).map(([id, { name, county }]) => ({
       id,
       name,
       nicknames: [],

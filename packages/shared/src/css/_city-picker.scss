@@ -22,7 +22,7 @@
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
 
-    // Ensure the dropdown does not ever make the header too tall if we have long
+    // Ensure the city picker does not ever make the header too tall if we have long
     // entries. Note that the scorecard will already show the full title of the
     // selected city.
     .choices__list--single .choices__item--selectable {
@@ -60,7 +60,7 @@ div.choices__item.choices__item--choice.choices__item--selectable {
 
 .choices__list--dropdown,
 .choices__list[aria-expanded] {
-  z-index: zindex.$dropdown;
+  z-index: zindex.$city-picker;
   color: colors.$black;
   // Choices.js breaks a long name in the middle of a word.
   word-break: normal;
