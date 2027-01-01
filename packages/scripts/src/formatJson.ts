@@ -47,5 +47,8 @@ export async function writeJson(
   filePath: string,
   data: unknown,
 ): Promise<void> {
-  await fs.writeFile(filePath, await formatJson(JSON.stringify(data)));
+  // Biome leaves an object on one line if it was written that way, so indent
+  // first. Otherwise, updating one city would reformat every other one.
+  const indented = JSON.stringify(data, null, 2);
+  await fs.writeFile(filePath, await formatJson(indented));
 }
