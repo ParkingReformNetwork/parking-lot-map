@@ -5,6 +5,7 @@ import subscribeScorecard, {
 } from "./city-ui/scorecard";
 
 import initAbout from "./layout/about";
+import syncAddressWithCity from "./layout/address";
 import maybeDisableFullScreenIcon from "./layout/iframe";
 import { createMap } from "./layout/map";
 import subscribeShareLink from "./layout/share";
@@ -45,15 +46,13 @@ export default async function bootstrapApp<T extends BaseCityStats>(
   const parkingLotLoader = new ParkingLotLoader(map, args.data.parkingLots);
 
   const initialCityId = extractCityIdFromUrl(window.location.href);
-  const viewState = initViewState(
-    cityIdKeys(cityEntries),
-    initialCityId,
-    args.initialCity,
-  );
+  const cityIds = cityIdKeys(cityEntries);
+  const viewState = initViewState(cityIds, initialCityId, args.initialCity);
 
   initDropdown(args.dropdownRequest, viewState);
   subscribeScorecard(viewState, cityEntries, args.scorecardFormatter);
   subscribeShareLink(viewState);
+  syncAddressWithCity(viewState, cityIds);
   subscribeSnapToCity(viewState, map, cityEntries);
   parkingLotLoader.subscribe(viewState);
 

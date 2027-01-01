@@ -203,6 +203,7 @@ graph TD
 
     C[share link URL]
     S[full-screen URL]
+    W[address bar]
 
     B[map data loaded]
     D[scorecard entry]
@@ -227,6 +228,8 @@ graph TD
 
     A -->|controls| C
     A -->|controls| S
+    A -->|controls| W
+    W -->|can change| A
 
     A -->|controls| B
     A -->|controls| D

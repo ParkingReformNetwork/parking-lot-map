@@ -23,6 +23,7 @@ export function extractCityIdFromUrl(windowUrl: string): CityId | null {
     return null;
   const anchor = windowUrl.split("#")[1];
   const arg = anchor.split("=")[1];
+  if (!arg) return null;
   return parseCityId(arg.toLowerCase().replace(".", ""));
 }
 

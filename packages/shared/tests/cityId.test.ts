@@ -13,6 +13,7 @@ test.describe("extractCityIdFromUrl()", () => {
     expect(extractCityIdFromUrl("https://parking.org")).toBeNull();
     expect(extractCityIdFromUrl("https://parking.org#shoup")).toBeNull();
     expect(extractCityIdFromUrl("https://parking.org#city")).toBeNull();
+    expect(extractCityIdFromUrl("https://parking.org#city=")).toBeNull();
     expect(
       extractCityIdFromUrl("https://parking.org#parking-reform-map"),
     ).toBeNull();
