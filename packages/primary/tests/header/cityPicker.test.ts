@@ -11,24 +11,23 @@ import { NICKNAMES, STATE_NAMES } from "../../src/js/searchTerms";
 
 test("createCityPickerContents", () => {
   const common = {
-    percentage: "",
+    percentage: 0,
     cityType: "",
-    population: "",
-    urbanizedAreaPopulation: "",
+    population: 0,
+    urbanizedAreaPopulation: 0,
     parkingScore: null,
-    reforms: "",
-    url: null,
+    reforms: null,
   };
   const input = {
     "city1-ny": {
       ...common,
       name: "City 1, NY",
-      contribution: null,
+      maintainerEmail: null,
     },
     "new-york-ny": {
       ...common,
       name: "New York, NY",
-      contribution: "some-email@web.com",
+      maintainerEmail: "some-email@web.com",
     },
   };
   expect(createCityPickerContents(input)).toEqual({

@@ -1,22 +1,26 @@
 import {
+  formatCount,
   formatHeader,
-  formatReformLine,
   type ScorecardValues,
 } from "@prn-parking-lots/shared/src/js/scorecard.ts";
 
-import type { CityStats } from "./types.ts";
+import type { CityStats, Reforms } from "./types.ts";
+
+export function formatReformLine({ status, url }: Reforms): string {
+  return `Parking reforms ${status} (<a class="external-link" title="view parking reform details" href="${url}" target="_blank">details</a>)`;
+}
 
 export default function formatScorecard(stats: CityStats): ScorecardValues {
   const listEntries = [
-    stats.parkingScore
+    stats.parkingScore !== null
       ? `${stats.parkingScore}/100 parking score (lower is better)`
       : null,
     `City type: ${stats.cityType}`,
-    `${stats.population} city residents`,
-    `${stats.urbanizedAreaPopulation} urbanized area residents`,
-    stats.reforms ? formatReformLine(stats.reforms, stats.url) : null,
-    stats.contribution
-      ? `<a href="mailto:${stats.contribution}">Email data maintainer</a>`
+    `${formatCount(stats.population)} city residents`,
+    `${formatCount(stats.urbanizedAreaPopulation)} urbanized area residents`,
+    stats.reforms ? formatReformLine(stats.reforms) : null,
+    stats.maintainerEmail
+      ? `<a href="mailto:${stats.maintainerEmail}">Email data maintainer</a>`
       : null,
   ].filter((entry) => entry !== null);
 
@@ -26,7 +30,7 @@ export default function formatScorecard(stats: CityStats): ScorecardValues {
       percentage: stats.percentage,
       boundaryDescription: "central city",
     }),
-    isCommunityMaintained: Boolean(stats.contribution),
+    isCommunityMaintained: Boolean(stats.maintainerEmail),
     listEntries,
   };
 }

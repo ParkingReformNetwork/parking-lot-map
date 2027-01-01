@@ -1,1331 +1,1331 @@
 {
   "ansonia-center": {
     "name": "Ansonia - Center",
-    "percentage": "26%",
-    "population": "18,918",
+    "percentage": 26,
+    "population": 18918,
     "transitStation": "Ansonia Station",
     "county": "New Haven County"
   },
   "ashford-warrenville": {
     "name": "Ashford - Warrenville",
-    "percentage": "12%",
-    "population": "4,191",
+    "percentage": 12,
+    "population": 4191,
     "transitStation": null,
     "county": "Windham County"
   },
   "avon-center": {
     "name": "Avon - Center",
-    "percentage": "34%",
-    "population": "18,932",
+    "percentage": 34,
+    "population": 18932,
     "transitStation": null,
     "county": "Hartford County"
   },
   "beacon-falls-center": {
     "name": "Beacon Falls - Center",
-    "percentage": "15%",
-    "population": "6,000",
+    "percentage": 15,
+    "population": 6000,
     "transitStation": "Beacon Falls",
     "county": "New Haven County"
   },
   "berlin-kensington": {
     "name": "Berlin - Kensington",
-    "percentage": "30%",
-    "population": "20,175",
+    "percentage": 30,
+    "population": 20175,
     "transitStation": "Berlin Station",
     "county": "Hartford County"
   },
   "bethel-center": {
     "name": "Bethel - Center",
-    "percentage": "29%",
-    "population": "20,358",
+    "percentage": 29,
+    "population": 20358,
     "transitStation": "Bethel",
     "county": "Fairfield County"
   },
   "bethlehem-center": {
     "name": "Bethlehem - Center",
-    "percentage": "23%",
-    "population": "3,385",
+    "percentage": 23,
+    "population": 3385,
     "transitStation": null,
     "county": "Litchfield County"
   },
   "bloomfield-center": {
     "name": "Bloomfield - Center",
-    "percentage": "37%",
-    "population": "21,535",
+    "percentage": 37,
+    "population": 21535,
     "transitStation": null,
     "county": "Hartford County"
   },
   "bozrah-center": {
     "name": "Bozrah - Center",
-    "percentage": "21%",
-    "population": "2,429",
+    "percentage": 21,
+    "population": 2429,
     "transitStation": null,
     "county": "New London County"
   },
   "branford-center": {
     "name": "Branford - Center",
-    "percentage": "19%",
-    "population": "28,273",
+    "percentage": 19,
+    "population": 28273,
     "transitStation": "Branford",
     "county": "New Haven County"
   },
   "bridgeport-black-rock": {
     "name": "Bridgeport - Black Rock",
-    "percentage": "27%",
-    "population": "148,654",
+    "percentage": 27,
+    "population": 148654,
     "transitStation": "Fairfield Blackrock",
     "county": "Fairfield County"
   },
   "bridgeport-downtown": {
     "name": "Bridgeport - Downtown",
-    "percentage": "29%",
-    "population": "148,654",
+    "percentage": 29,
+    "population": 148654,
     "transitStation": "Bridgeport Station",
     "county": "Fairfield County"
   },
   "bridgeport-south-end": {
     "name": "Bridgeport - South End",
-    "percentage": "31%",
-    "population": "148,654",
+    "percentage": 31,
+    "population": 148654,
     "transitStation": null,
     "county": "Fairfield County"
   },
   "bridgeport-west-end": {
     "name": "Bridgeport - West End",
-    "percentage": "18%",
-    "population": "148,654",
+    "percentage": 18,
+    "population": 148654,
     "transitStation": null,
     "county": "Fairfield County"
   },
   "bridgewater-center": {
     "name": "Bridgewater - Center",
-    "percentage": "6%",
-    "population": "1,662",
+    "percentage": 6,
+    "population": 1662,
     "transitStation": null,
     "county": "Litchfield County"
   },
   "bristol-center": {
     "name": "Bristol - Center",
-    "percentage": "26%",
-    "population": "60,833",
+    "percentage": 26,
+    "population": 60833,
     "transitStation": null,
     "county": "Hartford County"
   },
   "brookfield-center": {
     "name": "Brookfield - Center",
-    "percentage": "26%",
-    "population": "17,528",
+    "percentage": 26,
+    "population": 17528,
     "transitStation": null,
     "county": "Fairfield County"
   },
   "brooklyn-center": {
     "name": "Brooklyn - Center",
-    "percentage": "19%",
-    "population": "8,450",
+    "percentage": 19,
+    "population": 8450,
     "transitStation": null,
     "county": "Windham County"
   },
   "brooklyn-east-brooklyn": {
     "name": "Brooklyn - East Brooklyn",
-    "percentage": "42%",
-    "population": "8,450",
+    "percentage": 42,
+    "population": 8450,
     "transitStation": null,
     "county": "Windham County"
   },
   "burlington-center": {
     "name": "Burlington - Center",
-    "percentage": "27%",
-    "population": "9,519",
+    "percentage": 27,
+    "population": 9519,
     "transitStation": null,
     "county": "Hartford County"
   },
   "canaan-center": {
     "name": "Canaan - Center",
-    "percentage": "9%",
-    "population": "1,080",
+    "percentage": 9,
+    "population": 1080,
     "transitStation": null,
     "county": "Litchfield County"
   },
   "canterbury-center": {
     "name": "Canterbury - Center",
-    "percentage": "37%",
-    "population": "5,045",
+    "percentage": 37,
+    "population": 5045,
     "transitStation": null,
     "county": "Windham County"
   },
   "canton-collinsville": {
     "name": "Canton - Collinsville",
-    "percentage": "25%",
-    "population": "10,124",
+    "percentage": 25,
+    "population": 10124,
     "transitStation": null,
     "county": "Hartford County"
   },
   "chaplin-center": {
     "name": "Chaplin - Center",
-    "percentage": "27%",
-    "population": "2,151",
+    "percentage": 27,
+    "population": 2151,
     "transitStation": null,
     "county": "Windham County"
   },
   "cheshire-center": {
     "name": "Cheshire - Center",
-    "percentage": "32%",
-    "population": "28,733",
+    "percentage": 32,
+    "population": 28733,
     "transitStation": null,
     "county": "New Haven County"
   },
   "chester-center": {
     "name": "Chester - Center",
-    "percentage": "20%",
-    "population": "3,749",
+    "percentage": 20,
+    "population": 3749,
     "transitStation": null,
     "county": "Middlesex County"
   },
   "clinton-center": {
     "name": "Clinton - Center",
-    "percentage": "35%",
-    "population": "13,185",
+    "percentage": 35,
+    "population": 13185,
     "transitStation": "Clinton",
     "county": "Middlesex County"
   },
   "colchester-center": {
     "name": "Colchester - Center",
-    "percentage": "28%",
-    "population": "15,555",
+    "percentage": 28,
+    "population": 15555,
     "transitStation": null,
     "county": "New London County"
   },
   "columbia-center": {
     "name": "Columbia - Center",
-    "percentage": "26%",
-    "population": "5,272",
+    "percentage": 26,
+    "population": 5272,
     "transitStation": null,
     "county": "Tolland County"
   },
   "coventry-center": {
     "name": "Coventry - Center",
-    "percentage": "32%",
-    "population": "12,235",
+    "percentage": 32,
+    "population": 12235,
     "transitStation": null,
     "county": "Tolland County"
   },
   "cromwell-center": {
     "name": "Cromwell - Center",
-    "percentage": "40%",
-    "population": "14,225",
+    "percentage": 40,
+    "population": 14225,
     "transitStation": null,
     "county": "Middlesex County"
   },
   "danbury-downtown": {
     "name": "Danbury - Downtown",
-    "percentage": "30%",
-    "population": "86,518",
+    "percentage": 30,
+    "population": 86518,
     "transitStation": null,
     "county": "Fairfield County"
   },
   "darien-center": {
     "name": "Darien - Center",
-    "percentage": "35%",
-    "population": "21,499",
+    "percentage": 35,
+    "population": 21499,
     "transitStation": "Darien Station",
     "county": "Fairfield County"
   },
   "darien-noroton-heights": {
     "name": "Darien - Noroton Heights",
-    "percentage": "52%",
-    "population": "21,499",
+    "percentage": 52,
+    "population": 21499,
     "transitStation": "Noroton Heights Station",
     "county": "Fairfield County"
   },
   "deep-river-center": {
     "name": "Deep River - Center",
-    "percentage": "26%",
-    "population": "4,415",
+    "percentage": 26,
+    "population": 4415,
     "transitStation": null,
     "county": "Middlesex County"
   },
   "derby-downtown": {
     "name": "Derby - Downtown",
-    "percentage": "20%",
-    "population": "12,325",
+    "percentage": 20,
+    "population": 12325,
     "transitStation": "Shelton-Derby",
     "county": "New Haven County"
   },
   "durham-center": {
     "name": "Durham - Center",
-    "percentage": "28%",
-    "population": "7,152",
+    "percentage": 28,
+    "population": 7152,
     "transitStation": null,
     "county": "Middlesex County"
   },
   "east-granby-center": {
     "name": "East Granby - Center",
-    "percentage": "28%",
-    "population": "5,214",
+    "percentage": 28,
+    "population": 5214,
     "transitStation": null,
     "county": "Hartford County"
   },
   "east-haddam-center": {
     "name": "East Haddam - Center",
-    "percentage": "29%",
-    "population": "8,875",
+    "percentage": 29,
+    "population": 8875,
     "transitStation": null,
     "county": "Middlesex County"
   },
   "east-hampton-center": {
     "name": "East Hampton - Center",
-    "percentage": "24%",
-    "population": "12,717",
+    "percentage": 24,
+    "population": 12717,
     "transitStation": null,
     "county": "Middlesex County"
   },
   "east-hartford-center": {
     "name": "East Hartford - Center",
-    "percentage": "38%",
-    "population": "51,045",
+    "percentage": 38,
+    "population": 51045,
     "transitStation": null,
     "county": "Hartford County"
   },
   "east-haven-center": {
     "name": "East Haven - Center",
-    "percentage": "18%",
-    "population": "27,923",
+    "percentage": 18,
+    "population": 27923,
     "transitStation": null,
     "county": "New Haven County"
   },
   "east-lyme-center": {
     "name": "East Lyme - Center",
-    "percentage": "36%",
-    "population": "18,693",
+    "percentage": 36,
+    "population": 18693,
     "transitStation": null,
     "county": "New London County"
   },
   "east-lyme-niantic": {
     "name": "East Lyme - Niantic",
-    "percentage": "32%",
-    "population": "18,693",
+    "percentage": 32,
+    "population": 18693,
     "transitStation": null,
     "county": "New London County"
   },
   "east-windsor-broad-brook": {
     "name": "East Windsor - Broad Brook",
-    "percentage": "25%",
-    "population": "11,190",
+    "percentage": 25,
+    "population": 11190,
     "transitStation": null,
     "county": "Hartford County"
   },
   "eastford-center": {
     "name": "Eastford - Center",
-    "percentage": "19%",
-    "population": "1,649",
+    "percentage": 19,
+    "population": 1649,
     "transitStation": null,
     "county": "Windham County"
   },
   "easton-center": {
     "name": "Easton - Center",
-    "percentage": "33%",
-    "population": "7,605",
+    "percentage": 33,
+    "population": 7605,
     "transitStation": null,
     "county": "Fairfield County"
   },
   "ellington-center": {
     "name": "Ellington - Center",
-    "percentage": "25%",
-    "population": "16,426",
+    "percentage": 25,
+    "population": 16426,
     "transitStation": null,
     "county": "Tolland County"
   },
   "enfield-thompsonville": {
     "name": "Enfield - Thompsonville",
-    "percentage": "20%",
-    "population": "42,141",
+    "percentage": 20,
+    "population": 42141,
     "transitStation": "Enfield",
     "county": "Hartford County"
   },
   "essex-center": {
     "name": "Essex - Center",
-    "percentage": "17%",
-    "population": "6,733",
+    "percentage": 17,
+    "population": 6733,
     "transitStation": null,
     "county": "Middlesex County"
   },
   "fairfield-black-rock": {
     "name": "Fairfield - Black Rock",
-    "percentage": "43%",
-    "population": "61,512",
+    "percentage": 43,
+    "population": 61512,
     "transitStation": "Black Rock",
     "county": "Fairfield County"
   },
   "fairfield-center": {
     "name": "Fairfield - Center",
-    "percentage": "39%",
-    "population": "61,512",
+    "percentage": 39,
+    "population": 61512,
     "transitStation": "Fairfield",
     "county": "Fairfield County"
   },
   "fairfield-southport": {
     "name": "Fairfield - Southport",
-    "percentage": "29%",
-    "population": "61,512",
+    "percentage": 29,
+    "population": 61512,
     "transitStation": "Southport",
     "county": "Fairfield County"
   },
   "farmington-center": {
     "name": "Farmington - Center",
-    "percentage": "24%",
-    "population": "26,712",
+    "percentage": 24,
+    "population": 26712,
     "transitStation": null,
     "county": "Hartford County"
   },
   "glastonbury-center": {
     "name": "Glastonbury - Center",
-    "percentage": "32%",
-    "population": "35,159",
+    "percentage": 32,
+    "population": 35159,
     "transitStation": null,
     "county": "Hartford County"
   },
   "goshen-center": {
     "name": "Goshen - Center",
-    "percentage": "11%",
-    "population": "3,150",
+    "percentage": 11,
+    "population": 3150,
     "transitStation": null,
     "county": "Litchfield County"
   },
   "granby-center": {
     "name": "Granby - Center",
-    "percentage": "32%",
-    "population": "10,903",
+    "percentage": 32,
+    "population": 10903,
     "transitStation": null,
     "county": "Hartford County"
   },
   "greenwich-cos-cob": {
     "name": "Greenwich - Cos Cob",
-    "percentage": "26%",
-    "population": "63,518",
+    "percentage": 26,
+    "population": 63518,
     "transitStation": "Cos Cob",
     "county": "Fairfield County"
   },
   "greenwich-downtown": {
     "name": "Greenwich - Downtown",
-    "percentage": "33%",
-    "population": "63,518",
+    "percentage": 33,
+    "population": 63518,
     "transitStation": "Greenwich",
     "county": "Fairfield County"
   },
   "greenwich-old-greenwich": {
     "name": "Greenwich - Old Greenwich",
-    "percentage": "40%",
-    "population": "63,518",
+    "percentage": 40,
+    "population": 63518,
     "transitStation": "Old Greenwich",
     "county": "Fairfield County"
   },
   "greenwich-riverside": {
     "name": "Greenwich - Riverside",
-    "percentage": "49%",
-    "population": "63,518",
+    "percentage": 49,
+    "population": 63518,
     "transitStation": "Riverside",
     "county": "Fairfield County"
   },
   "griswold-center": {
     "name": "Griswold - Center",
-    "percentage": "20%",
-    "population": "11,402",
+    "percentage": 20,
+    "population": 11402,
     "transitStation": null,
     "county": "New London County"
   },
   "groton-center": {
     "name": "Groton - Center",
-    "percentage": "26%",
-    "population": "38,411",
+    "percentage": 26,
+    "population": 38411,
     "transitStation": null,
     "county": "New London County"
   },
   "guilford-center": {
     "name": "Guilford - Center",
-    "percentage": "28%",
-    "population": "22,073",
+    "percentage": 28,
+    "population": 22073,
     "transitStation": "Guilford",
     "county": "New Haven County"
   },
   "haddam-center": {
     "name": "Haddam - Center",
-    "percentage": "30%",
-    "population": "8,452",
+    "percentage": 30,
+    "population": 8452,
     "transitStation": null,
     "county": "Middlesex County"
   },
   "hamden-center": {
     "name": "Hamden - Center",
-    "percentage": "26%",
-    "population": "61,169",
+    "percentage": 26,
+    "population": 61169,
     "transitStation": null,
     "county": "New Haven County"
   },
   "hartford-downtown": {
     "name": "Hartford - Downtown",
-    "percentage": "33%",
-    "population": "121,054",
+    "percentage": 33,
+    "population": 121054,
     "transitStation": "Hartford Union",
     "county": "Hartford County"
   },
   "hartford-kane": {
     "name": "Hartford - Kane",
-    "percentage": "49%",
-    "population": "121,054",
+    "percentage": 49,
+    "population": 121054,
     "transitStation": "Kane Street",
     "county": "Hartford County"
   },
   "hartford-parkville": {
     "name": "Hartford - Parkville",
-    "percentage": "30%",
-    "population": "121,054",
+    "percentage": 30,
+    "population": 121054,
     "transitStation": "Parkville",
     "county": "Hartford County"
   },
   "hartford-sigourney": {
     "name": "Hartford - Sigourney",
-    "percentage": "32%",
-    "population": "121,054",
+    "percentage": 32,
+    "population": 121054,
     "transitStation": "Sigourney",
     "county": "Hartford County"
   },
   "hartland-center": {
     "name": "Hartland - Center",
-    "percentage": "16%",
-    "population": "1,901",
+    "percentage": 16,
+    "population": 1901,
     "transitStation": null,
     "county": "Hartford County"
   },
   "hebron-center": {
     "name": "Hebron - Center",
-    "percentage": "31%",
-    "population": "9,098",
+    "percentage": 31,
+    "population": 9098,
     "transitStation": null,
     "county": "Tolland County"
   },
   "kent-village": {
     "name": "Kent - Village",
-    "percentage": "22%",
-    "population": "3,019",
+    "percentage": 22,
+    "population": 3019,
     "transitStation": null,
     "county": "Litchfield County"
   },
   "killingly-center": {
     "name": "Killingly - Center",
-    "percentage": "28%",
-    "population": "17,752",
+    "percentage": 28,
+    "population": 17752,
     "transitStation": null,
     "county": "Windham County"
   },
   "killingworth-center": {
     "name": "Killingworth - Center",
-    "percentage": "28%",
-    "population": "6,174",
+    "percentage": 28,
+    "population": 6174,
     "transitStation": null,
     "county": "Middlesex County"
   },
   "lebanon-center": {
     "name": "Lebanon - Center",
-    "percentage": "14%",
-    "population": "7,142",
+    "percentage": 14,
+    "population": 7142,
     "transitStation": null,
     "county": "New London County"
   },
   "ledyard-center": {
     "name": "Ledyard - Center",
-    "percentage": "31%",
-    "population": "15,413",
+    "percentage": 31,
+    "population": 15413,
     "transitStation": null,
     "county": "New London County"
   },
   "lisbon-center": {
     "name": "Lisbon - Center",
-    "percentage": "23%",
-    "population": "4,195",
+    "percentage": 23,
+    "population": 4195,
     "transitStation": null,
     "county": "New London County"
   },
   "litchfield-center": {
     "name": "Litchfield - Center",
-    "percentage": "31%",
-    "population": "8,192",
+    "percentage": 31,
+    "population": 8192,
     "transitStation": null,
     "county": "Litchfield County"
   },
   "madison-center": {
     "name": "Madison - Center",
-    "percentage": "60%",
-    "population": "17,691",
+    "percentage": 60,
+    "population": 17691,
     "transitStation": "Madison",
     "county": "New Haven County"
   },
   "manchester-lower-main": {
     "name": "Manchester - Lower Main",
-    "percentage": "32%",
-    "population": "59,713",
+    "percentage": 32,
+    "population": 59713,
     "transitStation": null,
     "county": "Hartford County"
   },
   "manchester-upper-main": {
     "name": "Manchester - Upper Main",
-    "percentage": "31%",
-    "population": "59,713",
+    "percentage": 31,
+    "population": 59713,
     "transitStation": null,
     "county": "Hartford County"
   },
   "mansfield-storrs": {
     "name": "Mansfield - Storrs",
-    "percentage": "34%",
-    "population": "25,892",
+    "percentage": 34,
+    "population": 25892,
     "transitStation": null,
     "county": "Tolland County"
   },
   "marlborough-center": {
     "name": "Marlborough - Center",
-    "percentage": "37%",
-    "population": "6,133",
+    "percentage": 37,
+    "population": 6133,
     "transitStation": null,
     "county": "Hartford County"
   },
   "meriden-downtown": {
     "name": "Meriden - Downtown",
-    "percentage": "27%",
-    "population": "60,850",
+    "percentage": 27,
+    "population": 60850,
     "transitStation": "Meriden",
     "county": "New Haven County"
   },
   "middlebury-center": {
     "name": "Middlebury - Center",
-    "percentage": "34%",
-    "population": "7,574",
+    "percentage": 34,
+    "population": 7574,
     "transitStation": null,
     "county": "New Haven County"
   },
   "middlefield-center": {
     "name": "Middlefield - Center",
-    "percentage": "20%",
-    "population": "4,217",
+    "percentage": 20,
+    "population": 4217,
     "transitStation": null,
     "county": "Middlesex County"
   },
   "middletown-downtown": {
     "name": "Middletown - Downtown",
-    "percentage": "32%",
-    "population": "47,717",
+    "percentage": 32,
+    "population": 47717,
     "transitStation": null,
     "county": "Middlesex County"
   },
   "milford-downtown": {
     "name": "Milford - Downtown",
-    "percentage": "26%",
-    "population": "52,044",
+    "percentage": 26,
+    "population": 52044,
     "transitStation": "Milford",
     "county": "New Haven County"
   },
   "monroe-center": {
     "name": "Monroe - Center",
-    "percentage": "27%",
-    "population": "18,825",
+    "percentage": 27,
+    "population": 18825,
     "transitStation": null,
     "county": "Fairfield County"
   },
   "montville-center": {
     "name": "Montville - Center",
-    "percentage": "27%",
-    "population": "18,387",
+    "percentage": 27,
+    "population": 18387,
     "transitStation": null,
     "county": "New London County"
   },
   "morris-center": {
     "name": "Morris - Center",
-    "percentage": "22%",
-    "population": "2,256",
+    "percentage": 22,
+    "population": 2256,
     "transitStation": null,
     "county": "Litchfield County"
   },
   "naugatuck-center": {
     "name": "Naugatuck - Center",
-    "percentage": "40%",
-    "population": "31,519",
+    "percentage": 40,
+    "population": 31519,
     "transitStation": "Naugatuck",
     "county": "New Haven County"
   },
   "new-britain-downtown": {
     "name": "New Britain - Downtown",
-    "percentage": "29%",
-    "population": "74,135",
+    "percentage": 29,
+    "population": 74135,
     "transitStation": "Downtown Station",
     "county": "Hartford County"
   },
   "new-britain-east-main": {
     "name": "New Britain - East Main",
-    "percentage": "32%",
-    "population": "74,135",
+    "percentage": 32,
+    "population": 74135,
     "transitStation": "East Main",
     "county": "Hartford County"
   },
   "new-britain-east-street": {
     "name": "New Britain - East Street",
-    "percentage": "33%",
-    "population": "74,135",
+    "percentage": 33,
+    "population": 74135,
     "transitStation": "East Street",
     "county": "Hartford County"
   },
   "new-canaan-center": {
     "name": "New Canaan - Center",
-    "percentage": "35%",
-    "population": "20,622",
+    "percentage": 35,
+    "population": 20622,
     "transitStation": "New Canaan",
     "county": "Fairfield County"
   },
   "new-canaan-talmadge-hill": {
     "name": "New Canaan - Talmadge Hill",
-    "percentage": "74%",
-    "population": "20,622",
+    "percentage": 74,
+    "population": 20622,
     "transitStation": "Talmadge Hill",
     "county": "Fairfield County"
   },
   "new-fairfield-center": {
     "name": "New Fairfield - Center",
-    "percentage": "37%",
-    "population": "13,579",
+    "percentage": 37,
+    "population": 13579,
     "transitStation": null,
     "county": "Fairfield County"
   },
   "new-hartford-center": {
     "name": "New Hartford - Center",
-    "percentage": "23%",
-    "population": "6,658",
+    "percentage": 23,
+    "population": 6658,
     "transitStation": null,
     "county": "Litchfield County"
   },
   "new-haven-downtown": {
     "name": "New Haven - Downtown",
-    "percentage": "22%",
-    "population": "134,023",
+    "percentage": 22,
+    "population": 134023,
     "transitStation": null,
     "county": "New Haven County"
   },
   "new-haven-union-station": {
     "name": "New Haven - Union Station",
-    "percentage": "50%",
-    "population": "134,023",
+    "percentage": 50,
+    "population": 134023,
     "transitStation": "Union Station",
     "county": "New Haven County"
   },
   "new-london-downtown": {
     "name": "New London - Downtown",
-    "percentage": "27%",
-    "population": "27,367",
+    "percentage": 27,
+    "population": 27367,
     "transitStation": "New London Union",
     "county": "New London County"
   },
   "new-milford-center": {
     "name": "New Milford - Center",
-    "percentage": "25%",
-    "population": "28,115",
+    "percentage": 25,
+    "population": 28115,
     "transitStation": null,
     "county": "Litchfield County"
   },
   "newington-cedar-street": {
     "name": "Newington - Cedar Street",
-    "percentage": "27%",
-    "population": "30,536",
+    "percentage": 27,
+    "population": 30536,
     "transitStation": "Cedar Street",
     "county": "Hartford County"
   },
   "newington-newington-junction": {
     "name": "Newington - Newington Junction",
-    "percentage": "27%",
-    "population": "30,536",
+    "percentage": 27,
+    "population": 30536,
     "transitStation": "Newington Junction",
     "county": "Hartford County"
   },
   "newtown-center": {
     "name": "Newtown - Center",
-    "percentage": "35%",
-    "population": "27,173",
+    "percentage": 35,
+    "population": 27173,
     "transitStation": null,
     "county": "Fairfield County"
   },
   "norfolk-center": {
     "name": "Norfolk - Center",
-    "percentage": "16%",
-    "population": "1,588",
+    "percentage": 16,
+    "population": 1588,
     "transitStation": null,
     "county": "Litchfield County"
   },
   "north-canaan-center": {
     "name": "North Canaan - Center",
-    "percentage": "24%",
-    "population": "3,211",
+    "percentage": 24,
+    "population": 3211,
     "transitStation": null,
     "county": "Litchfield County"
   },
   "north-haven-center": {
     "name": "North Haven - Center",
-    "percentage": "44%",
-    "population": "24,253",
+    "percentage": 44,
+    "population": 24253,
     "transitStation": null,
     "county": "New Haven County"
   },
   "north-stonington-center": {
     "name": "North Stonington - Center",
-    "percentage": "29%",
-    "population": "5,149",
+    "percentage": 29,
+    "population": 5149,
     "transitStation": null,
     "county": "New London County"
   },
   "norwalk-east-norwalk": {
     "name": "Norwalk - East Norwalk",
-    "percentage": "21%",
-    "population": "91,184",
+    "percentage": 21,
+    "population": 91184,
     "transitStation": "East Norwalk",
     "county": "Fairfield County"
   },
   "norwalk-merritt-7": {
     "name": "Norwalk - Merritt 7",
-    "percentage": "18%",
-    "population": "91,184",
+    "percentage": 18,
+    "population": 91184,
     "transitStation": "Merritt 7",
     "county": "Fairfield County"
   },
   "norwalk-rowayton-downtown": {
     "name": "Norwalk - Rowayton Downtown",
-    "percentage": "32%",
-    "population": "91,184",
+    "percentage": 32,
+    "population": 91184,
     "transitStation": "Rowayton",
     "county": "Fairfield County"
   },
   "norwalk-rowayton-station": {
     "name": "Norwalk - Rowayton Station",
-    "percentage": "51%",
-    "population": "91,184",
+    "percentage": 51,
+    "population": 91184,
     "transitStation": "Rowayton",
     "county": "Fairfield County"
   },
   "norwalk-south-norwalk": {
     "name": "Norwalk - South Norwalk",
-    "percentage": "31%",
-    "population": "91,184",
+    "percentage": 31,
+    "population": 91184,
     "transitStation": "South Norwalk",
     "county": "Fairfield County"
   },
   "norwich-downtown": {
     "name": "Norwich - Downtown",
-    "percentage": "30%",
-    "population": "40,125",
+    "percentage": 30,
+    "population": 40125,
     "transitStation": null,
     "county": "New London County"
   },
   "norwich-westside": {
     "name": "Norwich - Westside",
-    "percentage": "36%",
-    "population": "40,125",
+    "percentage": 36,
+    "population": 40125,
     "transitStation": null,
     "county": "New London County"
   },
   "old-lyme-center": {
     "name": "Old Lyme - Center",
-    "percentage": "15%",
-    "population": "7,628",
+    "percentage": 15,
+    "population": 7628,
     "transitStation": null,
     "county": "New London County"
   },
   "old-saybrook-center": {
     "name": "Old Saybrook - Center",
-    "percentage": "40%",
-    "population": "10,481",
+    "percentage": 40,
+    "population": 10481,
     "transitStation": "Old Saybrook",
     "county": "Middlesex County"
   },
   "orange-center": {
     "name": "Orange - Center",
-    "percentage": "30%",
-    "population": "14,280",
+    "percentage": 30,
+    "population": 14280,
     "transitStation": null,
     "county": "New Haven County"
   },
   "plainfield-center": {
     "name": "Plainfield - Center",
-    "percentage": "26%",
-    "population": "14,973",
+    "percentage": 26,
+    "population": 14973,
     "transitStation": null,
     "county": "Windham County"
   },
   "plainfield-moosup": {
     "name": "Plainfield - Moosup",
-    "percentage": "29%",
-    "population": "14,973",
+    "percentage": 29,
+    "population": 14973,
     "transitStation": null,
     "county": "Windham County"
   },
   "plainville-center": {
     "name": "Plainville - Center",
-    "percentage": "24%",
-    "population": "17,525",
+    "percentage": 24,
+    "population": 17525,
     "transitStation": null,
     "county": "Hartford County"
   },
   "plymouth-terryville": {
     "name": "Plymouth - Terryville",
-    "percentage": "33%",
-    "population": "11,671",
+    "percentage": 33,
+    "population": 11671,
     "transitStation": null,
     "county": "Litchfield County"
   },
   "pomfret-center": {
     "name": "Pomfret - Center",
-    "percentage": "16%",
-    "population": "4,266",
+    "percentage": 16,
+    "population": 4266,
     "transitStation": null,
     "county": "Windham County"
   },
   "portland-center": {
     "name": "Portland - Center",
-    "percentage": "19%",
-    "population": "9,384",
+    "percentage": 19,
+    "population": 9384,
     "transitStation": null,
     "county": "Middlesex County"
   },
   "prospect-center": {
     "name": "Prospect - Center",
-    "percentage": "30%",
-    "population": "9,401",
+    "percentage": 30,
+    "population": 9401,
     "transitStation": null,
     "county": "New Haven County"
   },
   "putnam-center": {
     "name": "Putnam - Center",
-    "percentage": "34%",
-    "population": "9,224",
+    "percentage": 34,
+    "population": 9224,
     "transitStation": null,
     "county": "Windham County"
   },
   "redding-center": {
     "name": "Redding - Center",
-    "percentage": "18%",
-    "population": "8,765",
+    "percentage": 18,
+    "population": 8765,
     "transitStation": "Redding",
     "county": "Fairfield County"
   },
   "ridgefield-branchville": {
     "name": "Ridgefield - Branchville",
-    "percentage": "25%",
-    "population": "25,033",
+    "percentage": 25,
+    "population": 25033,
     "transitStation": "Branchville",
     "county": "Fairfield County"
   },
   "ridgefield-center": {
     "name": "Ridgefield - Center",
-    "percentage": "39%",
-    "population": "25,033",
+    "percentage": 39,
+    "population": 25033,
     "transitStation": null,
     "county": "Fairfield County"
   },
   "rocky-hill-center": {
     "name": "Rocky Hill - Center",
-    "percentage": "42%",
-    "population": "20,845",
+    "percentage": 42,
+    "population": 20845,
     "transitStation": null,
     "county": "Hartford County"
   },
   "salem-center": {
     "name": "Salem - Center",
-    "percentage": "32%",
-    "population": "4,213",
+    "percentage": 32,
+    "population": 4213,
     "transitStation": null,
     "county": "New London County"
   },
   "salisbury-center": {
     "name": "Salisbury - Center",
-    "percentage": "13%",
-    "population": "4,194",
+    "percentage": 13,
+    "population": 4194,
     "transitStation": null,
     "county": "Litchfield County"
   },
   "scotland-center": {
     "name": "Scotland - Center",
-    "percentage": "11%",
-    "population": "1,576",
+    "percentage": 11,
+    "population": 1576,
     "transitStation": null,
     "county": "Windham County"
   },
   "seymour-center": {
     "name": "Seymour - Center",
-    "percentage": "36%",
-    "population": "16,748",
+    "percentage": 36,
+    "population": 16748,
     "transitStation": "Seymour",
     "county": "New Haven County"
   },
   "sharon-center": {
     "name": "Sharon - Center",
-    "percentage": "22%",
-    "population": "2,680",
+    "percentage": 22,
+    "population": 2680,
     "transitStation": null,
     "county": "Litchfield County"
   },
   "shelton-bridgeport-ave": {
     "name": "Shelton - Bridgeport Ave",
-    "percentage": "29%",
-    "population": "40,869",
+    "percentage": 29,
+    "population": 40869,
     "transitStation": null,
     "county": "Fairfield County"
   },
   "shelton-downtown": {
     "name": "Shelton - Downtown",
-    "percentage": "24%",
-    "population": "40,869",
+    "percentage": 24,
+    "population": 40869,
     "transitStation": null,
     "county": "Fairfield County"
   },
   "sherman-center": {
     "name": "Sherman - Center",
-    "percentage": "23%",
-    "population": "3,527",
+    "percentage": 23,
+    "population": 3527,
     "transitStation": null,
     "county": "Fairfield County"
   },
   "simsbury-center": {
     "name": "Simsbury - Center",
-    "percentage": "34%",
-    "population": "24,517",
+    "percentage": 34,
+    "population": 24517,
     "transitStation": null,
     "county": "Hartford County"
   },
   "somers-center": {
     "name": "Somers - Center",
-    "percentage": "33%",
-    "population": "10,255",
+    "percentage": 33,
+    "population": 10255,
     "transitStation": null,
     "county": "Tolland County"
   },
   "south-windsor-wapping": {
     "name": "South Windsor - Wapping",
-    "percentage": "32%",
-    "population": "26,918",
+    "percentage": 32,
+    "population": 26918,
     "transitStation": null,
     "county": "Hartford County"
   },
   "southbury-center": {
     "name": "Southbury - Center",
-    "percentage": "37%",
-    "population": "19,879",
+    "percentage": 37,
+    "population": 19879,
     "transitStation": null,
     "county": "New Haven County"
   },
   "southington-center": {
     "name": "Southington - Center",
-    "percentage": "33%",
-    "population": "43,501",
+    "percentage": 33,
+    "population": 43501,
     "transitStation": null,
     "county": "Hartford County"
   },
   "sprague-center": {
     "name": "Sprague - Center",
-    "percentage": "20%",
-    "population": "2,967",
+    "percentage": 20,
+    "population": 2967,
     "transitStation": null,
     "county": "New London County"
   },
   "stafford-stafford-springs": {
     "name": "Stafford - Stafford Springs",
-    "percentage": "20%",
-    "population": "11,472",
+    "percentage": 20,
+    "population": 11472,
     "transitStation": null,
     "county": "Tolland County"
   },
   "stamford-downtown-north": {
     "name": "Stamford - Downtown North",
-    "percentage": "25%",
-    "population": "135,470",
+    "percentage": 25,
+    "population": 135470,
     "transitStation": null,
     "county": "Fairfield County"
   },
   "stamford-glenbrook": {
     "name": "Stamford - Glenbrook",
-    "percentage": "34%",
-    "population": "135,470",
+    "percentage": 34,
+    "population": 135470,
     "transitStation": "Glenbrook",
     "county": "Fairfield County"
   },
   "stamford-springdale": {
     "name": "Stamford - Springdale",
-    "percentage": "36%",
-    "population": "135,470",
+    "percentage": 36,
+    "population": 135470,
     "transitStation": "Springdale",
     "county": "Fairfield County"
   },
   "stamford-transportation-center": {
     "name": "Stamford - Transportation Center",
-    "percentage": "18%",
-    "population": "135,470",
+    "percentage": 18,
+    "population": 135470,
     "transitStation": "Stamford Transportation Center",
     "county": "Fairfield County"
   },
   "sterling-oneca": {
     "name": "Sterling - Oneca",
-    "percentage": "9%",
-    "population": "3,578",
+    "percentage": 9,
+    "population": 3578,
     "transitStation": null,
     "county": "Windham County"
   },
   "stonington-borough": {
     "name": "Stonington - Borough",
-    "percentage": "8%",
-    "population": "18,335",
+    "percentage": 8,
+    "population": 18335,
     "transitStation": null,
     "county": "New London County"
   },
   "stonington-mystic": {
     "name": "Stonington - Mystic",
-    "percentage": "24%",
-    "population": "18,335",
+    "percentage": 24,
+    "population": 18335,
     "transitStation": "Mystic",
     "county": "New London County"
   },
   "stratford-center": {
     "name": "Stratford - Center",
-    "percentage": "38%",
-    "population": "52,355",
+    "percentage": 38,
+    "population": 52355,
     "transitStation": "Stratford",
     "county": "Fairfield County"
   },
   "suffield-center": {
     "name": "Suffield - Center",
-    "percentage": "32%",
-    "population": "15,752",
+    "percentage": 32,
+    "population": 15752,
     "transitStation": null,
     "county": "Hartford County"
   },
   "thomaston-center": {
     "name": "Thomaston - Center",
-    "percentage": "31%",
-    "population": "7,442",
+    "percentage": 31,
+    "population": 7442,
     "transitStation": null,
     "county": "Litchfield County"
   },
   "thompson-north-grosvenordale": {
     "name": "Thompson - North Grosvenordale",
-    "percentage": "18%",
-    "population": "9,189",
+    "percentage": 18,
+    "population": 9189,
     "transitStation": null,
     "county": "Windham County"
   },
   "tolland-center": {
     "name": "Tolland - Center",
-    "percentage": "28%",
-    "population": "14,563",
+    "percentage": 28,
+    "population": 14563,
     "transitStation": null,
     "county": "Tolland County"
   },
   "torrington-downtown": {
     "name": "Torrington - Downtown",
-    "percentage": "33%",
-    "population": "35,515",
+    "percentage": 33,
+    "population": 35515,
     "transitStation": null,
     "county": "Litchfield County"
   },
   "trumbull-center": {
     "name": "Trumbull - Center",
-    "percentage": "39%",
-    "population": "36,827",
+    "percentage": 39,
+    "population": 36827,
     "transitStation": null,
     "county": "Fairfield County"
   },
   "trumbull-town-hall-area": {
     "name": "Trumbull - Town Hall Area",
-    "percentage": "28%",
-    "population": "36,827",
+    "percentage": 28,
+    "population": 36827,
     "transitStation": null,
     "county": "Fairfield County"
   },
   "vernon-rockville": {
     "name": "Vernon - Rockville",
-    "percentage": "28%",
-    "population": "30,215",
+    "percentage": 28,
+    "population": 30215,
     "transitStation": null,
     "county": "Tolland County"
   },
   "voluntown-center": {
     "name": "Voluntown - Center",
-    "percentage": "23%",
-    "population": "2,570",
+    "percentage": 23,
+    "population": 2570,
     "transitStation": null,
     "county": "New London County"
   },
   "wallingford-center": {
     "name": "Wallingford - Center",
-    "percentage": "38%",
-    "population": "44,396",
+    "percentage": 38,
+    "population": 44396,
     "transitStation": "Wallingford",
     "county": "New Haven County"
   },
   "washington-center": {
     "name": "Washington - Center",
-    "percentage": "13%",
-    "population": "3,646",
+    "percentage": 13,
+    "population": 3646,
     "transitStation": null,
     "county": "Litchfield County"
   },
   "waterbury-downtown": {
     "name": "Waterbury - Downtown",
-    "percentage": "29%",
-    "population": "114,403",
+    "percentage": 29,
+    "population": 114403,
     "transitStation": "Waterbury",
     "county": "New Haven County"
   },
   "waterford-center": {
     "name": "Waterford - Center",
-    "percentage": "30%",
-    "population": "19,571",
+    "percentage": 30,
+    "population": 19571,
     "transitStation": null,
     "county": "New London County"
   },
   "watertown-center": {
     "name": "Watertown - Center",
-    "percentage": "32%",
-    "population": "22,105",
+    "percentage": 32,
+    "population": 22105,
     "transitStation": null,
     "county": "Litchfield County"
   },
   "west-hartford-center": {
     "name": "West Hartford - Center",
-    "percentage": "37%",
-    "population": "64,083",
+    "percentage": 37,
+    "population": 64083,
     "transitStation": null,
     "county": "Hartford County"
   },
   "west-hartford-elmwood": {
     "name": "West Hartford - Elmwood",
-    "percentage": "35%",
-    "population": "64,083",
+    "percentage": 35,
+    "population": 64083,
     "transitStation": "Elmwood",
     "county": "Hartford County"
   },
   "west-hartford-flatbush": {
     "name": "West Hartford - Flatbush",
-    "percentage": "46%",
-    "population": "64,083",
+    "percentage": 46,
+    "population": 64083,
     "transitStation": "Flatbush Ave",
     "county": "Hartford County"
   },
   "west-haven-center": {
     "name": "West Haven - Center",
-    "percentage": "21%",
-    "population": "55,584",
+    "percentage": 21,
+    "population": 55584,
     "transitStation": "West Haven",
     "county": "New Haven County"
   },
   "westbrook-center": {
     "name": "Westbrook - Center",
-    "percentage": "34%",
-    "population": "6,769",
+    "percentage": 34,
+    "population": 6769,
     "transitStation": "Westbrook",
     "county": "Middlesex County"
   },
   "weston-center": {
     "name": "Weston - Center",
-    "percentage": "25%",
-    "population": "10,354",
+    "percentage": 25,
+    "population": 10354,
     "transitStation": null,
     "county": "Fairfield County"
   },
   "westport-center": {
     "name": "Westport - Center",
-    "percentage": "43%",
-    "population": "27,141",
+    "percentage": 43,
+    "population": 27141,
     "transitStation": null,
     "county": "Fairfield County"
   },
   "westport-saugatuck": {
     "name": "Westport - Saugatuck",
-    "percentage": "47%",
-    "population": "27,141",
+    "percentage": 47,
+    "population": 27141,
     "transitStation": "Westport (Saugatuck)",
     "county": "Fairfield County"
   },
   "wethersfield-center": {
     "name": "Wethersfield - Center",
-    "percentage": "30%",
-    "population": "27,298",
+    "percentage": 30,
+    "population": 27298,
     "transitStation": null,
     "county": "Hartford County"
   },
   "willington-center": {
     "name": "Willington - Center",
-    "percentage": "30%",
-    "population": "5,566",
+    "percentage": 30,
+    "population": 5566,
     "transitStation": null,
     "county": "Tolland County"
   },
   "wilton-cannondale": {
     "name": "Wilton - Cannondale",
-    "percentage": "23%",
-    "population": "18,503",
+    "percentage": 23,
+    "population": 18503,
     "transitStation": "Cannondale",
     "county": "Fairfield County"
   },
   "wilton-center": {
     "name": "Wilton - Center",
-    "percentage": "36%",
-    "population": "18,503",
+    "percentage": 36,
+    "population": 18503,
     "transitStation": "Wilton",
     "county": "Fairfield County"
   },
   "winchester-winstead": {
     "name": "Winchester - Winstead",
-    "percentage": "24%",
-    "population": "10,224",
+    "percentage": 24,
+    "population": 10224,
     "transitStation": null,
     "county": "Litchfield County"
   },
   "windham-willimantic": {
     "name": "Windham - Willimantic",
-    "percentage": "32%",
-    "population": "24,425",
+    "percentage": 32,
+    "population": 24425,
     "transitStation": null,
     "county": "Windham County"
   },
   "windsor-center": {
     "name": "Windsor - Center",
-    "percentage": "35%",
-    "population": "29,492",
+    "percentage": 35,
+    "population": 29492,
     "transitStation": "Windsor",
     "county": "Hartford County"
   },
   "windsor-locks-center": {
     "name": "Windsor Locks - Center",
-    "percentage": "28%",
-    "population": "12,613",
+    "percentage": 28,
+    "population": 12613,
     "transitStation": "Windsor Locks",
     "county": "Hartford County"
   },
   "wolcott-center": {
     "name": "Wolcott - Center",
-    "percentage": "40%",
-    "population": "16,142",
+    "percentage": 40,
+    "population": 16142,
     "transitStation": null,
     "county": "New Haven County"
   },
   "woodbridge-center": {
     "name": "Woodbridge - Center",
-    "percentage": "36%",
-    "population": "9,087",
+    "percentage": 36,
+    "population": 9087,
     "transitStation": null,
     "county": "New Haven County"
   },
   "woodbury-center": {
     "name": "Woodbury - Center",
-    "percentage": "17%",
-    "population": "9,723",
+    "percentage": 17,
+    "population": 9723,
     "transitStation": null,
     "county": "Litchfield County"
   },
   "woodstock-center": {
     "name": "Woodstock - Center",
-    "percentage": "9%",
-    "population": "8,221",
+    "percentage": 9,
+    "population": 8221,
     "transitStation": null,
     "county": "Windham County"
   }

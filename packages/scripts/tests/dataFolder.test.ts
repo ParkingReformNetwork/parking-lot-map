@@ -55,33 +55,43 @@ test("city-stats.json, city-boundaries.geojson, and parking-lots/ agree on city 
   await assertKeysAgree("../primary/data");
 });
 
-type Stats = Record<string, string | null>;
+type Stats = Record<string, unknown>;
 
-const COUNT = /^\d{1,3}(,\d{3})*$/;
+const isBetween = (value: unknown, min: number, max: number) =>
+  typeof value === "number" && value >= min && value <= max;
 
-const isCount = (value: string | null) => value !== null && COUNT.test(value);
+const COUNT = {
+  isValid: (value: unknown) => Number.isInteger(value) && Number(value) > 0,
+  expected: "a whole number above 0, e.g. 498715",
+};
 
 const VALID_VALUES: Record<
   string,
-  { isValid: (value: string | null) => boolean; expected: string }
+  { isValid: (value: unknown) => boolean; expected: string }
 > = {
   percentage: {
-    isValid: (value) => value !== null && /^(\d{1,2}(\.\d)?|100)%$/.test(value),
-    expected: "a percentage, e.g. 26%",
+    isValid: (value) => isBetween(value, 0, 100),
+    expected: "a number from 0 to 100, e.g. 26",
   },
-  population: { isValid: isCount, expected: "a number, e.g. 498,715" },
-  urbanizedAreaPopulation: {
-    isValid: isCount,
-    expected: "a number, e.g. 498,715",
+  population: COUNT,
+  urbanizedAreaPopulation: COUNT,
+  cityType: {
+    isValid: (value) =>
+      ["core", "principal", "suburb"].includes(value as string),
+    expected: "core, principal or suburb",
   },
   parkingScore: {
-    isValid: (value) => value === null || /^(\d{1,2}|100)$/.test(value),
+    isValid: (value) =>
+      value === null || (Number.isInteger(value) && isBetween(value, 0, 100)),
     expected: "a whole number from 0 to 100, or null",
   },
   reforms: {
     isValid: (value) =>
-      value === null || ["adopted", "proposed", "repealed"].includes(value),
-    expected: "adopted, proposed, repealed or null",
+      value === null ||
+      ["adopted", "proposed", "repealed"].includes(
+        (value as { status: string }).status,
+      ),
+    expected: "null, or have the status adopted, proposed or repealed",
   },
 };
 
@@ -104,13 +114,13 @@ async function findInStats(
 test("city-stats.json has no placeholders left from add-city", async () => {
   const problems = await findInStats((stats) =>
     Object.entries(stats)
-      .filter(([, value]) => value?.includes("FILL ME IN"))
+      .filter(([, value]) => String(value).includes("FILL ME IN"))
       .map(([field]) => `${field} still says "FILL ME IN"`),
   );
   expect(problems).toEqual([]);
 });
 
-test("city-stats.json values have the right format", async () => {
+test("city-stats.json values are in range", async () => {
   const problems = await findInStats((stats) =>
     Object.entries(stats)
       .filter(
@@ -121,15 +131,6 @@ test("city-stats.json values have the right format", async () => {
         ([field, value]) =>
           `${field} is ${JSON.stringify(value)}, but should be ${VALID_VALUES[field].expected}`,
       ),
-  );
-  expect(problems).toEqual([]);
-});
-
-test("city-stats.json links to the details of every city's reforms", async () => {
-  const problems = await findInStats((stats) =>
-    stats.reforms && !stats.url
-      ? ["url is missing, but the city has reforms"]
-      : [],
   );
   expect(problems).toEqual([]);
 });

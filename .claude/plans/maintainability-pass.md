@@ -110,7 +110,7 @@ away. `primary` groups its files in `header/` and `map/`, as `packages/shared/sr
   `fullScreen.ts`, the header no longer needs `fullscreenUrl`: the link starts `hidden`, and shows in an iframe once it has its
   address. Biome needs an exception for a link without `href`.
 
-## PR 5: Store score card numbers as numbers
+## PR 5 (done): Store score card numbers as numbers
 
 Every entry changes, so the two other changes to the data come along:
 
@@ -129,12 +129,13 @@ type CityStats = BaseCityStats & {
 ```
 
 - **`reforms` and `url` become one value**, since a city has both or neither. “links to the details of every city's reforms”
-  goes away, because the typechecker now checks that.
+  goes away, because the typechecker now checks that. It does so only thanks to the `satisfies` in each app's `data.ts`: the
+  JSON's keys aren't `CityId`s, so assigning it to a `Record<CityId, T>` checks no city. PR 6 has to keep that check.
 - **`contribution` becomes `maintainerEmail`**, which is what it holds.
 - `CommonCityStats` goes away, and `formatReformLine()` moves to `primary`, with its test.
 - Convert the files with a throwaway script. Check that each formatted number equals the old text, including New York's 0.4%. No
   screenshot changes.
-- `add-city` keeps its “FILL ME IN” text in every field, so its entry has the type `Record<keyof CityStats, string>`. Its
+- `add-city` keeps its “FILL ME IN” text in every field, so its entry has the type `Placeholders<CityStats>`. Its
   example for `cityType`, “Core City”, is wrong: the data has `core`, `principal` and `suburb`.
 - In `dataFolder.test.ts`, the formats become ranges, such as 0 to 100 for a percentage, and `cityType` is checked too.
 - The README says to write numbers without commas or “%”.

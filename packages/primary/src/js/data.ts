@@ -10,7 +10,9 @@ import UNTYPED_CITY_STATS_DATA from "../../data/city-stats.json" with {
 };
 import type { CityStats } from "./types";
 
-const CITY_STATS_DATA: CityStatsCollection<CityStats> = UNTYPED_CITY_STATS_DATA;
+// Without `satisfies`, TypeScript checks no city, since the JSON's keys are not `CityId`s.
+const CITY_STATS_DATA: CityStatsCollection<CityStats> =
+  UNTYPED_CITY_STATS_DATA satisfies Record<string, CityStats>;
 
 // @ts-expect-error TypeScript doesn't understand GeoJSON.
 import UNTYPED_CITY_BOUNDARIES_GEOJSON from "../../data/city-boundaries.geojson" with {
