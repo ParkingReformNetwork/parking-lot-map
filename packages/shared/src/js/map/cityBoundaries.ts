@@ -2,54 +2,49 @@ import { GeoJSON, type LeafletMap, type Polygon } from "leaflet";
 import { parseCityId } from "../model/cityId";
 import type {
   BaseCityStats,
+  City,
   CityBoundaries,
-  CityEntryCollection,
-  CityStatsCollection,
+  CityId,
 } from "../model/types";
 import type { ViewStateManager } from "../state/ViewState";
 import { STYLES } from "./styles";
 
-/**
- * Load the cities from GeoJson and associate each city with its layer and scorecard entry.
- */
+/** Draws every city's boundary on the map, and joins it with the city's stats. */
 export function createCityBoundaries<T extends BaseCityStats>(
   map: LeafletMap,
-  cityBoundaries: CityBoundaries,
-  cityStatsData: CityStatsCollection<T>,
-): [GeoJSON, CityEntryCollection<T>] {
-  const cityEntries: CityEntryCollection<T> = {};
-  const boundaries = new GeoJSON(cityBoundaries, {
+  boundaries: CityBoundaries,
+  allStats: ReadonlyMap<CityId, T>,
+): ReadonlyMap<CityId, City<T>> {
+  const cities = new Map<CityId, City<T>>();
+  new GeoJSON(boundaries, {
     style() {
       return STYLES.cityBoundaries;
     },
-    onEachFeature(feature, layer: Polygon) {
+    onEachFeature(feature, boundary: Polygon) {
       const cityId = parseCityId(feature.properties.id as string);
-      cityEntries[cityId] = {
-        layer,
-        stats: cityStatsData[cityId],
-      };
-      layer.on("add", () => {
-        layer.getElement()?.setAttribute("id", cityId);
+      const stats = allStats.get(cityId);
+      if (!stats) {
+        throw new Error(`No stats found for city id "${cityId}".`);
+      }
+      cities.set(cityId, { stats, boundary });
+      boundary.on("add", () => {
+        boundary.getElement()?.setAttribute("id", cityId);
       });
     },
-  });
-
-  boundaries.addTo(map);
-  return [boundaries, cityEntries];
+  }).addTo(map);
+  return cities;
 }
 
 export function setCityOnBoundaryClick(
   viewState: ViewStateManager,
   map: LeafletMap,
-  cityBoundaries: GeoJSON,
+  cities: ReadonlyMap<CityId, City<BaseCityStats>>,
 ): void {
-  cityBoundaries.on("click", (e) => {
-    const currentZoom = map.getZoom();
-    // Only change cities if zoomed in enough.
-    if (currentZoom <= 7) return;
-    const cityId = parseCityId(
-      (e.sourceTarget as Polygon).feature?.properties?.id as string,
-    );
-    viewState.setValue({ cityId, shouldSnapMap: true });
+  cities.forEach(({ boundary }, cityId) => {
+    boundary.on("click", () => {
+      // Only change cities if zoomed in enough.
+      if (map.getZoom() <= 7) return;
+      viewState.setValue({ cityId, shouldSnapMap: true });
+    });
   });
 }

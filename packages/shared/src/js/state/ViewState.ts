@@ -46,13 +46,13 @@ export class ViewStateManager {
 
 export function initViewState(
   cityIds: CityId[],
-  initialCityId: CityId | null,
-  fallBackCityId: CityId,
+  cityIdFromUrl: CityId | null,
+  defaultCity: CityId,
 ): ViewStateManager {
   const startingCity =
-    initialCityId && cityIds.includes(initialCityId)
-      ? initialCityId
-      : fallBackCityId;
+    cityIdFromUrl && cityIds.includes(cityIdFromUrl)
+      ? cityIdFromUrl
+      : defaultCity;
   return new ViewStateManager({
     cityId: startingCity,
     shouldSnapMap: true,

@@ -1,10 +1,6 @@
 import type { CityPickerContents } from "@prn-parking-lots/shared/src/js/header/city-picker/cityPickerContents";
 import type { SearchableCity } from "@prn-parking-lots/shared/src/js/header/city-picker/citySearch";
-import { cityIdEntries } from "@prn-parking-lots/shared/src/js/model/cityId.ts";
-import type {
-  CityId,
-  CityStatsCollection,
-} from "@prn-parking-lots/shared/src/js/model/types";
+import type { CityId } from "@prn-parking-lots/shared/src/js/model/types";
 
 import { NICKNAMES, STATE_NAMES } from "./searchTerms";
 import type { CityStats } from "./types";
@@ -20,11 +16,11 @@ function createCity(id: CityId, name: string): SearchableCity {
 }
 
 export default function createCityPickerContents(
-  data: CityStatsCollection<CityStats>,
+  data: ReadonlyMap<CityId, CityStats>,
 ): CityPickerContents {
   const official: SearchableCity[] = [];
   const community: SearchableCity[] = [];
-  cityIdEntries(data).forEach(([id, { name, maintainerEmail }]) => {
+  data.forEach(({ name, maintainerEmail }, id) => {
     if (maintainerEmail) {
       community.push(createCity(id, name));
     } else {

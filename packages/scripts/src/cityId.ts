@@ -1,11 +1,10 @@
 import {
-  cityIdEntries,
+  keyByCityId,
   parseCityId,
 } from "@prn-parking-lots/shared/src/js/model/cityId.ts";
 import type {
   BaseCityStats,
   CityId,
-  CityStatsCollection,
 } from "@prn-parking-lots/shared/src/js/model/types.ts";
 import { kebabCase } from "lodash-es";
 
@@ -14,15 +13,19 @@ import { readJson } from "./json.ts";
 
 export async function readCityStats(
   pkg: Pkg,
-): Promise<CityStatsCollection<BaseCityStats>> {
-  return readJson(`packages/${pkg}/data/city-stats.json`, "score card");
+): Promise<ReadonlyMap<CityId, BaseCityStats>> {
+  const stats = await readJson<Record<string, BaseCityStats>>(
+    `packages/${pkg}/data/city-stats.json`,
+    "score card",
+  );
+  return keyByCityId(stats);
 }
 
 export function findCityId(
-  stats: CityStatsCollection<BaseCityStats>,
+  stats: ReadonlyMap<CityId, BaseCityStats>,
   cityName: string,
 ): CityId {
-  const match = cityIdEntries(stats).find(([, { name }]) => name === cityName);
+  const match = [...stats].find(([, { name }]) => name === cityName);
   if (!match) {
     throw new Error(
       `'${cityName}' is not on the map. Use the name exactly as the map shows it, or 'add-city' for a new city.`,
@@ -32,12 +35,12 @@ export function findCityId(
 }
 
 export function createCityId(
-  stats: CityStatsCollection<BaseCityStats>,
+  stats: ReadonlyMap<CityId, BaseCityStats>,
   cityName: string,
 ): CityId {
   const newId = parseCityId(kebabCase(cityName));
   // An ID can differ from what its name would give, so check both.
-  const match = cityIdEntries(stats).find(
+  const match = [...stats].find(
     ([id, { name }]) => id === newId || name === cityName,
   );
   if (match) {

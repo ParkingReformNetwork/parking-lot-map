@@ -1,6 +1,6 @@
-import { getCityEntry } from "./model/cityId";
+import { getCity } from "./model/cityId";
 import { determineShareUrl } from "./model/cityUrl";
-import type { BaseCityStats, CityEntryCollection, CityId } from "./model/types";
+import type { BaseCityStats, City, CityId } from "./model/types";
 import type { ViewStateManager } from "./state/ViewState";
 
 export interface ScorecardValues {
@@ -63,7 +63,7 @@ export function showLotsError(cityId: CityId): void {
 
 export default function subscribeScorecard<T extends BaseCityStats>(
   viewState: ViewStateManager,
-  cityEntries: CityEntryCollection<T>,
+  cities: ReadonlyMap<CityId, City<T>>,
   scorecardFormatter: ScorecardFormatter<T>,
 ): void {
   const container = document.querySelector<HTMLElement>(".scorecard-container");
@@ -85,7 +85,7 @@ export default function subscribeScorecard<T extends BaseCityStats>(
     return;
 
   viewState.subscribeToCity("update scorecard", (cityId) => {
-    const values = scorecardFormatter(getCityEntry(cityEntries, cityId).stats);
+    const values = scorecardFormatter(getCity(cities, cityId).stats);
     title.textContent = values.title;
     percentage.textContent = values.percentageLine;
     communityWarning.hidden = !values.isCommunityMaintained;

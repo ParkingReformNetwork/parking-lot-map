@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-
+import { keyByCityId } from "@prn-parking-lots/shared/src/js/model/cityId.ts";
 import {
   expectCity,
   openMap,
@@ -30,7 +30,7 @@ test("createCityPickerContents", () => {
       maintainerEmail: "some-email@web.com",
     },
   };
-  expect(createCityPickerContents(input)).toEqual({
+  expect(createCityPickerContents(keyByCityId(input))).toEqual({
     useGroups: true,
     groups: [
       {

@@ -14,7 +14,6 @@ import { createMap } from "./map/createMap";
 import ParkingLotLoader from "./map/ParkingLotLoader";
 import { setCityByMapPosition, subscribeSnapToCity } from "./map/position";
 
-import { cityIdKeys } from "./model/cityId";
 import { extractCityIdFromUrl } from "./model/cityUrl";
 import type { BaseCityStats, CityId, DataSet } from "./model/types";
 
@@ -25,7 +24,8 @@ import exposeTestHooks from "./testHooks";
 
 interface Args<T extends BaseCityStats> {
   data: DataSet<T>;
-  initialCity: CityId;
+  /** Shown when the URL has no city, or one that isn't on the map. */
+  defaultCity: CityId;
   cityPickerContents: CityPickerContents;
   cityPickerText: CityPickerText;
   scorecardFormatter: ScorecardFormatter<T>;
@@ -39,27 +39,30 @@ export default async function bootstrapApp<T extends BaseCityStats>(
   const map = createMap();
   exposeTestHooks(map);
 
-  const [cityBoundaries, cityEntries] = createCityBoundaries(
+  const cities = createCityBoundaries(
     map,
     args.data.boundaries,
     args.data.stats,
   );
   const parkingLotLoader = new ParkingLotLoader(map, args.data.parkingLots);
 
-  const initialCityId = extractCityIdFromUrl(window.location.href);
-  const cityIds = cityIdKeys(cityEntries);
-  const viewState = initViewState(cityIds, initialCityId, args.initialCity);
+  const cityIds = [...cities.keys()];
+  const viewState = initViewState(
+    cityIds,
+    extractCityIdFromUrl(window.location.href),
+    args.defaultCity,
+  );
 
   initCityPicker(args.cityPickerContents, args.cityPickerText, viewState);
-  subscribeScorecard(viewState, cityEntries, args.scorecardFormatter);
+  subscribeScorecard(viewState, cities, args.scorecardFormatter);
   initShareButton(viewState);
   initFullScreenLink(viewState);
   syncAddressWithCity(viewState, cityIds);
-  subscribeSnapToCity(viewState, map, cityEntries);
+  subscribeSnapToCity(viewState, map, cities);
   parkingLotLoader.subscribe(viewState);
 
-  setCityOnBoundaryClick(viewState, map, cityBoundaries);
-  setCityByMapPosition(viewState, map, cityEntries, parkingLotLoader);
+  setCityOnBoundaryClick(viewState, map, cities);
+  setCityByMapPosition(viewState, map, cities, parkingLotLoader);
 
   viewState.initialize();
 

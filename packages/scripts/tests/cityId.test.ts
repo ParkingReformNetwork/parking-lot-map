@@ -1,16 +1,16 @@
 import { expect, test } from "@playwright/test";
-import { parseCityId } from "@prn-parking-lots/shared/src/js/model/cityId.ts";
+import { keyByCityId } from "@prn-parking-lots/shared/src/js/model/cityId.ts";
 
 import { createCityId, findCityId } from "../src/cityId";
 
 // The ID differs from the one that the name would give, `mc-shoup-tx`.
-const STATS = {
-  [parseCityId("mcshoup-tx")]: {
+const STATS = keyByCityId({
+  "mcshoup-tx": {
     name: "McShoup, TX",
     percentage: 25,
     population: 42412,
   },
-};
+});
 
 test.describe("findCityId()", () => {
   test("takes the ID from the data, not from the name", () => {
