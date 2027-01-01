@@ -5,11 +5,14 @@ import type {
   Feature,
   FeatureCollection,
   GeoJsonProperties,
+  MultiPolygon,
   Polygon,
 } from "geojson";
 import { writeJson } from "./formatJson.ts";
 
 export type Pkg = "primary" | "ct";
+
+type CityGeometry = Polygon | MultiPolygon;
 
 interface Args {
   pkg: Pkg;
@@ -62,16 +65,14 @@ export function compareIds(a: string, b: string): number {
 }
 
 export async function updateCoordinates(
-  scriptCommand: string,
   cityId: CityId,
   addCity: boolean,
   originalFilePath: string,
   updateFilePath: string,
 ): Promise<void> {
-  const newData = await readJson<FeatureCollection<Polygon, GeoJsonProperties>>(
-    updateFilePath,
-    "update",
-  );
+  const newData = await readJson<
+    FeatureCollection<CityGeometry, GeoJsonProperties>
+  >(updateFilePath, "update");
 
   if (!Array.isArray(newData.features) || newData.features.length !== 1) {
     throw new Error(
@@ -79,31 +80,28 @@ export async function updateCoordinates(
     );
   }
 
-  const polygon = newData.features[0].geometry;
-  const newCoordinates = polygon.coordinates;
-  const newGeometryType = polygon.type;
+  const { geometry } = newData.features[0];
 
   const originalData = await readJson<
-    FeatureCollection<Polygon, GeoJsonProperties>
+    FeatureCollection<CityGeometry, GeoJsonProperties>
   >(originalFilePath, "original data");
 
   if (addCity) {
-    const newEntry = {
+    originalData.features.push({
       type: "Feature",
       properties: { id: cityId },
-      geometry: { type: newGeometryType, coordinates: newCoordinates },
-    } as Feature<Polygon>;
-    originalData.features.push(newEntry);
+      geometry,
+    });
   } else {
     const cityOriginalData = originalData.features.find(
       (feature) => feature?.properties?.id === cityId,
     );
     if (!cityOriginalData) {
       throw new Error(
-        `City not found in ${originalFilePath}. To add a new city, run again with the '--add' flag, e.g. npm run ${scriptCommand} -- 'My City, AZ' --add`,
+        `City not found in ${originalFilePath}. To add a new city, use 'add-city' instead, e.g. pnpm -F scripts add-city 'primary' 'My City, AZ'`,
       );
     }
-    cityOriginalData.geometry.coordinates = newCoordinates;
+    cityOriginalData.geometry = geometry;
   }
 
   // Make sure the data is still sorted.
@@ -120,10 +118,9 @@ export async function updateParkingLots(
   updateFilePath: string,
   originalFilePath: string,
 ): Promise<void> {
-  const newData = await readJson<FeatureCollection<Polygon, GeoJsonProperties>>(
-    updateFilePath,
-    "update",
-  );
+  const newData = await readJson<
+    FeatureCollection<CityGeometry, GeoJsonProperties>
+  >(updateFilePath, "update");
 
   if (!Array.isArray(newData.features) || newData.features.length !== 1) {
     throw new Error(
@@ -131,15 +128,13 @@ export async function updateParkingLots(
     );
   }
 
-  const newCoordinates = newData.features[0].geometry.coordinates;
-  const newGeometryType = newData.features[0].geometry.type;
+  const { geometry } = newData.features[0];
 
   if (!addCity) {
-    const originalData = await readJson<Feature<Polygon, GeoJsonProperties>>(
-      originalFilePath,
-      "original data",
-    );
-    originalData.geometry.coordinates = newCoordinates;
+    const originalData = await readJson<
+      Feature<CityGeometry, GeoJsonProperties>
+    >(originalFilePath, "original data");
+    originalData.geometry = geometry;
 
     await writeJson(originalFilePath, originalData);
     return;
@@ -148,7 +143,7 @@ export async function updateParkingLots(
   const newFile = {
     type: "Feature",
     properties: { id: cityId },
-    geometry: { type: newGeometryType, coordinates: newCoordinates },
+    geometry,
   };
   await writeJson(originalFilePath, newFile);
 }

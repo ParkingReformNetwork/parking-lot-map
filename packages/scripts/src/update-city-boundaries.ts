@@ -7,7 +7,6 @@ async function main(): Promise<void> {
     process.argv.slice(2),
   );
   await updateCoordinates(
-    "update-city-boundaries",
     cityId,
     false,
     `packages/${pkg}/data/city-boundaries.geojson`,
