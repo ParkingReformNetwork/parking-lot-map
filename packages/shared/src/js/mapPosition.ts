@@ -1,4 +1,4 @@
-import type { Map as LeafletMap, Polygon } from "leaflet";
+import type { LeafletMap, Polygon } from "leaflet";
 import type ParkingLotLoader from "./map-layers/ParkingLotLoader";
 import { cityIdEntries, getCityEntry } from "./model/cityId";
 import type { BaseCityStats, CityEntryCollection, CityId } from "./model/types";
@@ -9,13 +9,13 @@ import type { ViewStateManager } from "./state/ViewState";
  */
 function snapToCity(map: LeafletMap, layer: Polygon): void {
   const bounds = layer.getBounds();
-  // This moves the map and resets zoom.
-  map.fitBounds(bounds);
-  const centerPoint = map.latLngToContainerPoint(bounds.getCenter());
+  const zoom = map.getBoundsZoom(bounds);
   const translateYPx = -40;
-  const translatedCenterPoint = centerPoint.add([0, translateYPx]);
-  const translatedCenter = map.containerPointToLatLng(translatedCenterPoint);
-  map.setView(translatedCenter);
+  const translatedCenterPoint = map
+    .project(bounds.getCenter(), zoom)
+    .add([0, translateYPx]);
+  // Move only once, since Leaflet may animate it, and the map's position can't be relied on until that ends.
+  map.setView(map.unproject(translatedCenterPoint, zoom), zoom);
 }
 
 export function subscribeSnapToCity<T extends BaseCityStats>(

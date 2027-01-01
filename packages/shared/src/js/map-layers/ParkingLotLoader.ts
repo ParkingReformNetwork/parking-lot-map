@@ -1,4 +1,4 @@
-import { type GeoJSON, geoJSON, type Map as LeafletMap } from "leaflet";
+import { GeoJSON, type LeafletMap } from "leaflet";
 import type { CityId, ParkingLotGeoJSONModules } from "../model/types";
 import type { ViewStateManager } from "../state/ViewState";
 import { STYLES } from "./styles";
@@ -19,7 +19,7 @@ function handleLotsToggle(map: LeafletMap, parkingLayer: GeoJSON): void {
 }
 
 function createParkingLotsLayer(map: LeafletMap): GeoJSON {
-  const parkingLayer = geoJSON(undefined, {
+  const parkingLayer = new GeoJSON(undefined, {
     style() {
       return STYLES.parkingLots;
     },

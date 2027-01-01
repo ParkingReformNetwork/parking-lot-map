@@ -125,8 +125,6 @@ export default function appConfig(packageDir: string): UserConfig {
       outDir: resolve(packageDir, "dist"),
       emptyOutDir: true,
       sourcemap: true,
-      // Inlining Leaflet's icons would make every visitor download them with the styles.
-      assetsInlineLimit: 0,
       // The data of the city boundaries makes the main script larger than Vite's limit of 500 kB.
       chunkSizeWarningLimit: 800,
     },

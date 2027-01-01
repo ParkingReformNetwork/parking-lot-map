@@ -26,10 +26,12 @@ $zoom-controls-top-offset: calc(
   a {
     width: spacing.$min-touch-target;
     height: spacing.$min-touch-target;
-    font-size: $label-font-size;
-    font-weight: typography.$font-weight-regular;
 
     @include mixins.flex-center;
+
+    svg {
+      stroke-width: 1.5;
+    }
 
     &:hover,
     &:focus {

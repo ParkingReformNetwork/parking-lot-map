@@ -1,4 +1,4 @@
-import { Control, Map as LeafletMap, TileLayer } from "leaflet";
+import { LayersControl, LeafletMap, TileLayer } from "leaflet";
 
 const MIN_ZOOM = 4;
 const MAX_ZOOM = 18;
@@ -25,6 +25,21 @@ const BASE_LAYERS = {
   ),
 };
 
+function addLayersControl(map: LeafletMap): void {
+  const control = new LayersControl(BASE_LAYERS).addTo(map);
+
+  // Leaflet opens the menu as soon as a finger touches the icon, so lifting the finger then chooses the layer under it.
+  // Without this event, the menu opens on the click instead. Remove this once Leaflet has
+  // https://github.com/Leaflet/Leaflet/pull/10834.
+  control.getContainer()?.addEventListener(
+    "pointerenter",
+    (e) => {
+      if (e.pointerType === "touch") e.stopImmediatePropagation();
+    },
+    { capture: true },
+  );
+}
+
 /**
  * Create the initial map object.
  *
@@ -34,11 +49,11 @@ export function createMap(): LeafletMap {
   const map = new LeafletMap("map", {
     layers: [BASE_LAYERS["High contrast"]],
   });
-  map.attributionControl.setPrefix(
+  map.attributionControl?.setPrefix(
     '<a href="https://parkingreform.org/support/">Parking Reform Network</a>',
   );
 
-  new Control.Layers(BASE_LAYERS).addTo(map);
+  addLayersControl(map);
   map.createPane("fixed", document.getElementById("map") || undefined);
   return map;
 }
