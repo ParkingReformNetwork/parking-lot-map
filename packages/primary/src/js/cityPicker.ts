@@ -24,8 +24,8 @@ export default function createCityPickerContents(
 ): CityPickerContents {
   const official: SearchableCity[] = [];
   const community: SearchableCity[] = [];
-  cityIdEntries(data).forEach(([id, { name, contribution }]) => {
-    if (contribution) {
+  cityIdEntries(data).forEach(([id, { name, maintainerEmail }]) => {
+    if (maintainerEmail) {
       community.push(createCity(id, name));
     } else {
       official.push(createCity(id, name));

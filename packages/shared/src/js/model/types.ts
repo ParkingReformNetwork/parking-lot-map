@@ -17,6 +17,8 @@ export type CityId = string & { readonly __brand: "CityId" };
 
 export interface BaseCityStats {
   name: string;
+  percentage: number;
+  population: number;
 }
 
 export type CityStatsCollection<T extends BaseCityStats> = Record<CityId, T>;
@@ -25,13 +27,6 @@ export interface CityEntry<T extends BaseCityStats> {
   stats: T;
   layer: Polygon;
 }
-
-export type CommonCityStats = BaseCityStats & {
-  percentage: string;
-  reforms: string | null;
-  url: string | null;
-  population: string;
-};
 
 export type CityEntryCollection<T extends BaseCityStats> = Record<
   CityId,

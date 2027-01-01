@@ -126,7 +126,7 @@ element.appendChild(icon);
 
 ## Update score card for existing city
 
-Manually edit the values in the files `packages/primary/data/city-stats.json` and `packages/ct/data/city-stats.json`.
+Manually edit the values in the files `packages/primary/data/city-stats.json` and `packages/ct/data/city-stats.json`. Write numbers without quotes, commas, or “%”, such as `98715`.
 
 [Start the server](#start-the-server) to make sure it's what you want.
 
@@ -178,7 +178,7 @@ Now, run the following command, but replace the last part with the city/state na
 ❯ pnpm -F scripts add-city 'primary' 'My City, AZ'
 ```
 
-Next, manually fill in the score card entries in the `city-stats.json` for the app you're adding the city to. Search for the city name and update the values.
+Next, manually fill in the score card entries in the `city-stats.json` for the app you're adding the city to. Search for the city name and update the values. Write numbers without quotes, commas, or “%”, such as `98715`.
 
 [Start the server](#start-the-server) to make sure it's what you want. Also, autoformat the file with `pnpm fmt`.
 

@@ -1,4 +1,3 @@
-import { iconHtml } from "./icons";
 import { getCityEntry } from "./model/cityId";
 import { determineShareUrl } from "./model/cityUrl";
 import type { BaseCityStats, CityEntryCollection, CityId } from "./model/types";
@@ -18,24 +17,18 @@ export type ScorecardFormatter<T extends BaseCityStats> = (
 
 export function formatHeader(args: {
   name: string;
-  percentage: string;
+  percentage: number;
   boundaryDescription: string;
 }): Pick<ScorecardValues, "title" | "percentageLine"> {
   return {
     title: `Parking lots in ${args.name}`,
-    percentageLine: `${args.percentage} of the ${args.boundaryDescription} is off-street parking`,
+    percentageLine: `${args.percentage}% of the ${args.boundaryDescription} is off-street parking`,
   };
 }
 
-export function formatReformLine(
-  reformStatus: string,
-  url: string | null,
-): string {
-  let result = `Parking reforms ${reformStatus}`;
-  if (url) {
-    result += ` (<a class="external-link" title="view parking reform details" href="${url}" target="_blank">details ${iconHtml("arrow-right")}</a>)`;
-  }
-  return result;
+export function formatCount(count: number): string {
+  // The page is in English, whatever the browser's language.
+  return count.toLocaleString("en-US");
 }
 
 function reloadAtCity(cityId: CityId): void {

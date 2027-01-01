@@ -1,9 +1,6 @@
 import type { CityStats as CtCityStats } from "@prn-parking-lots/ct/src/js/types.ts";
 import type { CityStats as PrimaryCityStats } from "@prn-parking-lots/primary/src/js/types.ts";
-import type {
-  BaseCityStats,
-  CityId,
-} from "@prn-parking-lots/shared/src/js/model/types.ts";
+import type { CityId } from "@prn-parking-lots/shared/src/js/model/types.ts";
 import { determineArgs, type Pkg } from "./args.ts";
 import { writeBoundary } from "./cityBoundaries.ts";
 import { compareIds, createCityId, readCityStats } from "./cityId.ts";
@@ -12,48 +9,50 @@ import { readNewShape } from "./newShape.ts";
 import { writeParkingLots } from "./parkingLots.ts";
 import { runScript } from "./runScript.ts";
 
-function buildPrimaryEntry(cityName: string): PrimaryCityStats {
+// Text in every field, even a number's, so that it can say what to fill in.
+type Placeholders<T> = Record<keyof T, string>;
+
+function buildPrimaryEntry(cityName: string): Placeholders<PrimaryCityStats> {
   return {
     name: cityName,
-    percentage: "FILL ME IN, e.g. 23%",
-    population: "FILL ME IN, e.g. 346,824",
-    reforms:
-      'FILL ME IN, with "repealed", "adopted", or "proposed". If none apply, remove the quotes and set to null',
-    url: "FILL ME IN. If not relevant, remove the quotes and set to null",
-    cityType: "FILL ME IN, e.g. Core City",
-    urbanizedAreaPopulation: "FILL ME IN, e.g. 13,200,998",
+    percentage: "FILL ME IN without quotes, e.g. 23",
+    cityType: "FILL ME IN with core, principal, or suburb",
+    population: "FILL ME IN without quotes, e.g. 346824",
+    urbanizedAreaPopulation: "FILL ME IN without quotes, e.g. 13200998",
     parkingScore:
-      "FILL ME IN, e.g. 53. If not relevant, remove the quotes and set to null",
-    contribution:
+      "FILL ME IN without quotes, e.g. 53. If not relevant, set to null",
+    reforms:
+      "FILL ME IN by copying the reforms of another city. The status is adopted, proposed, or repealed, and the url links to the details. If none apply, remove the quotes and set to null",
+    maintainerEmail:
       "FILL ME IN with the email of the contributor. If it's an official map, remove the quotes and set to null",
   };
 }
 
-function buildCtEntry(cityName: string): CtCityStats {
+function buildCtEntry(cityName: string): Placeholders<CtCityStats> {
   return {
     name: cityName,
-    percentage: "FILL ME IN, e.g. 23%",
-    population: "FILL ME IN, e.g. 346,824",
+    percentage: "FILL ME IN without quotes, e.g. 23",
+    population: "FILL ME IN without quotes, e.g. 346824",
     transitStation:
       "FILL ME IN with the transit station name. If none, remove the quotes and set to null",
     county: "FILL ME IN, e.g. Hartford County",
   };
 }
 
-async function addScoreCard<T extends BaseCityStats>(
+async function addScoreCard(
   pkg: Pkg,
   cityId: CityId,
-  newEntry: T,
+  newEntry: Record<string, string>,
 ): Promise<void> {
   const filePath = `packages/${pkg}/data/city-stats.json`;
-  const originalData = await readJson<Record<string, T>>(
+  const originalData = await readJson<Record<string, unknown>>(
     filePath,
     "score card",
   );
 
   originalData[cityId] = newEntry;
 
-  const sortedData: Record<string, T> = {};
+  const sortedData: Record<string, unknown> = {};
   for (const key of Object.keys(originalData).sort(compareIds)) {
     sortedData[key] = originalData[key];
   }

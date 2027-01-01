@@ -1,8 +1,14 @@
-import type { CommonCityStats } from "@prn-parking-lots/shared/src/js/model/types";
+import type { BaseCityStats } from "@prn-parking-lots/shared/src/js/model/types";
 
-export type CityStats = CommonCityStats & {
+export interface Reforms {
+  status: string;
+  url: string;
+}
+
+export type CityStats = BaseCityStats & {
   cityType: string;
-  urbanizedAreaPopulation: string;
-  parkingScore: string | null;
-  contribution: string | null;
+  urbanizedAreaPopulation: number;
+  parkingScore: number | null;
+  reforms: Reforms | null;
+  maintainerEmail: string | null;
 };

@@ -7,8 +7,8 @@ import createCityPickerContents from "../src/js/cityPicker";
 
 test("createCityPickerContents", () => {
   const common = {
-    percentage: "",
-    population: "",
+    percentage: 0,
+    population: 0,
     transitStation: null,
     county: "Hartford County",
   };
