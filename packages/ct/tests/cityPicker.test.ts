@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-import createDropdownRequest from "../src/js/dropdownRequest";
+import createCityPickerContents from "../src/js/cityPicker";
 
-test("createDropdownRequest", () => {
+test("createCityPickerContents", () => {
   const common = {
     percentage: "",
     population: "",
@@ -24,9 +24,9 @@ test("createDropdownRequest", () => {
     state: { code: "CT", name: "Connecticut" },
     county: "Hartford County",
   };
-  expect(createDropdownRequest(input)).toEqual({
+  expect(createCityPickerContents(input)).toEqual({
     useGroups: false,
-    value: [
+    cities: [
       { ...commonExpected, id: "city1", name: "City 1" },
       { ...commonExpected, id: "city2", name: "City 2" },
     ],

@@ -1,5 +1,5 @@
-import initDropdown, { type DropdownText } from "./city-ui/dropdown";
-import type { DropdownRequest } from "./city-ui/dropdownUtils";
+import initCityPicker, { type CityPickerText } from "./city-ui/cityPicker";
+import type { CityPickerContents } from "./city-ui/cityPickerContents";
 import subscribeScorecard, {
   type ScorecardFormatter,
 } from "./city-ui/scorecard";
@@ -25,8 +25,8 @@ import exposeTestHooks from "./testHooks";
 interface Args<T extends BaseCityStats> {
   data: DataSet<T>;
   initialCity: CityId;
-  dropdownRequest: DropdownRequest;
-  dropdownText: DropdownText;
+  cityPickerContents: CityPickerContents;
+  cityPickerText: CityPickerText;
   scorecardFormatter: ScorecardFormatter<T>;
 }
 
@@ -50,7 +50,7 @@ export default async function bootstrapApp<T extends BaseCityStats>(
   const cityIds = cityIdKeys(cityEntries);
   const viewState = initViewState(cityIds, initialCityId, args.initialCity);
 
-  initDropdown(args.dropdownRequest, args.dropdownText, viewState);
+  initCityPicker(args.cityPickerContents, args.cityPickerText, viewState);
   subscribeScorecard(viewState, cityEntries, args.scorecardFormatter);
   subscribeShareLink(viewState);
   syncAddressWithCity(viewState, cityIds);

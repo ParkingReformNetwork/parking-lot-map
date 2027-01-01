@@ -1,17 +1,17 @@
 import { expect, test } from "@playwright/test";
 
 import {
-  getAllDropdownValues,
+  getAllCityPickerValues,
   loadMap,
   readCityStats,
 } from "@prn-parking-lots/shared/tests/integrationUtils.ts";
 
-test("every city is in the dropdown", async ({ page }) => {
+test("every city is in the city picker", async ({ page }) => {
   const cityStats = await readCityStats();
   const expectedCities = Object.values(cityStats).map(({ name }) => name);
   await loadMap(page);
-  const dropdownValues = await getAllDropdownValues(page);
-  expect(dropdownValues).toEqual(expectedCities);
+  const cityPickerValues = await getAllCityPickerValues(page);
+  expect(cityPickerValues).toEqual(expectedCities);
 });
 
 test("the list of cities is hidden until the picker is opened", async ({

@@ -1,5 +1,5 @@
+import type { CityPickerContents } from "@prn-parking-lots/shared/src/js/city-ui/cityPickerContents";
 import type { SearchableCity } from "@prn-parking-lots/shared/src/js/city-ui/citySearch";
-import type { DropdownRequest } from "@prn-parking-lots/shared/src/js/city-ui/dropdownUtils";
 import { cityIdEntries } from "@prn-parking-lots/shared/src/js/model/cityId.ts";
 import type {
   CityId,
@@ -19,9 +19,9 @@ function createCity(id: CityId, name: string): SearchableCity {
   };
 }
 
-export default function createDropdownRequest(
+export default function createCityPickerContents(
   data: CityStatsCollection<CityStats>,
-): DropdownRequest {
+): CityPickerContents {
   const official: SearchableCity[] = [];
   const community: SearchableCity[] = [];
   cityIdEntries(data).forEach(([id, { name, contribution }]) => {
@@ -33,7 +33,7 @@ export default function createDropdownRequest(
   });
   return {
     useGroups: true,
-    value: [
+    groups: [
       {
         label: "Official maps",
         cities: official,

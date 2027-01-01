@@ -2,7 +2,7 @@ import { expect, type FrameLocator, type Page, test } from "@playwright/test";
 
 import { parseCityId } from "@prn-parking-lots/shared/src/js/model/cityId.ts";
 import {
-  getAllDropdownValues,
+  getAllCityPickerValues,
   getCurrentCity,
   loadMap,
   readCityStats,
@@ -12,12 +12,12 @@ import {
 
 import type { CityStats } from "../src/js/types";
 
-test("every city is in the toggle", async ({ page }) => {
+test("every city is in the city picker", async ({ page }) => {
   const cityStats = await readCityStats();
   const expectedCities = Object.values(cityStats).map(({ name }) => name);
   await loadMap(page);
-  const dropdownValues = await getAllDropdownValues(page);
-  expect(dropdownValues).toEqual(expectedCities);
+  const cityPickerValues = await getAllCityPickerValues(page);
+  expect(cityPickerValues).toEqual(expectedCities);
 });
 
 test("the list of cities is hidden until the picker is opened", async ({
@@ -127,10 +127,10 @@ test("correctly load the city score card", async ({ page }) => {
 
   await page.locator(".scorecard-accordion-toggle").click();
 
-  const [contentLines, cityToggleValue] = await page.evaluate(async () => {
+  const [contentLines, cityPickerValue] = await page.evaluate(async () => {
     const cityChoice: HTMLSelectElement | null =
-      document.querySelector("#city-dropdown");
-    const cityToggleValue2 = cityChoice?.value;
+      document.querySelector("#city-picker");
+    const cityPickerValue2 = cityChoice?.value;
 
     const lines = Array.from(
       document.querySelectorAll(
@@ -142,11 +142,11 @@ test("correctly load the city score card", async ({ page }) => {
           el instanceof HTMLParagraphElement || el instanceof HTMLLIElement,
       )
       .map((p) => p.textContent?.trim() || "");
-    return [lines, cityToggleValue2];
+    return [lines, cityPickerValue2];
   });
 
   expect(albanyLoaded).toBe(true);
-  expect(cityToggleValue).toEqual("albany-ny");
+  expect(cityPickerValue).toEqual("albany-ny");
 
   const cityStats = await readCityStats<CityStats>();
   const albanyExpected = cityStats[parseCityId("albany-ny")];

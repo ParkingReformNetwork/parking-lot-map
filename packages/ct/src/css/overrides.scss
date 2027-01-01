@@ -1,6 +1,6 @@
 @use "../../../shared/src/css/theme/breakpoints";
 
-// Make the header wider on large breakpoints.
+// Make the city picker wider on large breakpoints.
 .choices[data-type*="select-one"] {
   .choices__inner {
     @include breakpoints.gte-xs() {
