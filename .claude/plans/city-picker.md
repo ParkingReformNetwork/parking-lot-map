@@ -40,6 +40,7 @@ districts. Raising the limit alone is worse: the matching is so loose that “CA
 ## PR 1: Move to Choices.js 11
 
 - Upgrade to the latest 11.x in `shared`, `primary` and `ct`, and see whether the last two need to list it at all.
+- Remove `choices.js` from the `ignore` list in `.github/dependabot.yml`.
 - See whether `_dropdown.scss` still needs the `padding-right` workaround, which #273 removed.
 - Correct the comment in `benchmark.ts`, and check that the benchmark still changes the city.
 - **Don't deploy to prod the same day.** Look at staging first, as Verification says.
