@@ -1,0 +1,101 @@
+// Each look is captured once. The images of the whole page show how its parts fit together at each size, and the others
+// show one part each.
+import { expect, test } from "@playwright/test";
+import {
+  blockOtherSites,
+  expectPartToMatch,
+  openMap,
+  waitForLots,
+} from "@prn-parking-lots/shared/tests/screenshotUtils.ts";
+
+test.describe("the whole page", () => {
+  test.describe("on a computer", () => {
+    test.use({ viewport: { width: 1280, height: 800 } });
+
+    test("fits together", async ({ page }) => {
+      await openMap(page);
+      await waitForLots(page);
+      await expect(page).toHaveScreenshot("page-computer.png");
+    });
+  });
+
+  test("fits together on a phone", async ({ page }) => {
+    await openMap(page);
+    await waitForLots(page);
+    await expect(page).toHaveScreenshot("page-phone.png");
+  });
+
+  test.describe("in an article", () => {
+    // Between two of `_breakpoints.scss`, and at the height that the About popup recommends.
+    test.use({ viewport: { width: 600, height: 525 } });
+
+    test("has a full-screen button", async ({ page, baseURL }) => {
+      await blockOtherSites(page);
+      // Chromium lets only a page from this computer embed another one.
+      await page.goto("");
+      await page.setContent(
+        `<iframe src="${baseURL}" style="position: fixed; inset: 0; width: 100%; height: 100%; border: 0"></iframe>`,
+      );
+      await waitForLots(page.frameLocator("iframe"));
+      await expect(page).toHaveScreenshot("page-embed.png");
+    });
+  });
+});
+
+test("score card with its details open", async ({ page }) => {
+  // A community map, for its warning and its link to the maintainer.
+  await openMap(page, "#city=arcata-ca");
+  await page.click(".scorecard-accordion-toggle");
+  await expectPartToMatch(
+    page.locator(".scorecard-container"),
+    "scorecard-details.png",
+  );
+});
+
+test("score card of a city whose parking lots didn't load", async ({
+  page,
+}) => {
+  await page.route(/atlanta-ga/, (route) => route.abort());
+  await openMap(page);
+  await expect(
+    page.getByRole("button", { name: "Reload the map" }),
+  ).toBeVisible();
+  await expectPartToMatch(
+    page.locator(".scorecard-container"),
+    "scorecard-lots-error.png",
+  );
+});
+
+test("city picker", async ({ page }) => {
+  await openMap(page);
+  await page.click(".choices");
+  const list = page.locator(".choices__list--dropdown");
+  // Keep a few cities of each group. Otherwise, adding a city would change the image.
+  await list.locator(".choices__item--choice").evaluateAll(
+    (items, kept) => {
+      for (const item of items) {
+        if (!kept.includes(item.textContent!.trim())) item.remove();
+      }
+    },
+    ["Albany, NY", "Atlanta, GA", "Arcata, CA"],
+  );
+  await expectPartToMatch(list, "picker.png");
+});
+
+test("about popup", async ({ page }) => {
+  // So tall that the popup, which takes up at most 70% of it, doesn't scroll. So the image shows all of the popup.
+  await page.setViewportSize({ width: 335, height: 6000 });
+  await openMap(page);
+  await page.click(".header-about-icon-container");
+  await expectPartToMatch(page.locator(".about-popup"), "about.png");
+});
+
+test("layers menu", async ({ page }) => {
+  await openMap(page);
+  // Not with the mouse, since the menu closes when it leaves.
+  await page.locator(".leaflet-control-layers-toggle").dispatchEvent("click");
+  await expectPartToMatch(
+    page.locator(".leaflet-control-layers"),
+    "layers.png",
+  );
+});

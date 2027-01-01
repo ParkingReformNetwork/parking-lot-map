@@ -1,9 +1,9 @@
 ---
 paths:
   - "packages/*/tests/**"
-  - "packages/*/playwright.config.js"
+  - "packages/*/playwright*.config.js"
   - "packages/shared/playwrightConfig.ts"
-  - "screenshots/**"
+  - "packages/shared/screenshots*"
 ---
 
 # Tests
@@ -20,7 +20,7 @@ that the parts are connected: that a click reaches the module, and that its answ
 | A rule: what is formatted, parsed or chosen | Unit, without a `page` | `tests/` of the package that holds the function |
 | The connection: an action reaches the code, and the result shows | Browser | `integration.test.ts` of an app |
 | The city data: what is sorted, and which files agree | Data | `packages/scripts/tests/dataFolder.test.ts` |
-| How it looks | Screenshot, never a CSS class | `screenshots/` |
+| How it looks | Screenshot, never a CSS class | `tests/screenshots.ts` of an app |
 | What a script writes | Unit, on the files in `tests/data/` | `packages/scripts/tests/` |
 
 - **Ask of each browser test**: if the module under it were certainly correct, could this test
@@ -38,3 +38,12 @@ that the parts are connected: that a click reaches the module, and that its answ
 - **Cover the edge cases the source code actually branches on**: empty, null and boundary
   inputs, and error paths, not just the happy path.
 - **The top-level `describe` names the subject**, such as the exported function.
+
+## Adding a screenshot
+
+- **Capture each look once.** A state that differs from another only in its words, or only in its
+  width, needs no image of its own. The whole-page images cover how the sizes differ.
+- **Capture only the part that changes, with `expectPartToMatch`.** A crop made any other way also
+  holds what is behind the part's edges, so it changes when nothing visible did.
+- **Leave out data that other PRs change**, such as the picker's full list of cities.
+- **Show that a new image is stable**: `pnpm -F primary screenshots --repeat-each=20`.

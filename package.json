@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "test": "pnpm -r --workspace-concurrency 1 test",
-    "screenshots": "screenshots/run.sh",
-    "screenshots:update": "screenshots/run.sh --update-snapshots=changed",
+    "screenshots": "pnpm -r --workspace-concurrency 1 --no-bail screenshots",
+    "screenshots:update": "pnpm -r --workspace-concurrency 1 --no-bail screenshots:update",
     "check": "tsc --noEmit",
     "fmt": "biome check --write . && pnpm -F scripts fmt-geojson",
     "fix": "biome check --write --unsafe . && pnpm -F scripts fmt-geojson",

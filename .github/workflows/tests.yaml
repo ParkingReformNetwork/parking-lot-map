@@ -35,8 +35,9 @@ jobs:
 
   screenshots:
     if: github.repository_owner == 'ParkingReformNetwork'
-    # Arm, like the browser that `screenshots/run.sh` uses.
+    # Arm, like the browser that `packages/shared/screenshots.sh` uses.
     runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
     steps:
       - name: Check out repository code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -46,17 +47,18 @@ jobs:
       - name: Take the screenshots
         run: pnpm screenshots:update
       - name: Check that no image changed
+        id: compare
         run: |
-          changed=$(git status --porcelain --untracked-files=all screenshots/images)
+          changed=$(git status --porcelain --untracked-files=all 'packages/*/tests/screenshots')
           if [[ -n $changed ]]; then
             echo "$changed"
             echo "::error::This changes how the maps look. If you meant it to, update the images: see 'Update the screenshots' in the README."
             exit 1
           fi
       - name: Upload the new images
-        if: failure()
+        if: failure() && steps.compare.outcome == 'failure'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: screenshots
-          path: screenshots/images/
+          path: packages/*/tests/screenshots/
           retention-days: 7

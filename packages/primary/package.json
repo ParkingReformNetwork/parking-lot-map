@@ -7,7 +7,9 @@
     "start": "vite",
     "build": "vite build",
     "serve-dist": "cd dist; http-server --gzip --brotli",
-    "test-dist": "TEST_DIST=1 playwright test"
+    "test-dist": "TEST_DIST=1 playwright test",
+    "screenshots": "../shared/screenshots.sh",
+    "screenshots:update": "../shared/screenshots.sh --update-snapshots=changed"
   },
   "dependencies": {
     "@prn-parking-lots/shared": "workspace:*",

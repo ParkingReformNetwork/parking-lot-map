@@ -21,7 +21,6 @@ to use them.
   the Connecticut one at https://parkingreform.org/ct-parking-lots/. Each holds its city data and
   what differs from the other, such as its score card.
 - `packages/scripts/` adds and updates city data.
-- `screenshots/` holds images of both apps, and the tests that compare them.
 
 ## Design constraints
 
@@ -98,7 +97,8 @@ While iterating, run one package's tests matching a file name with `pnpm -F prim
   the same for `ct`.
 - **A change to what a visitor sees** needs `pnpm screenshots:update`. Look at each image it rewrote, and
   find out why if you didn't expect it to change. Commit the images, where the reviewer sees the change, so
-  the PR description needs none. A new state that looks different needs a new image.
+  the PR description needs none. A new state that looks different needs a new image: see
+  `.claude/rules/tests.md`.
 - **Also open the page** for what the images leave out: the map's background, anything that moves, and
   Safari.
 
