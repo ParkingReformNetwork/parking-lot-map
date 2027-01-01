@@ -1,6 +1,6 @@
 import { GeoJSON, type LeafletMap } from "leaflet";
-import { showLotsError } from "../city-ui/scorecard";
 import type { CityId, ParkingLotGeoJSONModules } from "../model/types";
+import { showLotsError } from "../scorecard";
 import type { ViewStateManager } from "../state/ViewState";
 import { STYLES } from "./styles";
 

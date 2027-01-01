@@ -1,6 +1,6 @@
-import { determineShareUrl, extractCityIdFromUrl } from "../model/cityId";
+import { determineShareUrl, extractCityIdFromUrl } from "../model/cityUrl";
 import type { CityId } from "../model/types";
-import type { ViewStateManager } from "../state/ViewState";
+import type { ViewStateManager } from "./ViewState";
 
 /** Keep the city in the address bar and the city on screen the same, whichever of them changes. */
 export default function syncAddressWithCity(

@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test";
 
+import { parseCityId } from "../src/js/model/cityId";
 import {
   determineShareUrl,
   extractCityIdFromUrl,
-  parseCityId,
-} from "../src/js/model/cityId";
+} from "../src/js/model/cityUrl";
 
 test.describe("extractCityIdFromUrl()", () => {
   test("returns null when no relevant # fragment", () => {

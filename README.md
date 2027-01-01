@@ -96,10 +96,10 @@ All icons are inlined as an SVG sprite using symbols from Font Awesome Free 6.7.
 
 **Using an icon:**
 
-In TypeScript, import `iconHtml()` or `createIcon()` from [packages/shared/src/js/layout/icons.ts](packages/shared/src/js/layout/icons.ts):
+In TypeScript, import `iconHtml()` or `createIcon()` from [packages/shared/src/js/icons.ts](packages/shared/src/js/icons.ts):
 
 ```typescript
-import { iconHtml, createIcon, type IconName } from "../layout/icons";
+import { iconHtml, createIcon, type IconName } from "../icons";
 
 // As HTML string (e.g., for setting innerHTML)
 const html = iconHtml("arrow-right");
@@ -122,7 +122,7 @@ element.appendChild(icon);
    </symbol>
    ```
 
-4. Add the icon name to the `IconName` type in `packages/shared/src/js/layout/icons.ts`.
+4. Add the icon name to the `IconName` type in `packages/shared/src/js/icons.ts`.
 
 ## Update score card for existing city
 

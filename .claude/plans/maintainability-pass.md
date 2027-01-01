@@ -1,115 +1,40 @@
 # Maintainability pass over all the code
 
-**Order**: PRs 1 to 3 in parallel, then PR 4 once #407 has landed, then PR 5, then PRs 6 to 9 in parallel, then PRs 10, 11 and
-12 in sequence.
+**Order**: PRs 1 to 4 in parallel, then PRs 5, 6 and 7 in sequence.
 
 ## Context
 
 This is the first pass, so it surveyed all the code, on 2027-01-01 at #406. The workflows, `vendor/bootstrap.css` and the agent
-skills were only skimmed, and the GeoJSON was read only for its shape. #407, which was open, replaces the search of the city
-picker. It was read so that the names below fit it, but not reviewed.
+skills were only skimmed, and the GeoJSON was read only for its shape. The search of
+the city picker, from #407, was not reviewed.
 
 What the map does stays as it is. The problems, roughly by how much they get in the way:
 
 - **Most browser tests are in one file**, `integration.test.ts` of `primary`. It has 460 lines and changed 13 times in a year,
   more than any other source file, because `.claude/rules/tests.md` sends every browser test there.
-- **The scripts guess a city's ID from its name.** That is a bug for McAllen and for cities that are already on the map.
-- **Names mislead.** The city picker has three names. `layout/` holds the clipboard, the address bar and the Leaflet map.
-  `updateCoordinates()` and `updateParkingLots()` take the same two paths in opposite orders, so swapping them still typechecks.
+- **Arguments are easy to swap.** `updateCoordinates()` and `updateParkingLots()` take the same two paths in opposite orders,
+  and it still typechecks.
 - **Types allow what can't happen**: a city with reforms but no link to them, and a lookup that claims to always find a city.
   `CommonCityStats` is common to one app.
 - **One fact is written many times**: the arrow of an external link 30 times, and each app's description 3 times.
 
 ## Decisions
 
-- **“City picker” is the one name** for the control that chooses a city. Choices.js's own class names stay.
-- **The hidden `#lots-toggle` goes.** It has no test and no docs, and nobody is known to use it.
 - **Score card numbers are stored as numbers**, and the app formats them. All 782 values come out exactly as they are written
   today.
 - **The benchmark is split, and its comparison becomes TypeScript**, so that both share the type of the results.
-- **#407 lands before PR 4**, which renames the files that it changes. It also finishes `city-picker.md`.
 - **Left alone:**
   - `ViewStateManager`, although it mostly passes calls on to `Observable`. `subscribeToCity()` reads well where it is used.
   - `data.ts` and `main.ts`, which are nearly the same in both apps. `import.meta.glob()` needs a literal path, so each app
-    needs its own, and PR 11 leaves little in them.
+    needs its own, and PR 6 leaves little in them.
   - Unused variables in `css/theme/`. They cost nothing, and removing them makes it harder to compare with the reform map.
   - `vendor/bootstrap.css`, which overlaps with `_resets.scss`. Merging them means checking every rule in every browser.
   - `viteConfig.ts`. It holds four subjects, but each is short, and they are read together.
 - *Rejected: the compiler's `noUncheckedIndexedAccess`. It gives 28 errors today, 12 of them in the benchmark. The one that
-  could hide a missing city goes away with PR 11.*
+  could hide a missing city goes away with PR 6.*
 - **For `/test-rigor`, not this pass**: the browser tests of both apps, where `ct` repeats two of `primary`'s.
 
-## PR 1 (done): Keep test runs out of Google Analytics
-
-A bug: every browser test of `primary` that stays open long enough sends a visit to the live Google Analytics, on our computers
-and in CI. The tests also load map tiles from Stadia Maps.
-
-- In `playwrightConfig.ts` and `screenshotsConfig.ts`, launch the browser with
-  `--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost`, from one shared constant. No test can forget
-  it, and all of `primary`'s tests pass with it.
-- Delete `blockOtherSites()`, and the route in `analytics.test.ts` that stops visits from being counted.
-- No new test. *Rejected: blocking in `loadMap()`, because several tests open the page without it.*
-
-## PR 2 (done): Look up cities by the name on the map
-
-Two bugs with one cause, which is that the scripts turn the name into an ID without looking at the data:
-
-- `update-lots 'primary' 'McAllen, TX'` fails, since it looks for `mc-allen-tx` and the ID is `mcallen-tx`.
-  `update-city-boundaries` has the same problem.
-- `add-city` with a city that is already on the map replaces its score card with placeholders, and adds a second boundary.
-
-The fix:
-
-- The `update-*` scripts find the ID in `city-stats.json` by `name`. If it isn't there, the error says to use the name on the
-  map, or `add-city` for a new city.
-- `add-city` stops before it writes anything if the name or the ID is taken.
-- `add-city` writes the parking lots before the boundary. Otherwise, a bad file of parking lots left a boundary behind, and the
-  next run added a second one.
-- `findCityId()` and `createNewCityId()` are in `base.ts`, next to `readCityStats()`.
-- Unit tests: the ID comes from the data and not from the name, an unknown name is an error, and so is adding a city that
-  exists. The second replaces “errors if city cannot be found in the original data and add not set”.
-- *Rejected: renaming the ID to `mc-allen-tx`, because it would break links to McAllen.*
-
-## PR 3 (done): Remove the hidden parking lots toggle
-
-Delete `#lots-toggle` from `primary`'s `index.html`, and `handleLotsToggle()` from `ParkingLotLoader.ts`.
-
-## PR 4 (done): Call the city picker one thing
-
-Only names change, and no screenshot does. The left column has the names after #407.
-
-| Now | Then |
-| --- | --- |
-| `city-ui/dropdown.ts`, `initDropdown()` | `city-ui/cityPicker.ts`, `initCityPicker()` |
-| `city-ui/dropdownUtils.ts` | `city-ui/cityPickerContents.ts` |
-| `dropdownRequest.ts` of each app, `createDropdownRequest()` | `cityPicker.ts`, `createCityPickerContents()` |
-| `DropdownRequest`, with `value` in both cases | `CityPickerContents`, with `cities` or `groups` |
-| `DropdownGroupRequest`, `DropdownText` | `CityPickerGroup`, `CityPickerText` |
-| `_dropdown.scss`, `zindex.$dropdown`, `#city-dropdown` | `_city-picker.scss`, `zindex.$city-picker`, `#city-picker` |
-
-- Rename the tests and their files to match, and “city toggle” in the README.
-- Drop the class `header-dropdown`, which nothing uses.
-- The comment in `ct`'s `overrides.scss` says that it widens the header. It widens the picker.
-
-## PR 5: Group the shared code by part of the page
-
-Only moves and names, in `packages/shared/src/js/`. `city-ui/`, `layout/` and `map-layers/` go away.
-
-| Now | Then |
-| --- | --- |
-| `city-ui/cityPicker.ts`, `city-ui/cityPickerContents.ts`, `city-ui/citySearch.ts`, `layout/about.ts`, `layout/share.ts` | `header/` |
-| `layout/iframe.ts`, `maybeDisableFullScreenIcon()` | `header/fullScreen.ts`, `hideFullScreenUnlessEmbedded()` |
-| `map-layers/ParkingLotLoader.ts`, `map-layers/styles.ts` | `map/` |
-| `map-layers/citiesLayer.ts`, `createCitiesLayer()`, `STYLES.cities` | `map/cityBoundaries.ts`, `createCityBoundaries()`, `STYLES.cityBoundaries` |
-| `layout/map.ts` | `map/createMap.ts` |
-| `mapPosition.ts` | `map/position.ts` |
-| `layout/address.ts` | `state/address.ts` |
-| `city-ui/scorecard.ts`, `layout/icons.ts` | `scorecard.ts`, `icons.ts` |
-| `extractCityIdFromUrl()` and `determineShareUrl()` in `model/cityId.ts` | `model/cityUrl.ts`, and their tests |
-
-Update the paths in `.claude/rules/writing-for-visitors.md`, the README and the comment in `_header.scss`.
-
-## PR 6: Split the browser tests by subject
+## PR 1: Split the browser tests by subject
 
 Each subject gets one file in an app's `tests/`, which holds both its unit and its browser tests. `integration.test.ts` goes
 away.
@@ -130,34 +55,36 @@ away.
   uses of `.scorecard-title`. `getCurrentCity()` and `getAllCityPickerValues()` go away, since they read the page without waiting
   for it.
 - “correctly load the city score card” formats every line again. Have it check the title and one detail, since
-  `formatScorecard()` has unit tests. PR 10 then doesn't need to change it.
+  `formatScorecard()` has unit tests. PR 5 then doesn't need to change it.
 - **In `.claude/rules/tests.md`**, a browser test goes in the file of its subject, which is what stops one file from growing
   back.
 - `ct`'s `integration.test.ts` becomes part of its `cityPicker.test.ts`.
 
-## PR 7 (done): Split the scripts' shared code by subject
+## PR 2 (done): Split the scripts' shared code by subject
 
-`base.ts` holds the arguments, reading files, the boundaries and the parking lots.
+`base.ts` holds the arguments, the city IDs, reading files, the boundaries and the parking lots.
 
-- **Split it** into `args.ts`, `cityId.ts`, `newShape.ts`, `cityBoundaries.ts` and `parkingLots.ts`. `readJson()` joins `writeJson()` in `formatJson.ts`,
+- **Split it** into `args.ts`, `cityId.ts`, `newShape.ts`, `cityBoundaries.ts` and `parkingLots.ts`. `cityId.ts` gets
+  `readCityStats()`, `findCityId()`, `createCityId()` and `compareIds()`. `readJson()` joins `writeJson()` in `formatJson.ts`,
   renamed to `json.ts`.
-- **No more `addCity: boolean`.** PR 2 checks whether the city exists before anything is written, so both scripts can share:
+- **No more `addCity: boolean`.** `findCityId()` and `createCityId()` check whether the city exists before anything is
+  written, so the scripts can share:
   - `readNewShape(path)`, which checks that the file has one feature. That check is written twice today.
   - `setBoundary(boundaries, cityId, shape)`, which is pure, and returns the boundaries in order with this one added or
     replaced.
   - `createParkingLots(cityId, shape)`, also pure. Every file of parking lots holds only its ID and its shape, so an update
     writes the same as an addition.
-  - `add-city` reads both new shapes before it writes, so the order of its writes no longer matters.
+- **`add-city` reads both update files before it writes either.** Today it writes the parking lots first, so that a bad file
+  leaves no boundary behind for the next run to add again.
 - **Tests call the pure functions**, and so no longer rewrite `tests/data/`. Delete the files there that were only for that, and
   the warning in `AGENTS.md`.
-- **`parseCityIdFromJson()` and `createNewCityId()` become one `createCityId()` in the scripts**, with their tests and
-  `lodash-es`. Only `add-city` needs it.
+- **`parseCityIdFromJson()` and `createNewCityId()` become one `createCityId()`**, with their tests and `lodash-es`.
 - `runScript()` drops its check for a test environment, since no test imports a script that calls it.
 - In `dataFolder.test.ts`, check the order with `compareIds()`, which is what writes it. Its first test names a file that no
   longer exists, and one in `base.test.ts` says “exactly 1 argument” for two.
 - In the README, the prerequisite is Node.js, not NPM.
 
-## PR 8: Split the benchmark and port its comparison
+## PR 3: Split the benchmark and port its comparison
 
 - `benchmark.ts` keeps the arguments and the order of the steps. `benchmark/measure.ts` gets what runs in the browser, and
   `benchmark/report.ts` the statistics, the tasks and the printing.
@@ -166,7 +93,7 @@ away.
 - Shorten the comments, which explain some things twice.
 - Before deleting the Python, run both on the same two results, and check that they print the same numbers. Update the README.
 
-## PR 9: Write each link and description once
+## PR 4: Write each link and description once
 
 - **Draw the arrow of an external link in CSS**, with `::after` and `mask`, from a file in `assets/images/`. This removes 30
   copies of the SVG, along with `icons.ts`, whose only use in TypeScript is this arrow. The README's part on icons gets shorter.
@@ -178,7 +105,7 @@ away.
   `fullScreen.ts`, the header no longer needs `fullscreenUrl`, since the link is set before the button shows. Check that Biome
   accepts a link without `href`.
 
-## PR 10: Store score card numbers as numbers
+## PR 5: Store score card numbers as numbers
 
 Every entry changes, so the two other changes to the data come along:
 
@@ -207,7 +134,7 @@ type CityStats = BaseCityStats & {
 - In `dataFolder.test.ts`, the formats become ranges, such as 0 to 100 for a percentage, and `cityType` is checked too.
 - The README says to write numbers without commas or “%”.
 
-## PR 11: Look up cities in a `Map`
+## PR 6: Look up cities in a `Map`
 
 `Record<CityId, T>` claims that every ID has a value, so the compiler can't see a missing city.
 
@@ -221,7 +148,7 @@ type CityStats = BaseCityStats & {
 - `bootstrapApp()` takes a `defaultCity`. It is `initialCity` today, next to an `initialCityId` that comes from the URL.
 - Delete the pane `"fixed"` in `createMap.ts`, which nothing uses.
 
-## PR 12: Separate loading parking lots from choosing the city
+## PR 7: Separate loading parking lots from choosing the city
 
 `setCityByMapPosition()` also loads the parking lots in view.
 
@@ -234,8 +161,7 @@ type CityStats = BaseCityStats & {
 
 For each PR, `pnpm lint && pnpm check && pnpm test`. Also:
 
-- PRs 3, 4, 5, 9, 10, 11 and 12: build both apps, and run `test-dist` and `pnpm screenshots` for each. Only PR 9 changes an
-  image.
-- PRs 2, 7 and 10: run `add-city`, `update-lots` and `update-city-boundaries` on a real city, look at `git diff`, and restore
+- PRs 4, 5, 6 and 7: build both apps, and run `test-dist` and `pnpm screenshots` for each. Only PR 4 changes an image.
+- PRs 2 and 5: run `add-city`, `update-lots` and `update-city-boundaries` on a real city, look at `git diff`, and restore
   the files.
-- PRs 11 and 12: open both maps. Choose a city, click a boundary, pan to another city, and zoom out.
+- PRs 6 and 7: open both maps. Choose a city, click a boundary, pan to another city, and zoom out.

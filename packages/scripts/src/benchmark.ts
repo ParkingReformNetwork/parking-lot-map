@@ -159,7 +159,7 @@ interface RunResult {
 //
 // Runs in-page so the timing isn't polluted by CDP round-trips. Choices.js's
 // handler synchronously updates the native select and dispatches `change` on
-// it, which the app's own listener (packages/shared/src/js/city-ui/cityPicker.ts)
+// it, which the app's own listener (packages/shared/src/js/header/city-picker/cityPicker.ts)
 // picks up; Observable.notify() then runs every state subscriber
 // synchronously, so when `dispatchEvent` returns, all the JS is done: the
 // scorecard's DOM has been updated. BUT the browser has not yet laid
