@@ -58,6 +58,24 @@ When the server is running, you can make any changes you want to the project. Th
 
 You can tests for a specific package with `-F`, e.g. `pnpm -F shared test`.
 
+## Update the screenshots
+
+Each app has images of its map in `tests/screenshots`. A pull request fails if it changes how the maps look without updating the images.
+
+You need [Docker](https://docs.docker.com/get-started/get-docker/). The first run downloads about 1 GB.
+
+```bash
+# Check whether any image changed:
+❯ pnpm screenshots
+
+# Or, rewrite the images that changed:
+❯ pnpm screenshots:update
+```
+
+Use `-F` for only one app, e.g. `pnpm -F primary screenshots`.
+
+If you don't have Docker, open the failed "screenshots" check on your pull request, download the `screenshots` artifact from its summary page, and copy the folders in it into `packages`.
+
 ## Autoformat code
 
 ```bash
