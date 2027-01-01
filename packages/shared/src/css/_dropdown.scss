@@ -40,6 +40,7 @@
   }
 
   .choices__input {
+    font-family: inherit;
     // Cannot be less than 16px due to iOS autozoom:
     //   https://weblog.west-wind.com/posts/2023/Apr/17/Preventing-iOS-Safari-Textbox-Zooming
     font-size: typography.$font-size-base;
@@ -61,4 +62,7 @@ div.choices__item.choices__item--choice.choices__item--selectable {
 .choices__list[aria-expanded] {
   z-index: zindex.$dropdown;
   color: colors.$black;
+  // Choices.js breaks a long name in the middle of a word.
+  word-break: normal;
+  overflow-wrap: anywhere;
 }

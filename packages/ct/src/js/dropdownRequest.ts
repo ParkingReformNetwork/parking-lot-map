@@ -9,6 +9,12 @@ export default function createDropdownRequest(
 ): DropdownRequest {
   return {
     useGroups: false,
-    value: cityIdEntries(data).map(([id, { name }]) => ({ name, id })),
+    value: cityIdEntries(data).map(([id, { name, county }]) => ({
+      id,
+      name,
+      nicknames: [],
+      state: { code: "CT", name: "Connecticut" },
+      county,
+    })),
   };
 }
