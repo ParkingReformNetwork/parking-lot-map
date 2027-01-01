@@ -1,11 +1,8 @@
-import { iconHtml } from "../layout/icons";
-import { determineShareUrl, getCityEntry } from "../model/cityId";
-import type {
-  BaseCityStats,
-  CityEntryCollection,
-  CityId,
-} from "../model/types";
-import type { ViewStateManager } from "../state/ViewState";
+import { iconHtml } from "./icons";
+import { getCityEntry } from "./model/cityId";
+import { determineShareUrl } from "./model/cityUrl";
+import type { BaseCityStats, CityEntryCollection, CityId } from "./model/types";
+import type { ViewStateManager } from "./state/ViewState";
 
 export interface ScorecardValues {
   title: string;

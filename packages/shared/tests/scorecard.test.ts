@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { formatHeader, formatReformLine } from "../src/js/city-ui/scorecard.ts";
+import { formatHeader, formatReformLine } from "../src/js/scorecard.ts";
 
 test("formatHeader", () => {
   const result = formatHeader({

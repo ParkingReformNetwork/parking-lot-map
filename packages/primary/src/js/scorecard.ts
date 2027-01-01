@@ -2,7 +2,7 @@ import {
   formatHeader,
   formatReformLine,
   type ScorecardValues,
-} from "@prn-parking-lots/shared/src/js/city-ui/scorecard.ts";
+} from "@prn-parking-lots/shared/src/js/scorecard.ts";
 
 import type { CityStats } from "./types.ts";
 

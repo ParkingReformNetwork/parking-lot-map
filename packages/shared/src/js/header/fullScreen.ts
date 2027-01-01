@@ -11,7 +11,7 @@ function isIFrame(): boolean {
  *
  * Note that _header.scss also disables the icon on mobile.
  */
-export default function maybeDisableFullScreenIcon(): void {
+export default function hideFullScreenUnlessEmbedded(): void {
   if (isIFrame()) return;
   const iconContainer = document.querySelector<HTMLAnchorElement>(
     ".header-full-screen-icon-container",

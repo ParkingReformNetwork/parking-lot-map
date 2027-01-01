@@ -1,8 +1,12 @@
 import type { LeafletMap, Polygon } from "leaflet";
-import type ParkingLotLoader from "./map-layers/ParkingLotLoader";
-import { cityIdEntries, getCityEntry } from "./model/cityId";
-import type { BaseCityStats, CityEntryCollection, CityId } from "./model/types";
-import type { ViewStateManager } from "./state/ViewState";
+import { cityIdEntries, getCityEntry } from "../model/cityId";
+import type {
+  BaseCityStats,
+  CityEntryCollection,
+  CityId,
+} from "../model/types";
+import type { ViewStateManager } from "../state/ViewState";
+import type ParkingLotLoader from "./ParkingLotLoader";
 
 /**
  * The furthest out that parking lots can be seen. Any further, even the largest downtown is so small that its boundary

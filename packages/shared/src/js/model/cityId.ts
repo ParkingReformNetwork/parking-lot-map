@@ -14,19 +14,6 @@ export function parseCityId(raw: string): CityId {
   return raw as CityId;
 }
 
-export function extractCityIdFromUrl(windowUrl: string): CityId | null {
-  if (
-    windowUrl.indexOf("#city=") === -1 &&
-    // This was the legacy anchor link. We still read it.
-    windowUrl.indexOf("#parking-reform-map=") === -1
-  )
-    return null;
-  const anchor = windowUrl.split("#")[1];
-  const arg = anchor.split("=")[1];
-  if (!arg) return null;
-  return parseCityId(arg.toLowerCase().replace(".", ""));
-}
-
 /**
  * Parse the geojson's `Name` property into the city ID.
  *
@@ -35,11 +22,6 @@ export function extractCityIdFromUrl(windowUrl: string): CityId | null {
  */
 export function parseCityIdFromJson(jsonCityName: string): CityId {
   return parseCityId(kebabCase(jsonCityName));
-}
-
-export function determineShareUrl(windowUrl: string, cityId: CityId): string {
-  const [baseUrl] = windowUrl.split("#");
-  return `${baseUrl}#city=${cityId}`;
 }
 
 export function cityIdKeys<V>(record: Record<CityId, V>): CityId[] {

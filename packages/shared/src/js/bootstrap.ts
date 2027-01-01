@@ -1,24 +1,25 @@
-import initCityPicker, { type CityPickerText } from "./city-ui/cityPicker";
-import type { CityPickerContents } from "./city-ui/cityPickerContents";
-import subscribeScorecard, {
-  type ScorecardFormatter,
-} from "./city-ui/scorecard";
+import initAbout from "./header/about";
+import initCityPicker, {
+  type CityPickerText,
+} from "./header/city-picker/cityPicker";
+import type { CityPickerContents } from "./header/city-picker/cityPickerContents";
+import hideFullScreenUnlessEmbedded from "./header/fullScreen";
+import subscribeShareLink from "./header/share";
 
-import initAbout from "./layout/about";
-import syncAddressWithCity from "./layout/address";
-import maybeDisableFullScreenIcon from "./layout/iframe";
-import { createMap } from "./layout/map";
-import subscribeShareLink from "./layout/share";
 import {
-  createCitiesLayer,
+  createCityBoundaries,
   setCityOnBoundaryClick,
-} from "./map-layers/citiesLayer";
-import ParkingLotLoader from "./map-layers/ParkingLotLoader";
-import { setCityByMapPosition, subscribeSnapToCity } from "./mapPosition";
+} from "./map/cityBoundaries";
+import { createMap } from "./map/createMap";
+import ParkingLotLoader from "./map/ParkingLotLoader";
+import { setCityByMapPosition, subscribeSnapToCity } from "./map/position";
 
-import { cityIdKeys, extractCityIdFromUrl } from "./model/cityId";
+import { cityIdKeys } from "./model/cityId";
+import { extractCityIdFromUrl } from "./model/cityUrl";
 import type { BaseCityStats, CityId, DataSet } from "./model/types";
 
+import subscribeScorecard, { type ScorecardFormatter } from "./scorecard";
+import syncAddressWithCity from "./state/address";
 import { initViewState } from "./state/ViewState";
 import exposeTestHooks from "./testHooks";
 
@@ -33,13 +34,13 @@ interface Args<T extends BaseCityStats> {
 export default async function bootstrapApp<T extends BaseCityStats>(
   args: Args<T>,
 ): Promise<void> {
-  maybeDisableFullScreenIcon();
+  hideFullScreenUnlessEmbedded();
   initAbout();
 
   const map = createMap();
   exposeTestHooks(map);
 
-  const [cityBoundaries, cityEntries] = createCitiesLayer(
+  const [cityBoundaries, cityEntries] = createCityBoundaries(
     map,
     args.data.boundaries,
     args.data.stats,

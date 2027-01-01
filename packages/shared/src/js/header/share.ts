@@ -1,4 +1,4 @@
-import { determineShareUrl } from "../model/cityId";
+import { determineShareUrl } from "../model/cityUrl";
 import type { ViewStateManager } from "../state/ViewState";
 
 /**
