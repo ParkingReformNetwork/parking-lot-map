@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { loadMap } from "@prn-parking-lots/shared/tests/integrationUtils.ts";
+import { openMap } from "@prn-parking-lots/shared/tests/mapUtils.ts";
 
 test("Poppins comes from our own server", async ({ page }) => {
   const googleRequests: string[] = [];
@@ -9,7 +9,7 @@ test("Poppins comes from our own server", async ({ page }) => {
       googleRequests.push(request.url());
     }
   });
-  await loadMap(page);
+  await openMap(page);
 
   const facesPerWeight = await page.evaluate(() =>
     Promise.all(

@@ -18,7 +18,7 @@ that the parts are connected: that a click reaches the module, and that its answ
 | What could break | Test | Where |
 | --- | --- | --- |
 | A rule: what is formatted, parsed or chosen | Unit, without a `page` | `tests/` of the package that holds the function |
-| The connection: an action reaches the code, and the result shows | Browser | `integration.test.ts` of an app |
+| The connection: an action reaches the code, and the result shows | Browser | `tests/` of an app, in the file of its subject |
 | The city data: what is sorted, and which files agree | Data | `packages/scripts/tests/dataFolder.test.ts` |
 | How it looks | Screenshot, never a CSS class | `tests/screenshots.ts` of an app |
 | What a script writes | Unit, on the function that builds it | `packages/scripts/tests/` |
@@ -26,12 +26,14 @@ that the parts are connected: that a click reaches the module, and that its answ
 - **Ask of each browser test**: if the module under it were certainly correct, could this test
   still fail? If not, it tests the module again.
 - **What both apps share is tested in `primary`.** `ct` tests only what differs there.
+- **A subject has one file per app**, for both its unit and its browser tests. `primary` groups them in
+  the folders of `packages/shared/src/js/`, once a folder has several.
 
 ## Writing a test
 
 - **Browser tests run against both the development server and the production build** (`test-dist`),
   so don't depend on anything that only one of them does.
-- **Wait for what the page shows**, never for a fixed time. `packages/shared/tests/integrationUtils.ts`
+- **Wait for what the page shows**, never for a fixed time. `packages/shared/tests/mapUtils.ts`
   has the helpers, and reaches Leaflet through `window.mapTestHandles`.
 - **Prefer `toEqual` over `toMatchObject`**: a full equality check catches an unexpected field a
   partial match would silently let through.

@@ -1,6 +1,10 @@
 import { expect, test } from "@playwright/test";
 
 import { formatReformLine } from "@prn-parking-lots/shared/src/js/scorecard.ts";
+import {
+  chooseCity,
+  openMap,
+} from "@prn-parking-lots/shared/tests/mapUtils.ts";
 
 import formatScorecard from "../src/js/scorecard.ts";
 
@@ -55,4 +59,19 @@ test.describe("formatScorecard", () => {
       ],
     });
   });
+});
+
+test("the score card changes with the city, and its details stay open", async ({
+  page,
+}) => {
+  await openMap(page, "#city=arcata-ca");
+  const communityWarning = page.getByText("Community-maintained map");
+  await expect(communityWarning).toBeVisible();
+  await page.getByText("Additional details").click();
+  await expect(page.getByText("City type: suburb")).toBeVisible();
+
+  await chooseCity(page, "Albany, NY");
+
+  await expect(page.getByText("City type: core")).toBeVisible();
+  await expect(communityWarning).toBeHidden();
 });
