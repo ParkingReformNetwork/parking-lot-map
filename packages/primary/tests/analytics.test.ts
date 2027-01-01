@@ -3,10 +3,6 @@ import { expect, test } from "@playwright/test";
 test("analytics commands are queued in the format gtag.js requires", async ({
   page,
 }) => {
-  // Keep test runs from being counted as visits.
-  await page.route(/googletagmanager\.com|google-analytics\.com/, (route) =>
-    route.abort(),
-  );
   await page.goto("");
 
   const entries = await page.evaluate(() =>
