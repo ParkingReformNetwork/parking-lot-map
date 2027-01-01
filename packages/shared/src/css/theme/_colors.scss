@@ -1,4 +1,5 @@
 $teal: hsl(173, 72%, 46%);
+$teal-dark: hsl(173, 72%, 29%); // For text, since `$teal` is too light to read on white.
 $white: hsl(0, 0%, 100%);
 $black: hsl(0, 0%, 0%);
 $gray: hsl(0, 0%, 25.88%); // Color comes from the logo
