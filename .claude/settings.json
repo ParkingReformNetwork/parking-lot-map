@@ -1,10 +1,60 @@
 {
   "permissions": {
+    "disableBypassPermissionsMode": "disable",
     "deny": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git push * --force)",
+      "Bash(git push * -f)",
+      "Bash(gh repo delete:*)",
+      "Bash(gh secret:*)",
+      "Bash(gh variable:*)",
+      "Bash(gh auth token:*)",
+      "Bash(gh auth logout:*)",
+      "Bash(gh auth login:*)",
+      "Bash(gh auth refresh:*)",
+      "Bash(gh auth switch:*)",
       "Bash(gh pr merge:*)",
       "Bash(gh api *pulls/*/merge*)",
+      "Bash(gh api *mergePullRequest*)",
+      "Bash(gh api *enablePullRequestAutoMerge*)",
+      "Bash(gh api *enqueuePullRequest*)",
       "Bash(gh workflow run:*)",
-      "Bash(gh api *dispatches*)"
+      "Bash(gh workflow enable:*)",
+      "Bash(gh workflow disable:*)",
+      "Bash(gh api *dispatches*)",
+      "Bash(gh repo edit:*)",
+      "Bash(gh repo archive:*)",
+      "Bash(gh repo rename:*)",
+      "Bash(gh repo transfer:*)",
+      "Bash(gh api *-X*PUT*)",
+      "Bash(gh api *-X*PATCH*)",
+      "Bash(gh api *-X*DELETE*)",
+      "Bash(gh api *--method*PUT*)",
+      "Bash(gh api *--method*PATCH*)",
+      "Bash(gh api *--method*DELETE*)"
+    ],
+    "ask": [
+      "Bash(rm -rf:*)",
+      "Bash(npx *-y*)",
+      "Bash(npm exec *-y*)",
+      "Bash(*npm_config_yes*)",
+      "Bash(npm install:*)",
+      "Bash(npm i:*)",
+      "Bash(npm add:*)",
+      "Bash(npm update:*)",
+      "Bash(npm up:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(pnpm dlx:*)",
+      "Bash(pnpx:*)",
+      "Bash(pnx:*)",
+      "Bash(pnpm add:*)",
+      "Bash(pnpm update:*)",
+      "Bash(pnpm up:*)",
+      "Bash(pnpm remove:*)",
+      "Bash(pnpm rm:*)",
+      "Bash(pnpm uninstall:*)",
+      "Bash(pnpm self-update:*)"
     ],
     "allow": [
       "Bash(pnpm lint)",
@@ -26,7 +76,21 @@
       "Bash(gh run list:*)",
       "Bash(gh run view:*)",
       "Bash(gh issue view:*)",
-      "Bash(gh issue list:*)"
+      "Bash(gh issue list:*)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git blame:*)",
+      "Bash(git branch)",
+      "Bash(git branch -a)",
+      "Bash(git branch -vv)",
+      "Bash(git branch --list:*)",
+      "Bash(git check-ignore:*)",
+      "Bash(git ls-files:*)",
+      "Bash(git rev-parse:*)",
+      "Bash(git merge-base:*)",
+      "Bash(git worktree list)"
     ]
   },
   "hooks": {
@@ -42,5 +106,8 @@
         ]
       }
     ]
+  },
+  "env": {
+    "npm_config_yes": "false"
   }
 }
