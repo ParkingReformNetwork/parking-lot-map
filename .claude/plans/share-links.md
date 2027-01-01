@@ -27,7 +27,7 @@ Visitors share a city with the link button in the header, or by copying the addr
 
 - `copyToClipboard` tries `navigator.clipboard`, then the text box, and returns whether either worked.
 - A screen reader hears “Link copied” or “Couldn't copy the link”. Today it hears nothing.
-- The FAQ's embed code in both `index.html` files gains `allow="clipboard-write"`.
+- The FAQ's embed code, in `about-popup-embed.html`, gains `allow="clipboard-write"`.
 - Test: a page on `localhost` embeds the map from `127.0.0.1`, which counts as another site. The button copies the link. With both
   ways blocked, no tick appears.
 
