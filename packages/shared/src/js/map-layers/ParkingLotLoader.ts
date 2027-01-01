@@ -1,4 +1,5 @@
 import { GeoJSON, type LeafletMap } from "leaflet";
+import { showLotsError } from "../city-ui/scorecard";
 import type { CityId, ParkingLotGeoJSONModules } from "../model/types";
 import type { ViewStateManager } from "../state/ViewState";
 import { STYLES } from "./styles";
@@ -36,52 +37,42 @@ export default class ParkingLotLoader {
 
   private lotsData: ParkingLotGeoJSONModules;
 
-  private loadedCities: Set<CityId>;
-
-  private failedCities: Set<CityId>;
-
-  // Used to track in-flight requests to load the data so that we don't have
-  // multiple concurrent requests.
-  private loadingPromises: Map<CityId, Promise<void>>;
+  /** Resolves to whether the city's lots are on the map. Kept once settled, so that each city is requested only once. */
+  private results: Map<CityId, Promise<boolean>>;
 
   constructor(map: LeafletMap, lotsData: ParkingLotGeoJSONModules) {
     this.layer = createParkingLotsLayer(map);
     this.lotsData = lotsData;
-    this.loadedCities = new Set();
-    this.failedCities = new Set();
-    this.loadingPromises = new Map();
+    this.results = new Map();
   }
 
-  load(cityId: CityId): Promise<void> {
-    if (this.loadedCities.has(cityId) || this.failedCities.has(cityId)) {
-      return Promise.resolve();
-    }
+  /** Returns whether the city's lots are on the map. */
+  load(cityId: CityId): Promise<boolean> {
+    const priorResult = this.results.get(cityId);
+    if (priorResult) return priorResult;
 
-    let loadPromise = this.loadingPromises.get(cityId);
-    if (!loadPromise) {
-      loadPromise = this.loadCity(cityId)
-        .then(() => {
-          this.loadedCities.add(cityId);
-        })
-        .catch((error) => {
-          this.failedCities.add(cityId);
-          console.error(
-            `Failed to load parking lot data for "${cityId}".`,
-            error,
-          );
-        });
-      this.loadingPromises.set(cityId, loadPromise);
-      void loadPromise.finally(() => {
-        this.loadingPromises.delete(cityId);
-      });
-    }
-    return loadPromise;
+    const result = this.tryLoadCity(cityId);
+    this.results.set(cityId, result);
+    return result;
   }
 
   subscribe(viewState: ViewStateManager): void {
-    viewState.subscribeToCity("load parking lots", (cityId) =>
-      this.load(cityId),
-    );
+    viewState.subscribeToCity("load parking lots", async (cityId) => {
+      const isLoaded = await this.load(cityId);
+      // The visitor may have moved on to another city by now.
+      if (isLoaded || viewState.getValue().cityId !== cityId) return;
+      showLotsError(cityId);
+    });
+  }
+
+  private async tryLoadCity(cityId: CityId): Promise<boolean> {
+    try {
+      await this.loadCity(cityId);
+      return true;
+    } catch (error) {
+      console.error(`Failed to load parking lot data for "${cityId}".`, error);
+      return false;
+    }
   }
 
   private async loadCity(cityId: CityId): Promise<void> {

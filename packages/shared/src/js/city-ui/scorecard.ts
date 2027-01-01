@@ -1,6 +1,10 @@
 import { iconHtml } from "../layout/icons";
-import { getCityEntry } from "../model/cityId";
-import type { BaseCityStats, CityEntryCollection } from "../model/types";
+import { determineShareUrl, getCityEntry } from "../model/cityId";
+import type {
+  BaseCityStats,
+  CityEntryCollection,
+  CityId,
+} from "../model/types";
 import type { ViewStateManager } from "../state/ViewState";
 
 export interface ScorecardValues {
@@ -31,7 +35,8 @@ function generateScorecard(values: ScorecardValues): string {
       </section>
     </details>
   `;
-  return values.header + accordion;
+  const lotsError = `<div class="scorecard-lots-error" role="alert"></div>`;
+  return values.header + lotsError + accordion;
 }
 
 export function formatHeader(args: {
@@ -54,6 +59,36 @@ export function formatReformLine(
     result += ` (<a class="external-link" title="view parking reform details" href="${url}" target="_blank">details ${iconHtml("arrow-right")}</a>)`;
   }
   return result;
+}
+
+function reloadAtCity(cityId: CityId): void {
+  // Going to a URL that differs only after the `#` would not reload the page.
+  window.history.replaceState(
+    null,
+    "",
+    determineShareUrl(window.location.href, cityId),
+  );
+  window.location.reload();
+}
+
+/**
+ * Say that the current city's parking lots are missing. Otherwise, the empty boundary looks like a city with no parking.
+ *
+ * The message goes away with the city, since the score card is drawn again.
+ *
+ * *Rejected: trying again without a reload, because browsers remember that an `import()` failed. Also, after a deploy
+ * the old page may ask for a file that no longer exists.*
+ */
+export function showLotsError(cityId: CityId): void {
+  const container = document.querySelector(".scorecard-lots-error");
+  if (!container) return;
+  container.innerHTML = `
+    <p>We couldn't load the parking lots in this area.</p>
+    <button type="button">Reload the map</button>
+  `;
+  container
+    .querySelector("button")
+    ?.addEventListener("click", () => reloadAtCity(cityId));
 }
 
 export default function subscribeScorecard<T extends BaseCityStats>(

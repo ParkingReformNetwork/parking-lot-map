@@ -132,3 +132,21 @@ details[open] > summary.scorecard-accordion-toggle {
   margin-left: spacing.$container-edge-spacing;
   margin-right: spacing.$container-edge-spacing;
 }
+
+.scorecard-lots-error:not(:empty) {
+  margin-top: spacing.$element-gap;
+  padding-top: spacing.$element-gap;
+  border-top: borders.$component-inner-divider;
+
+  button {
+    min-height: spacing.$min-touch-target;
+    margin-top: spacing.$element-gap;
+    margin-left: spacing.$container-edge-spacing;
+    padding: 0 spacing.$container-edge-spacing;
+
+    font-size: typography.$font-size-base;
+
+    @include mixins.panel-border;
+    @include mixins.hover-highlight;
+  }
+}
