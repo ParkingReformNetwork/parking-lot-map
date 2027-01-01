@@ -30,7 +30,7 @@ const TARGET_CITY_TITLE = "Parking lots in Corpus Christi, TX";
 // start, same base as Navigation/Paint/Resource Timing):
 //   - scorecardReady: the scorecard title turns to "Parking lots in Atlanta,
 //     GA" -- i.e. the app's synchronous bootstrap work is done and the
-//     scorecard markup has been inserted into the DOM (but not yet painted).
+//     scorecard has been filled in and shown (but not yet painted).
 //   - painted: the frame containing that scorecard has actually painted,
 //     which is what the user perceives as "the app is ready". We detect the
 //     title in a requestAnimationFrame (runs before that frame's paint) and
@@ -164,7 +164,7 @@ interface RunResult {
 // it, which the app's own listener (packages/shared/src/js/city-ui/dropdown.ts)
 // picks up; Observable.notify() then runs every state subscriber
 // synchronously, so when `dispatchEvent` returns, all the JS is done: the
-// scorecard's innerHTML has been updated. BUT the browser has not yet laid
+// scorecard's DOM has been updated. BUT the browser has not yet laid
 // out and painted that DOM -- that happens on the next frame. Measuring only
 // to end-of-JS badly understates the felt latency. So we wait for the next
 // animation frame (which runs just before paint) and then for a macrotask

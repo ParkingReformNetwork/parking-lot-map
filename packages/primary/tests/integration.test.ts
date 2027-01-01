@@ -90,6 +90,24 @@ test("correctly load the city score card", async ({ page }) => {
   expect(new Set(contentLines)).toEqual(expectedLines);
 });
 
+test("the score card's details stay open when the city changes", async ({
+  page,
+}) => {
+  await loadMap(page, "#city=arcata-ca");
+  const communityWarning = page.getByText("Community-maintained map");
+  await expect(communityWarning).toBeVisible();
+  await page.getByText("Additional details").click();
+
+  await page.click(".choices");
+  await page.click('.choices__item--choice >> text="Albany, NY"');
+
+  await expect(page.locator(".scorecard-title")).toHaveText(
+    "Parking lots in Albany, NY",
+  );
+  await expect(page.getByText("City type:")).toBeVisible();
+  await expect(communityWarning).toBeHidden();
+});
+
 test.describe("the layers menu on a small touchscreen", () => {
   test.use({ viewport: { width: 335, height: 600 }, hasTouch: true });
 

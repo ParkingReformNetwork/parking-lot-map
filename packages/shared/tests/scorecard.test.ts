@@ -8,10 +8,10 @@ test("formatHeader", () => {
     percentage: "25%",
     boundaryDescription: "downtown",
   });
-  expect(result).toEqual(`
-    <h1 class="scorecard-title">Parking lots in My City</h1>
-    <p>25% of the downtown is off-street parking</p>
-    `);
+  expect(result).toEqual({
+    title: "Parking lots in My City",
+    percentageLine: "25% of the downtown is off-street parking",
+  });
 });
 
 test("formatReformLine", () => {

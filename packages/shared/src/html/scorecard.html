@@ -1,5 +1,30 @@
-<section
-  id="scorecard-container"
-  class="scorecard-container"
-  role="region"
-></section>
+<section class="scorecard-container" role="region" hidden>
+  <div aria-live="polite" aria-atomic="true">
+    <!-- biome-ignore lint/a11y/useHeadingContent: `subscribeScorecard` fills it in before it shows the card. -->
+    <h1 class="scorecard-title"></h1>
+    <p class="scorecard-percentage"></p>
+  </div>
+  <div class="community-contribution-warning" hidden>
+    <svg aria-hidden="true" width="1em" height="1em">
+      <use href="#icon-triangle-exclamation"></use>
+    </svg>
+    Community-maintained map
+  </div>
+  <div class="scorecard-lots-error" role="alert"></div>
+  <details class="scorecard-accordion">
+    <summary class="scorecard-accordion-toggle">
+      <span class="scorecard-accordion-title">Additional details</span>
+      <span class="scorecard-accordion-icon-container">
+        <svg class="chevron-down-icon" aria-hidden="true">
+          <use href="#icon-chevron-down"></use>
+        </svg>
+        <svg class="chevron-up-icon" aria-hidden="true">
+          <use href="#icon-chevron-up"></use>
+        </svg>
+      </span>
+    </summary>
+    <div class="scorecard-accordion-content">
+      <ul class="scorecard-details-list"></ul>
+    </div>
+  </details>
+</section>

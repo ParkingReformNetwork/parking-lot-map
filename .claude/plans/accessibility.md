@@ -31,12 +31,12 @@ in `city-picker.md`.
   take over that layout.
 - Give the score card an `aria-label`, and drop its `role="region"`, which `<section>` already has once it is named.
 
-## PR 2: The score card updates in place
+## PR 2 (done): The score card updates in place
 
-- The `<details>` moves from `generateScorecard` to `scorecard.html`. `subscribeScorecard` fills in the header and the list.
-- The header's container is a polite live region.
-- Drop the `title` attributes on the chevrons. They are hidden from screen readers, and browsers show no tooltip for them.
-- Tests: the details stay open when the city changes. `formatHeader`'s test stays.
+- All of the score card's markup is in `scorecard.html`, `hidden` until `subscribeScorecard` first fills it in. The formatters return
+  text and a flag for the community warning, rather than the header's HTML.
+- The title and percentage are in a polite live region. The community warning is outside it, so that it isn't announced.
+- `subscribeScorecard` also clears the message about parking lots that didn't load, which used to go away with the redraw.
 
 ## Verification
 

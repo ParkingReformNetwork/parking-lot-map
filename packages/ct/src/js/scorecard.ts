@@ -6,18 +6,19 @@ import {
 import type { CityStats } from "./types.ts";
 
 export default function formatScorecard(stats: CityStats): ScorecardValues {
-  const header = formatHeader({
-    name: stats.name,
-    percentage: stats.percentage,
-    boundaryDescription: "district",
-  });
+  const listEntries = [
+    `${stats.population} city residents`,
+    stats.transitStation ? `Transit station: ${stats.transitStation}` : null,
+    stats.county,
+  ].filter((entry) => entry !== null);
 
-  const listEntries = [];
-  listEntries.push(`${stats.population} city residents`);
-  if (stats.transitStation) {
-    listEntries.push(`Transit station: ${stats.transitStation}`);
-  }
-  listEntries.push(`${stats.county}`);
-
-  return { header, listEntries };
+  return {
+    ...formatHeader({
+      name: stats.name,
+      percentage: stats.percentage,
+      boundaryDescription: "district",
+    }),
+    isCommunityMaintained: false,
+    listEntries,
+  };
 }
