@@ -36,12 +36,15 @@ test.describe("the share button in another site's iframe", () => {
   async function embedMap(page: Page, baseURL: string): Promise<FrameLocator> {
     // `localhost` counts as another site than `127.0.0.1`, where the map is. The server has to answer for it:
     // Chromium doesn't let a page from `route.fulfill()` embed anything from this computer.
+    await page.clock.install();
     await page.goto(baseURL.replace("127.0.0.1", "localhost"));
     await page.setContent(
       `<iframe src="${baseURL}" width="100%" height="525px"></iframe>`,
     );
     const map = page.frameLocator("iframe");
     await expect(map.locator(".scorecard-title")).toBeVisible();
+    // Otherwise, a slow computer could miss the tick and the announcement, which go away after a second.
+    await page.clock.pauseAt(Date.now() + 60_000);
     return map;
   }
 
@@ -58,6 +61,7 @@ test.describe("the share button in another site's iframe", () => {
     await expect(shareButton).toBeFocused();
 
     // Both go away, so that the next copy shows again.
+    await page.clock.runFor(1000);
     await expect(map.locator(".share-check-icon")).toBeHidden();
     await expect(map.locator(".share-link-icon")).toBeVisible();
     await expect(map.getByRole("status")).toBeEmpty();
