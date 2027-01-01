@@ -1,11 +1,18 @@
-import { determineArgs, updateCoordinates } from "./base.ts";
+import {
+  determineArgs,
+  findCityId,
+  readCityStats,
+  updateCoordinates,
+} from "./base.ts";
 import { runScript } from "./runScript.ts";
 
 async function main(): Promise<void> {
-  const { cityId, pkg } = determineArgs(
+  const { pkg, cityName } = determineArgs(
     "update-city-boundaries",
     process.argv.slice(2),
   );
+  const cityId = findCityId(await readCityStats(pkg), cityName);
+
   await updateCoordinates(
     cityId,
     false,

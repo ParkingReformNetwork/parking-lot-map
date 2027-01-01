@@ -4,7 +4,9 @@ import { parseCityId } from "@prn-parking-lots/shared/src/js/model/cityId.ts";
 import type { Feature, FeatureCollection, Polygon } from "geojson";
 
 import {
+  createNewCityId,
   determineArgs,
+  findCityId,
   updateCoordinates,
   updateParkingLots,
 } from "../src/base";
@@ -14,7 +16,6 @@ test.describe("determineArgs()", () => {
     expect(determineArgs("my-script", ["ct", "My City"])).toEqual({
       pkg: "ct",
       cityName: "My City",
-      cityId: "my-city",
     });
   });
 
@@ -31,6 +32,39 @@ test.describe("determineArgs()", () => {
   test("must be a recognized package", () => {
     expect(() => determineArgs("my-script", ["shared", "My City"])).toThrow(
       /Unrecognized package/,
+    );
+  });
+});
+
+// The ID differs from the one that the name would give, `mc-shoup-tx`.
+const STATS = { [parseCityId("mcshoup-tx")]: { name: "McShoup, TX" } };
+
+test.describe("findCityId()", () => {
+  test("takes the ID from the data, not from the name", () => {
+    expect(findCityId(STATS, "McShoup, TX")).toEqual("mcshoup-tx");
+  });
+
+  test("errors if the city is not on the map", () => {
+    expect(() => findCityId(STATS, "Mcshoup, TX")).toThrow(
+      /'Mcshoup, TX' is not on the map.*'add-city' for a new city/,
+    );
+  });
+});
+
+test.describe("createNewCityId()", () => {
+  test("creates the ID from the name", () => {
+    expect(createNewCityId(STATS, "Shoup Ville, AZ")).toEqual("shoup-ville-az");
+  });
+
+  test("errors if the name is taken", () => {
+    expect(() => createNewCityId(STATS, "McShoup, TX")).toThrow(
+      /'McShoup, TX' is already on the map/,
+    );
+  });
+
+  test("errors if the ID is taken by another name", () => {
+    expect(() => createNewCityId(STATS, "Mcshoup, TX")).toThrow(
+      /'McShoup, TX' is already on the map/,
     );
   });
 });
@@ -103,17 +137,6 @@ test.describe("updateCoordinates()", () => {
     });
     expect(cityTargetData.geometry.type).toEqual("MultiPolygon");
     expect(cityTargetData.geometry.coordinates).toEqual(updatedCoordinates);
-  });
-
-  test("errors if city cannot be found in the original data and add not set", async () => {
-    await expect(async () =>
-      updateCoordinates(
-        parseCityId("bad-city"),
-        false,
-        originalFilePath,
-        validUpdateFilePath,
-      ),
-    ).rejects.toThrow(/To add a new city, use 'add-city'/);
   });
 
   test("validates the update file has exactly one `feature`", async () => {

@@ -1,8 +1,15 @@
-import { determineArgs, updateParkingLots } from "./base.ts";
+import {
+  determineArgs,
+  findCityId,
+  readCityStats,
+  updateParkingLots,
+} from "./base.ts";
 import { runScript } from "./runScript.ts";
 
 async function main(): Promise<void> {
-  const { pkg, cityId } = determineArgs("update-lots", process.argv.slice(2));
+  const { pkg, cityName } = determineArgs("update-lots", process.argv.slice(2));
+  const cityId = findCityId(await readCityStats(pkg), cityName);
+
   await updateParkingLots(
     cityId,
     false,

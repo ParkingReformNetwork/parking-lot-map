@@ -6,8 +6,10 @@ import type {
 } from "@prn-parking-lots/shared/src/js/model/types.ts";
 import {
   compareIds,
+  createNewCityId,
   determineArgs,
   type Pkg,
+  readCityStats,
   readJson,
   updateCoordinates,
   updateParkingLots,
@@ -65,9 +67,16 @@ async function addScoreCard<T extends BaseCityStats>(
 }
 
 async function main(): Promise<void> {
-  const { pkg, cityName, cityId } = determineArgs(
-    "add-city",
-    process.argv.slice(2),
+  const { pkg, cityName } = determineArgs("add-city", process.argv.slice(2));
+  const cityId = createNewCityId(await readCityStats(pkg), cityName);
+
+  // The lots go first: if either update file is bad, no boundary has been added
+  // yet, so running this again doesn't add a second one.
+  await updateParkingLots(
+    cityId,
+    true,
+    "parking-lots-update.geojson",
+    `packages/${pkg}/data/parking-lots/${cityId}.geojson`,
   );
 
   await updateCoordinates(
@@ -75,13 +84,6 @@ async function main(): Promise<void> {
     true,
     `packages/${pkg}/data/city-boundaries.geojson`,
     "city-update.geojson",
-  );
-
-  await updateParkingLots(
-    cityId,
-    true,
-    "parking-lots-update.geojson",
-    `packages/${pkg}/data/parking-lots/${cityId}.geojson`,
   );
 
   if (pkg === "ct") {

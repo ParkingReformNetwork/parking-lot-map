@@ -1,6 +1,13 @@
 import fs from "node:fs/promises";
-import { parseCityIdFromJson } from "@prn-parking-lots/shared/src/js/model/cityId.ts";
-import type { CityId } from "@prn-parking-lots/shared/src/js/model/types";
+import {
+  cityIdEntries,
+  parseCityIdFromJson,
+} from "@prn-parking-lots/shared/src/js/model/cityId.ts";
+import type {
+  BaseCityStats,
+  CityId,
+  CityStatsCollection,
+} from "@prn-parking-lots/shared/src/js/model/types";
 import type {
   Feature,
   FeatureCollection,
@@ -17,7 +24,6 @@ type CityGeometry = Polygon | MultiPolygon;
 interface Args {
   pkg: Pkg;
   cityName: string;
-  cityId: CityId;
 }
 
 export function determineArgs(
@@ -35,8 +41,38 @@ export function determineArgs(
   if (pkg !== "ct" && pkg !== "primary") {
     throw new Error(`Unrecognized package '${pkg}'. Must be 'ct' or 'primary'`);
   }
-  const cityId = parseCityIdFromJson(cityName);
-  return { pkg, cityName, cityId };
+  return { pkg, cityName };
+}
+
+export function findCityId(
+  stats: CityStatsCollection<BaseCityStats>,
+  cityName: string,
+): CityId {
+  const match = cityIdEntries(stats).find(([, { name }]) => name === cityName);
+  if (!match) {
+    throw new Error(
+      `'${cityName}' is not on the map. Use the name exactly as the map shows it, or 'add-city' for a new city.`,
+    );
+  }
+  return match[0];
+}
+
+export function createNewCityId(
+  stats: CityStatsCollection<BaseCityStats>,
+  cityName: string,
+): CityId {
+  const newId = parseCityIdFromJson(cityName);
+  // An ID can differ from what its name would give, so check both.
+  const match = cityIdEntries(stats).find(
+    ([id, { name }]) => id === newId || name === cityName,
+  );
+  if (match) {
+    const [id, { name }] = match;
+    throw new Error(
+      `'${name}' is already on the map, with the ID '${id}'. To change it, use 'update-lots' or 'update-city-boundaries'.`,
+    );
+  }
+  return newId;
 }
 
 export async function readJson<T>(
@@ -52,6 +88,12 @@ export async function readJson<T>(
       `Issue reading the ${description} file path ${filePath}: ${message}`,
     );
   }
+}
+
+export async function readCityStats(
+  pkg: Pkg,
+): Promise<CityStatsCollection<BaseCityStats>> {
+  return readJson(`packages/${pkg}/data/city-stats.json`, "score card");
 }
 
 export function compareIds(a: string, b: string): number {
@@ -97,9 +139,7 @@ export async function updateCoordinates(
       (feature) => feature?.properties?.id === cityId,
     );
     if (!cityOriginalData) {
-      throw new Error(
-        `City not found in ${originalFilePath}. To add a new city, use 'add-city' instead, e.g. pnpm -F scripts add-city 'primary' 'My City, AZ'`,
-      );
+      throw new Error(`'${cityId}' not found in ${originalFilePath}`);
     }
     cityOriginalData.geometry = geometry;
   }
