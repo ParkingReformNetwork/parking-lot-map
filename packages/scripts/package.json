@@ -8,7 +8,8 @@
     "add-city": "tsx src/add-city.ts",
     "update-city-boundaries": "tsx src/update-city-boundaries.ts",
     "update-lots": "tsx src/update-lots.ts",
-    "benchmark": "tsx src/benchmark.ts"
+    "benchmark": "tsx src/benchmark.ts",
+    "compare-benchmarks": "tsx src/compare-benchmarks.ts"
   },
   "dependencies": {
     "@prn-parking-lots/shared": "workspace:*",

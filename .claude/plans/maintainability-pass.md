@@ -84,10 +84,11 @@ away.
   longer exists, and one in `base.test.ts` says “exactly 1 argument” for two.
 - In the README, the prerequisite is Node.js, not NPM.
 
-## PR 3: Split the benchmark and port its comparison
+## PR 3 (done): Split the benchmark and port its comparison
 
 - `benchmark.ts` keeps the arguments and the order of the steps. `benchmark/measure.ts` gets what runs in the browser, and
-  `benchmark/report.ts` the statistics, the tasks and the printing.
+  `benchmark/report.ts` the statistics, the tasks and the printing. `benchmark/compare.ts` gets the comparison, so that a test
+  can import it.
 - `compare-benchmarks.py` becomes `compare-benchmarks.ts`, run as `pnpm -F scripts compare-benchmarks <before> <after>`. It
   shares the type of the JSON and the formatting of times and sizes.
 - Shorten the comments, which explain some things twice.
