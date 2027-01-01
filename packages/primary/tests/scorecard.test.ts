@@ -67,7 +67,7 @@ test("formatReformLine", () => {
     url: "https://parkingreform.org",
   });
   expect(result).toEqual(
-    `Parking reforms adopted (<a class="external-link" title="view parking reform details" href="https://parkingreform.org" target="_blank">details <svg aria-hidden="true" width="1em" height="1em"><use href="#icon-arrow-right"></use></svg></a>)`,
+    `Parking reforms adopted (<a class="external-link" title="view parking reform details" href="https://parkingreform.org" target="_blank">details</a>)`,
   );
 });
 

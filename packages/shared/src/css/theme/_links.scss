@@ -18,11 +18,20 @@ a {
     text-decoration: none;
   }
 
-  svg {
+  &::after {
+    content: "";
+    display: inline-block;
     width: 1em;
     height: 1em;
+    margin-left: 0.25em;
     vertical-align: -0.125em;
-    transform: rotate(-45deg);
-    transform-origin: center;
+    background-color: currentColor;
+    mask: url("../../../assets/images/arrow-up-right.svg") center / contain
+      no-repeat;
+
+    // High contrast mode replaces any other background color, which would hide the arrow.
+    @media (forced-colors: active) {
+      background-color: LinkText;
+    }
   }
 }

@@ -1,4 +1,3 @@
-import { iconHtml } from "@prn-parking-lots/shared/src/js/icons.ts";
 import {
   formatCount,
   formatHeader,
@@ -8,7 +7,7 @@ import {
 import type { CityStats, Reforms } from "./types.ts";
 
 export function formatReformLine({ status, url }: Reforms): string {
-  return `Parking reforms ${status} (<a class="external-link" title="view parking reform details" href="${url}" target="_blank">details ${iconHtml("arrow-right")}</a>)`;
+  return `Parking reforms ${status} (<a class="external-link" title="view parking reform details" href="${url}" target="_blank">details</a>)`;
 }
 
 export default function formatScorecard(stats: CityStats): ScorecardValues {

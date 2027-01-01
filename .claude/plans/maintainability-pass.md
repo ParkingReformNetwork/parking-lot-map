@@ -96,17 +96,19 @@ away. `primary` groups its files in `header/` and `map/`, as `packages/shared/sr
 - Shorten the comments, which explain some things twice.
 - Before deleting the Python, run both on the same two results, and check that they print the same numbers. Update the README.
 
-## PR 4: Write each link and description once
+## PR 4 (done): Write each link and description once
 
 - **Draw the arrow of an external link in CSS**, with `::after` and `mask`, from a file in `assets/images/`. This removes 30
   copies of the SVG, along with `icons.ts`, whose only use in TypeScript is this arrow. The README's part on icons gets shorter.
   In a trial, only the acknowledgments looked different: an arrow that starts a line moves right by its margin. Expect new
-  images for the About popup and the open score card. Biome asks for a `<title>` in the SVG file.
-- **Move the `<head>` tags about the page to a shared file**, with a title, a description and an image from each app. Parse the
-  built pages before and after, and check that the tags are the same.
-- **Keep the full-screen button in one file.** `share.ts` sets its link, and `fullScreen.ts` hides it. With both in
-  `fullScreen.ts`, the header no longer needs `fullscreenUrl`, since the link is set before the button shows. Check that Biome
-  accepts a link without `href`.
+  images for the About popup and the open score card. Biome asks for a `<title>` in the SVG file. High contrast mode replaces
+  the color of the arrow, which hides it, so the CSS sets `LinkText` there.
+- **Move the `<head>` tags about the page to `page-tags.html`**, with a title, a description, a URL and an image from each app.
+  `<title>` stays in each app, since `ct`'s differs from the title it shares. Parse the built pages before and after, and check
+  that the tags are the same.
+- **Keep the full-screen link in one file.** `share.ts` sets its address, and `fullScreen.ts` hides it. With both in
+  `fullScreen.ts`, the header no longer needs `fullscreenUrl`: the link starts `hidden`, and shows in an iframe once it has its
+  address. Biome needs an exception for a link without `href`.
 
 ## PR 5 (done): Store score card numbers as numbers
 

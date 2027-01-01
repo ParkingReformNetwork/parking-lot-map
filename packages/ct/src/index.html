@@ -4,49 +4,16 @@
     <title>Connecticut Parking Lot Map - Parking Reform Network</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta
-      name="description"
-      content="See how much land parking takes up in town centers and station areas across Connecticut. Pick a district to see its parking lots."
-    >
-    <meta
-      property="og:image"
-      content="https://parkingreform.org/wp-content/uploads/2025/02/StratfordCT.png"
-    >
-    <meta property="og:image:width" content="1600">
-    <meta property="og:image:height" content="900">
-    <meta
-      property="og:image:alt"
-      content="Background image is a map showing where the parking lots are in Stratford, CT."
-    >
-    <meta property="og:locale" content="en_US">
-    <meta property="og:type" content="website">
-    <meta
-      property="og:title"
-      content="CT Parking Lot Map &#x2d; Parking Reform Network"
-    >
-    <meta
-      property="og:description"
-      content="See how much land parking takes up in town centers and station areas across Connecticut. Pick a district to see its parking lots."
-    >
-    <meta property="og:url" content="https://ctparkingreform.org/">
-    <meta property="og:site_name" content="Parking Reform Network">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta
-      name="twitter:title"
-      content="CT Parking Lot Map &#x2d; Parking Reform Network"
-    >
-    <meta
-      name="twitter:description"
-      content="See how much land parking takes up in town centers and station areas across Connecticut. Pick a district to see its parking lots."
-    >
-    <meta
-      name="twitter:image"
-      content="https://parkingreform.org/wp-content/uploads/2025/02/StratfordCT.png"
-    >
-    <meta
-      name="twitter:image:alt"
-      content="Background image is a map showing where the parking lots are in Stratford, CT."
-    >
+    <include
+      src="packages/shared/src/html/page-tags.html"
+      locals='{
+        "title": "CT Parking Lot Map - Parking Reform Network",
+        "description": "See how much land parking takes up in town centers and station areas across Connecticut. Pick a district to see its parking lots.",
+        "url": "https://ctparkingreform.org/",
+        "image": "https://parkingreform.org/wp-content/uploads/2025/02/StratfordCT.png",
+        "imageAlt": "Background image is a map showing where the parking lots are in Stratford, CT."
+      }'
+    ></include>
     <link rel="stylesheet" href="../../shared/src/css/style.scss">
     <link rel="stylesheet" href="./css/overrides.scss">
   </head>
@@ -54,10 +21,7 @@
   <body>
     <include src="packages/shared/src/html/icon-sprite.html"></include>
 
-    <include
-      src="packages/shared/src/html/header.html"
-      locals='{"fullscreenUrl": "https://parkingreform.org/ct-parking-lots/"}'
-    ></include>
+    <include src="packages/shared/src/html/header.html"></include>
 
     <dialog id="about-popup" class="about-popup" aria-label="about the map">
       <header class="about-popup-header">
@@ -75,10 +39,7 @@
               class="external-link"
               href="https://ctparkingreform.org"
               target="_blank"
-              >Campaign information
-              <svg aria-hidden="true">
-                <use href="#icon-arrow-right"></use>
-              </svg></a
+              >Campaign information</a
             >
           </li>
           <li>
@@ -86,10 +47,7 @@
               class="external-link"
               href="https://parkingreform.org/resources/parking-lot-map"
               target="_blank"
-              >National parking lot map
-              <svg aria-hidden="true">
-                <use href="#icon-arrow-right"></use>
-              </svg></a
+              >National parking lot map</a
             >
           </li>
           <include
@@ -156,53 +114,45 @@
           class="external-link"
           href="https://www.linkedin.com/in/casey-moran-7a01b975"
           target="_blank"
-          >Casey Moran
-          <svg aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a
+          >Casey Moran</a
         >
         and
         <a
           class="external-link"
           href="https://ctmirror.org/2023/07/19/connecticut-tom-broderick-middle-school-teacher-activist-safe-streets/"
           target="_blank"
-          >Tom Broderick<svg aria-hidden="true">
-            <use href="#icon-arrow-right"></use>
-          </svg></a
+          >Tom Broderick</a
         >
         with the assistance of
         <a
           class="external-link"
           href="https://www.linkedin.com/in/arellanoeric/"
           target="_blank"
-          >Eric Arellano
-          <svg aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a
+          >Eric Arellano</a
         >,
         <a
           class="external-link"
           href="https://www.linkedin.com/in/davidrhunt/"
           target="_blank"
-          >David Hunt
-          <svg aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a
+          >David Hunt</a
         >,
         <a
           class="external-link"
           href="https://www.linkedin.com/in/tony-jordan-pdx/"
           target="_blank"
-          >Tony Jordan
-          <svg aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a
+          >Tony Jordan</a
         >,
         <a
           class="external-link"
           href="https://www.linkedin.com/in/jeff-randolph-24107b6/"
           target="_blank"
-          >Jeff Randolph
-          <svg aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a
+          >Jeff Randolph</a
         >,
         <a
           class="external-link"
           href="https://www.linkedin.com/in/david-beers4/"
           target="_blank"
-          >David Beers
-          <svg aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a
+          >David Beers</a
         >, and Alex Mayo-Smith.
         <include
           src="packages/shared/src/html/about-popup-credits-tail.html"

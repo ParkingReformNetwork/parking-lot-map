@@ -92,37 +92,15 @@ If you don't have Docker, open the failed "screenshots" check on your pull reque
 
 ## Icons
 
-All icons are inlined as an SVG sprite using symbols from Font Awesome Free 6.7.2 (CC BY 4.0). The sprite lives in [packages/shared/src/html/icon-sprite.html](packages/shared/src/html/icon-sprite.html).
+Icons come from [Font Awesome Free 6.7.2](https://fontawesome.com/icons) (CC BY 4.0). Use only those in its Free tier.
 
-**Using an icon:**
+To add one, copy its SVG path data (the `d="..."` attribute) to a new `<symbol>` in [packages/shared/src/html/icon-sprite.html](packages/shared/src/html/icon-sprite.html). Then, use it in HTML:
 
-In TypeScript, import `iconHtml()` or `createIcon()` from [packages/shared/src/js/icons.ts](packages/shared/src/js/icons.ts):
-
-```typescript
-import { iconHtml, createIcon, type IconName } from "../icons";
-
-// As HTML string (e.g., for setting innerHTML)
-const html = iconHtml("arrow-right");
-element.innerHTML = html;
-
-// As a DOM element
-const icon = createIcon("arrow-right", "my-class");
-element.appendChild(icon);
+```html
+<svg aria-hidden="true"><use href="#icon-my-icon"></use></svg>
 ```
 
-**Adding a new icon:**
-
-1. Choose an icon from [Font Awesome Free 6.7.2](https://fontawesome.com/icons) (only Free tier icons are permitted).
-2. Download or copy the SVG path data (the `d="..."` attribute).
-3. Add a new `<symbol>` with `id="icon-{name}"` to the sprite in `packages/shared/src/html/icon-sprite.html`:
-
-   ```html
-   <symbol id="icon-my-icon" viewBox="0 0 512 512">
-     <path fill="currentColor" d="..." />
-   </symbol>
-   ```
-
-4. Add the icon name to the `IconName` type in `packages/shared/src/js/icons.ts`.
+A link with the class `external-link` gets its arrow from the CSS.
 
 ## Update score card for existing city
 

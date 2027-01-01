@@ -3,8 +3,8 @@ import initCityPicker, {
   type CityPickerText,
 } from "./header/city-picker/cityPicker";
 import type { CityPickerContents } from "./header/city-picker/cityPickerContents";
-import hideFullScreenUnlessEmbedded from "./header/fullScreen";
-import subscribeShareLink from "./header/share";
+import initFullScreenLink from "./header/fullScreen";
+import initShareButton from "./header/share";
 
 import {
   createCityBoundaries,
@@ -34,7 +34,6 @@ interface Args<T extends BaseCityStats> {
 export default async function bootstrapApp<T extends BaseCityStats>(
   args: Args<T>,
 ): Promise<void> {
-  hideFullScreenUnlessEmbedded();
   initAbout();
 
   const map = createMap();
@@ -53,7 +52,8 @@ export default async function bootstrapApp<T extends BaseCityStats>(
 
   initCityPicker(args.cityPickerContents, args.cityPickerText, viewState);
   subscribeScorecard(viewState, cityEntries, args.scorecardFormatter);
-  subscribeShareLink(viewState);
+  initShareButton(viewState);
+  initFullScreenLink(viewState);
   syncAddressWithCity(viewState, cityIds);
   subscribeSnapToCity(viewState, map, cityEntries);
   parkingLotLoader.subscribe(viewState);

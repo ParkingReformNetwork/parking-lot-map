@@ -1,3 +1,6 @@
+import { determineShareUrl } from "../model/cityUrl";
+import type { ViewStateManager } from "../state/ViewState";
+
 function isIFrame(): boolean {
   try {
     return window.self !== window.top;
@@ -6,16 +9,15 @@ function isIFrame(): boolean {
   }
 }
 
-/** If the site is not inside an iframe, disable the full-screen icon
- * because it's redundant.
- *
- * Note that _header.scss also disables the icon on mobile.
- */
-export default function hideFullScreenUnlessEmbedded(): void {
-  if (isIFrame()) return;
-  const iconContainer = document.querySelector<HTMLAnchorElement>(
+/** Shows the link only in an iframe, since it is redundant elsewhere. _header.scss also hides it on small screens. */
+export default function initFullScreenLink(viewState: ViewStateManager): void {
+  const link = document.querySelector<HTMLAnchorElement>(
     ".header-full-screen-icon-container",
   );
-  if (!iconContainer) return;
-  iconContainer.style.display = "none";
+  if (!link || !isIFrame()) return;
+
+  viewState.subscribeToCity("update full-screen link", (cityId) => {
+    link.href = determineShareUrl(window.location.href, cityId);
+    link.hidden = false;
+  });
 }
