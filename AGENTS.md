@@ -81,10 +81,9 @@ While iterating, run one package's tests matching a file name with `pnpm -F prim
   one package at a time; `pnpm -r test` and `npx playwright test` at the root don't.
 - **Tests reuse whatever server is on port 1234**, even another worktree's, and then test its code.
   Check with `lsof -i :1234` before you trust a run.
-- **If the server won't start**, try `rm -rf .parcel-cache`.
-- **A change to styles or dependencies** also needs a production build, which can behave differently,
-  and is what CI tests: `pnpm -F primary build`, then `pnpm -F primary test-dist`, and the same for
-  `ct`.
+- **A change to styles, dependencies or the build** also needs a production build, which can behave
+  differently, and is what CI tests: `pnpm -F primary build`, then `pnpm -F primary test-dist`, and
+  the same for `ct`.
 - **A change to what a visitor sees** needs a look at the page, on a computer and at 335×600.
 
 A change that typechecks but has not been run is not verified. Report what you actually ran; if

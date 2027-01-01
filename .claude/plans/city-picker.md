@@ -10,8 +10,8 @@ request had passed because its tests only ran the development server. Every pull
 checks that the list is hidden until the picker is opened.
 
 **Why** isn't certain. 11.0.1 was one day old, and 11.0.2 fixed importing its stylesheets in webpack
-([#1193](https://github.com/Choices-js/Choices/issues/1193)). But 11.0.1 builds correctly with today's Parcel, so the failure
-can't be reproduced, but those tests catch it whatever the cause was.
+([#1193](https://github.com/Choices-js/Choices/issues/1193)). But 11.0.1 built correctly with Parcel 2, which we used then, so the
+failure can't be reproduced, but those tests catch it whatever the cause was.
 
 ### 11.2.4, tried in production builds of both apps
 

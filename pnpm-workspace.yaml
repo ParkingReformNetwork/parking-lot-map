@@ -3,7 +3,9 @@ packages:
 
 allowBuilds:
   "@parcel/watcher": true
-  "@swc/core": true
   esbuild: true
-  lmdb: true
-  msgpackr-extract: true
+
+# Sass 2 works with Vite 8.4, but Vite only declares support for it from 8.5. Remove this once we're on 8.5.
+peerDependencyRules:
+  allowedVersions:
+    "vite>sass": "2"

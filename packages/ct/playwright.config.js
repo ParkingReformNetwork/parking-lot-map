@@ -1,6 +1,6 @@
 import { defineConfig } from "@playwright/test";
 
-// Note that we may run tests by using Parcel (development) vs running on the `dist` folder.
+// Note that we may run tests by using Vite (development) vs running on the `dist` folder.
 const port = process.env.PORT || 1234;
 const webServerCommand = port === 1234 ? "start" : "serve-dist";
 

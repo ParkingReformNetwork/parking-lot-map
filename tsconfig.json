@@ -7,7 +7,7 @@
     "module": "preserve",
     "resolveJsonModule": true,
     "allowImportingTsExtensions": true,
-    "types": ["node"],
+    "types": ["node", "vite/client"],
 
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
