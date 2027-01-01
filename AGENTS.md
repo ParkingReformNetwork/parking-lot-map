@@ -77,10 +77,12 @@ from the code, the types or the test name, leave it out.
 Run `pnpm lint && pnpm check && pnpm test` before saying a change works, however narrow the change.
 While iterating, run one package's tests matching a file name with `pnpm -F primary test scorecard`.
 
-- **`primary` and `ct` serve on the same port**, so their tests can't run at once. `pnpm test` runs
-  one package at a time; `pnpm -r test` and `npx playwright test` at the root don't.
-- **Tests reuse whatever server is on port 1234**, even another worktree's, and then test its code.
-  Check with `lsof -i :1234` before you trust a run.
+- **Other sessions may be at work in other worktrees.** Tests start their own server, so they are safe
+  to run at the same time. `pnpm start` takes the next port when 1234 is taken, so open the URL it
+  prints: 1234 may be another worktree's. Stop only the servers you started.
+- **Use one worktree per session.** Sessions in the same one share its Git index, its `dist/`, and the
+  files in `packages/scripts/tests/data/`, which tests rewrite while they run. Even separate worktrees
+  share `git stash`, so set work aside with a commit instead.
 - **A change to styles, dependencies or the build** also needs a production build, which can behave
   differently, and is what CI tests: `pnpm -F primary build`, then `pnpm -F primary test-dist`, and
   the same for `ct`.

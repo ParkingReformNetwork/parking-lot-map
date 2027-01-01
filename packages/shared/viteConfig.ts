@@ -120,7 +120,7 @@ export default function appConfig(packageDir: string): UserConfig {
     // Relative, because staging and production serve the same build from different paths.
     base: "./",
     plugins: [htmlIncludes(), geojson(), precompress()],
-    server: { host: "127.0.0.1", port: 1234, strictPort: true },
+    server: { host: "127.0.0.1", port: 1234 },
     build: {
       outDir: resolve(packageDir, "dist"),
       emptyOutDir: true,

@@ -1,18 +1,3 @@
-import { defineConfig } from "@playwright/test";
+import appTestConfig from "../shared/playwrightConfig.ts";
 
-// Note that we may run tests by using Vite (development) vs running on the `dist` folder.
-const port = process.env.PORT || 1234;
-const webServerCommand = port === 1234 ? "start" : "serve-dist";
-
-const baseURL = `http://127.0.0.1:${port}`;
-
-export default defineConfig({
-  use: {
-    baseURL,
-  },
-  webServer: {
-    command: `npm run ${webServerCommand}`,
-    url: baseURL,
-    reuseExistingServer: !process.env.CI,
-  },
-});
+export default appTestConfig();
