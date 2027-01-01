@@ -1,9 +1,4 @@
-import {
-  type GeoJSON,
-  geoJSON,
-  type Map as LeafletMap,
-  type Polygon,
-} from "leaflet";
+import { GeoJSON, type LeafletMap, type Polygon } from "leaflet";
 import { parseCityId } from "../model/cityId";
 import type {
   BaseCityStats,
@@ -23,7 +18,7 @@ export function createCitiesLayer<T extends BaseCityStats>(
   cityStatsData: CityStatsCollection<T>,
 ): [GeoJSON, CityEntryCollection<T>] {
   const cityEntries: CityEntryCollection<T> = {};
-  const boundaries = geoJSON(cityBoundaries, {
+  const boundaries = new GeoJSON(cityBoundaries, {
     style() {
       return STYLES.cities;
     },
@@ -48,11 +43,13 @@ export function setCityOnBoundaryClick(
   map: LeafletMap,
   cityBoundaries: GeoJSON,
 ): void {
-  cityBoundaries.addEventListener("click", (e) => {
+  cityBoundaries.on("click", (e) => {
     const currentZoom = map.getZoom();
     // Only change cities if zoomed in enough.
     if (currentZoom <= 7) return;
-    const cityId = parseCityId(e.sourceTarget.feature.properties.id as string);
+    const cityId = parseCityId(
+      (e.sourceTarget as Polygon).feature?.properties?.id as string,
+    );
     viewState.setValue({ cityId, shouldSnapMap: true });
   });
 }

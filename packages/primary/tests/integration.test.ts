@@ -89,6 +89,43 @@ test("correctly load the city score card", async ({ page }) => {
   expect(new Set(contentLines)).toEqual(expectedLines);
 });
 
+test.describe("the layers menu on a small touchscreen", () => {
+  test.use({ viewport: { width: 335, height: 600 }, hasTouch: true });
+
+  test("opens over the score card", async ({ page }) => {
+    await loadMap(page);
+    const layersControl = page.locator(".leaflet-control-layers");
+    await layersControl.tap();
+    await layersControl.getByRole("radio", { name: "Google Maps" }).tap();
+
+    // `locator.tap()` would scroll the map until nothing covers the text.
+    const text = await layersControl.getByText("High contrast").boundingBox();
+    await page.touchscreen.tap(
+      text!.x + text!.width / 2,
+      text!.y + text!.height / 2,
+    );
+    await expect(
+      layersControl.getByRole("radio", { name: "High contrast" }),
+    ).toBeChecked();
+  });
+
+  test("keeps the chosen layer when it is opened again", async ({ page }) => {
+    await loadMap(page);
+    const layersControl = page.locator(".leaflet-control-layers");
+    const googleMaps = layersControl.getByRole("radio", {
+      name: "Google Maps",
+    });
+    await layersControl.tap();
+    await googleMaps.tap();
+    await expect(googleMaps).toBeChecked();
+    await page.locator("#map").tap({ position: { x: 300, y: 450 } });
+    await expect(googleMaps).toBeHidden();
+
+    await layersControl.tap();
+    await expect(googleMaps).toBeChecked();
+  });
+});
+
 test.describe("the share feature", () => {
   test("share button writes the URL to the clipboard", async ({ browser }) => {
     const context = await browser.newContext();
@@ -178,6 +215,26 @@ test.describe("auto-focus city", () => {
       "Parking lots in Birmingham, AL",
     );
     expect(await page.locator("#birmingham-al").isVisible()).toBe(true);
+  });
+
+  test("clicking on a city boundary shows the city as on the first load", async ({
+    page,
+  }) => {
+    const readView = () =>
+      page.evaluate(() => {
+        const { map } = window.mapTestHandles!;
+        const { lat, lng } = map.getCenter();
+        return `${lat.toFixed(3)}, ${lng.toFixed(3)}, zoom ${map.getZoom()}`;
+      });
+    await loadMap(page);
+    const firstView = await readView();
+
+    // Close enough that Leaflet animates the way back.
+    await zoomOut(page, 3);
+    expect(await readView()).not.toEqual(firstView);
+    await page.locator("#atlanta-ga").click({ force: true });
+
+    await expect.poll(readView).toEqual(firstView);
   });
 
   test("clicking on city boundary doesn't impact zoom out", async ({
