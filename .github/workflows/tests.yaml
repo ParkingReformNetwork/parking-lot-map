@@ -32,3 +32,31 @@ jobs:
         run: pnpm -F primary test-dist
       - name: Test 'ct'
         run: pnpm -F ct test-dist
+
+  screenshots:
+    if: github.repository_owner == 'ParkingReformNetwork'
+    # Arm, like the browser that `screenshots/run.sh` uses.
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up
+        uses: ./.github/actions/setup
+
+      - name: Take the screenshots
+        run: pnpm screenshots:update
+      - name: Check that no image changed
+        run: |
+          changed=$(git status --porcelain --untracked-files=all screenshots/images)
+          if [[ -n $changed ]]; then
+            echo "$changed"
+            echo "::error::This changes how the maps look. If you meant it to, update the images: see 'Update the screenshots' in the README."
+            exit 1
+          fi
+      - name: Upload the new images
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screenshots
+          path: screenshots/images/
+          retention-days: 7

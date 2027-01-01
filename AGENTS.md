@@ -21,6 +21,7 @@ to use them.
   the Connecticut one at https://parkingreform.org/ct-parking-lots/. Each holds its city data and
   what differs from the other, such as its score card.
 - `packages/scripts/` adds and updates city data.
+- `screenshots/` holds images of both apps, and the tests that compare them.
 
 ## Design constraints
 
@@ -95,7 +96,11 @@ While iterating, run one package's tests matching a file name with `pnpm -F prim
 - **A change to styles, dependencies or the build** also needs a production build, which can behave
   differently, and is what CI tests: `pnpm -F primary build`, then `pnpm -F primary test-dist`, and
   the same for `ct`.
-- **A change to what a visitor sees** needs a look at the page, on a computer and at 335×600.
+- **A change to what a visitor sees** needs `pnpm screenshots:update`. Look at each image it rewrote, and
+  find out why if you didn't expect it to change. Commit the images, where the reviewer sees the change, so
+  the PR description needs none. A new state that looks different needs a new image.
+- **Also open the page** for what the images leave out: the map's background, anything that moves, and
+  Safari.
 
 A change that typechecks but has not been run is not verified. Report what you actually ran; if
 something is failing or you skipped a step, say so. A test that fails and then passes unchanged

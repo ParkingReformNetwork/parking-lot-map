@@ -3,11 +3,12 @@ paths:
   - "packages/*/tests/**"
   - "packages/*/playwright.config.js"
   - "packages/shared/playwrightConfig.ts"
+  - "screenshots/**"
 ---
 
 # Tests
 
-Every test runs in Playwright, whether or not it opens a page.
+Every test runs in Playwright, whether or not it opens a page. `pnpm test` runs all but the screenshots.
 
 ## Which test owns a rule
 
@@ -19,6 +20,7 @@ that the parts are connected: that a click reaches the module, and that its answ
 | A rule: what is formatted, parsed or chosen | Unit, without a `page` | `tests/` of the package that holds the function |
 | The connection: an action reaches the code, and the result shows | Browser | `integration.test.ts` of an app |
 | The city data: what is sorted, and which files agree | Data | `packages/scripts/tests/dataFolder.test.ts` |
+| How it looks | Screenshot, never a CSS class | `screenshots/` |
 | What a script writes | Unit, on the files in `tests/data/` | `packages/scripts/tests/` |
 
 - **Ask of each browser test**: if the module under it were certainly correct, could this test

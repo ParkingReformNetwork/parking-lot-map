@@ -14,6 +14,7 @@ The repository is organized as a "monorepo":
 - `packages/primary`: the map at https://parkingreform.org/parking-lot-map/
 - `packages/ct`: the map at https://parkingreform.org/ct-parking-lots/ (CT == Connecticut)
 - `packages/scripts`: scripts to help with adding and updatings data
+- `screenshots`: images of both maps, which show in a pull request how it changes their look
 
 # How tos
 
@@ -57,6 +58,22 @@ When the server is running, you can make any changes you want to the project. Th
 ```
 
 You can tests for a specific package with `-F`, e.g. `pnpm -F shared test`.
+
+## Update the screenshots
+
+The folder `screenshots/images` has images of both maps, on a computer and at the size of a small embedded map. A pull request fails if it changes how the maps look without updating the images.
+
+You need [Docker](https://docs.docker.com/get-started/get-docker/). The first run downloads about 1 GB.
+
+```bash
+# Check whether any image changed:
+❯ pnpm screenshots
+
+# Or, rewrite the images that changed:
+❯ pnpm screenshots:update
+```
+
+If you don't have Docker, open the failed "screenshots" check on your pull request, download the `screenshots` artifact from its summary page, and replace the files in `screenshots/images` with the ones in it.
 
 ## Autoformat code
 
