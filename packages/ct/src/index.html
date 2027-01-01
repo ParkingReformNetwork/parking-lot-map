@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta
       name="description"
-      content="Explore how much land cities in Connecticut dedicate to parking on the map below. Click the drop-down icon in the upper left corner to select a&#8230;"
+      content="See how much land parking takes up in town centers and station areas across Connecticut. Pick a district to see its parking lots."
     >
     <meta
       property="og:image"
@@ -26,7 +26,7 @@
     >
     <meta
       property="og:description"
-      content="Explore how much land cities in Connecticut dedicate to parking on the map below. Click the drop-down icon in the upper left corner to select a city and use the popup info card on the&#8230;"
+      content="See how much land parking takes up in town centers and station areas across Connecticut. Pick a district to see its parking lots."
     >
     <meta property="og:url" content="https://ctparkingreform.org/">
     <meta property="og:site_name" content="Parking Reform Network">
@@ -37,7 +37,7 @@
     >
     <meta
       name="twitter:description"
-      content="Explore how much land cities in Connecticut dedicate to parking on the map below. Click the drop-down icon in the upper left corner to select a city and use the popup info card on the&#8230;"
+      content="See how much land parking takes up in town centers and station areas across Connecticut. Pick a district to see its parking lots."
     >
     <meta
       name="twitter:image"
@@ -100,82 +100,54 @@
 
       <h3>FAQ</h3>
       <dl>
-        <dt>What is included on this map?</dt>
+        <dt>What does the map show?</dt>
         <dd>
           <p>
-            The map includes surface parking, angled street parking, and above
-            ground parking structures which are marked on OpenStreetMap and/or
-            visible in Google Maps imagery. It does not include parallel street
-            parking, underground parking, and podium parking (parking lots that
-            take up only the first several floors of a building).
+            The map shows parking lots, angled street parking, and above-ground
+            parking garages in districts across Connecticut. We find them with
+            OpenStreetMap and the satellite images in Google Maps.
           </p>
+          <p>The map leaves out:</p>
+          <ul>
+            <li>Parallel street parking</li>
+            <li>Underground parking</li>
+            <li>
+              Podium parking, which takes up only the lower floors of a building
+            </li>
+          </ul>
         </dd>
-        <dt>How is the parking ratio calculated</dt>
+        <include
+          src="packages/shared/src/html/about-popup-why-it-matters.html"
+        ></include>
+        <dt>How is the percentage calculated?</dt>
         <dd>
           <p>
-            The parking ratio is designed to measure a municipality’s parking
-            lot land use. The score is based on the total land area devoted to
-            parking, divided by 75% of the entire district boundary area,
-            excluding 25% for roads and sidewalks.
+            The percentage is the land used for parking, divided by 75% of the
+            land in the district. We leave out the other 25% as an estimate of
+            the land used for roads and sidewalks.
           </p>
           <p>
-            A low parking ratio is good and means that the city devotes less
-            land in its key districts to parking. Conversely, a high ratio means
-            that more land is dedicated to parking, taking up valuable space and
-            encouraging sprawl.
+            We measure the land under a parking garage once, however many floors
+            the garage has.
           </p>
         </dd>
-        <dt>What does "district" mean?</dt>
+        <dt>What does “district” mean?</dt>
         <dd>
           <p>
-            “District” is a term invented for this map to encompass the most
-            centrally located, and most valuable real estate in a Connecticut
-            Municipality. It is a blanket term for a municipality's central
-            business district, downtown, transit station area, or adjacent
-            connecting neighborhoods of interest. The map is drawn to reasonably
-            cover the commercial area and excludes small scale residential
-            driveways and industrial yards.
+            “District” is our name for the most central and valuable land in a
+            town or city. It can be a downtown, a town center, or the area
+            around a transit station, sometimes with the neighborhoods next to
+            it.
+          </p>
+          <p>
+            We draw each district to cover the commercial area. We leave out
+            small residential driveways and industrial yards.
           </p>
         </dd>
-        <dt>How do I embed this map in my site?</dt>
-        <dd>
-          <p>
-            You can embed our map by using an iframe, which is a way to embed
-            other websites directly into your website.
-          </p>
-          <p>
-            First, find how to embed iframes with your website provider. For
-            example, Wordpress sites should use a
-            <a
-              class="external-link"
-              href="https://wordpress.com/support/wordpress-editor/blocks/custom-html-block/"
-              target="_blank"
-              >Custom HTML code block
-              <svg aria-hidden="true">
-                <use href="#icon-arrow-right"></use>
-              </svg></a
-            >. Try searching for the name of your website provider and 'iframe',
-            like 'Squarespace iframe'.
-          </p>
-          <p>
-            Then, include code like the following block. However, change the
-            value for "src" to the link to your specific city, which you can get
-            by clicking the link icon in the top-right corner of the map's
-            header bar.
-          </p>
-          <p>
-            <code
-              >&lt;iframe
-              src="https://parkingreform.org/ct-parking-lots/#city=hartford-downtown"
-              width="100%" height="525px"&gt;&lt;/iframe&gt;</code
-            >
-          </p>
-          <p>
-            You may want to adjust the "width" and "height" attributes. However,
-            we do not recommend setting the height taller than "525px" because
-            it makes it hard to scroll on mobile.
-          </p>
-        </dd>
+        <include
+          src="packages/shared/src/html/about-popup-embed.html"
+          locals='{"exampleUrl": "https://parkingreform.org/ct-parking-lots/#city=hartford-downtown"}'
+        ></include>
       </dl>
       <h3>Acknowledgments</h3>
       <p>
@@ -236,7 +208,7 @@
           src="packages/shared/src/html/about-popup-credits-tail.html"
         ></include>
       </p>
-      <p>Copyright 2025 Parking Reform Network - All Rights Reserved</p>
+      <p>Copyright Parking Reform Network - All Rights Reserved</p>
     </dialog>
 
     <include src="packages/shared/src/html/scorecard.html"></include>
