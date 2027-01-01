@@ -5,10 +5,6 @@
 `searchResultLimit` is 6, with no sign that there are more. “CA” shows 6 of 19 cities, and in Connecticut “Hartford” shows 6 of 9
 districts. Raising the limit alone is worse: the matching is so loose that “CA” then finds 93 cities.
 
-Some searches also stay after the picker closes, so it opens again with the old text and a short list. That happens after clicking
-away from it, and after choosing the city that is already on screen. Choosing another city clears the search. So does Escape, though
-in Safari the old text stays in the box.
-
 The picker uses Choices.js 11. Version 11.0.1 was reverted in #274, because staging had no styles although the tests passed. The
 tests now cover the production builds, but look at staging after any change to the picker.
 
@@ -26,7 +22,6 @@ tests now cover the production builds, but look at staging after any change to t
   “Austin, TX” in full finds nothing.
 - `searchPlaceholderValue: "Search cities"`, which also names the box for a screen reader.
 - Tests: “CA” lists every California city in the data, a misspelled city is found, and so is a full “Austin, TX”.
-- See whether a search can be cleared whenever the picker closes, in a line or two.
 
 ## Verification
 

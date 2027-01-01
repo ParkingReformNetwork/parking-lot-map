@@ -31,6 +31,40 @@ test("the list of cities is hidden until the picker is opened", async ({
   await expect(list).toBeVisible();
 });
 
+test("the picker highlights the current city every time it opens", async ({
+  page,
+}) => {
+  await loadMap(page);
+  const highlighted = page.locator(".choices__item--choice.is-highlighted");
+  await page.click(".choices");
+  await expect(highlighted).toHaveText("Atlanta, GA");
+  // With the keyboard, since the mouse highlights whatever is under it.
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".choices__list--dropdown")).toBeHidden();
+
+  await page.keyboard.press("Enter");
+  await expect(highlighted).toHaveText("Aurora, CO");
+});
+
+test("closing the picker clears its search", async ({ page }) => {
+  await loadMap(page);
+  const search = page.locator(".choices__input--cloned");
+  const aurora = page.locator(".choices__item--choice", {
+    hasText: "Aurora, CO",
+  });
+  await page.click(".choices");
+  await search.fill("Atlanta");
+  await expect(aurora).toBeHidden();
+  // The city that is already on screen, so that the picker has nothing to change.
+  await page.click('.choices__item--choice >> text="Atlanta, GA"');
+  await expect(search).toBeHidden();
+
+  await page.click(".choices");
+  await expect(search).toHaveValue("");
+  await expect(aurora).toBeVisible();
+});
+
 test("correctly load the city score card", async ({ page }) => {
   let albanyLoaded = false;
   page.route("**/*", (route) => {
