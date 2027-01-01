@@ -17,6 +17,7 @@ jobs:
           host: ${{ secrets.PRN_FTP_HOST }}
           username: ${{ secrets.PRN_SERVER_USERNAME }}
           private-key: ${{ secrets.PRN_SERVER_PRIVATE_KEY }}
+          host-key: ${{ secrets.PRN_SERVER_HOST_KEY }}
       - name: Copy from staging to production
         run: |
           ssh prn-server bash -s -- "$SITES_DIR" <<'EOF'

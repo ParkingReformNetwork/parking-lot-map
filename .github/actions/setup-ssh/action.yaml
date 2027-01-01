@@ -10,6 +10,11 @@ inputs:
   private-key:
     description: The user's private SSH key
     required: true
+  host-key:
+    description: >-
+      The server's public host key, as `ssh-ed25519 AAAA…`. A deploy fails if the server shows another. If the key
+      really did change, `ssh-keyscan -t ed25519 <host>` gives the new one.
+    required: true
 runs:
   using: composite
   steps:
@@ -19,11 +24,12 @@ runs:
         SERVER: ${{ inputs.host }}
         USERNAME: ${{ inputs.username }}
         PRIVATE_KEY: ${{ inputs.private-key }}
+        HOST_KEY: ${{ inputs.host-key }}
       run: |
         umask 077
         mkdir -p ~/.ssh
         printf '%s\n' "$PRIVATE_KEY" | tr -d '\r' > ~/.ssh/prn_server
-        cp "$GITHUB_ACTION_PATH/known_hosts" ~/.ssh/prn_known_hosts
+        printf 'prn-server %s\n' "$HOST_KEY" > ~/.ssh/prn_known_hosts
         cat >> ~/.ssh/config <<EOF
         Host prn-server
           HostName $SERVER

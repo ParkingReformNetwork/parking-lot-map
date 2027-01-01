@@ -1,4 +1,0 @@
-# The server's public host key, scanned on 2027-01-01. A deploy fails if the server shows another.
-# If the key really did change, replace it with the new one from `ssh-keyscan -t ed25519 <host>`.
-# `prn-server` is the name that action.yaml gives the server, so that the real one stays out of the repo.
-prn-server ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM/Q7PtETt2+uUJ9BfwGRR88o43meIstvUvXP/U35uQx

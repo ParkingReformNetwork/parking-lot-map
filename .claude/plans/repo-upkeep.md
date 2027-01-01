@@ -29,7 +29,7 @@ The repo gets little active development, so upkeep has to be cheap: few pull req
   Prod needs a checkout step first, as it has none today and a local action is read from the repo.
 - Pass secrets to scripts through `env`, rather than writing `${{ secrets.… }}` inside them. A local action can't read secrets, so the
   workflows pass them as inputs.
-- Check the server's identity against its public key, committed as `.github/actions/setup-ssh/known_hosts`. It was scanned once, since
+- Check the server's identity against its host key, in the secret `PRN_SERVER_HOST_KEY`. It was scanned once, since
   nobody here can log in to the server to compare it. Don't turn off `StrictHostKeyChecking`, and don't run `ssh-keyscan` in a deploy,
   since it trusts whichever server answers.
 - Staging: `rsync` each `dist/` straight to its folder on the server, which replaces the steps that archive, copy and extract. Leave out
