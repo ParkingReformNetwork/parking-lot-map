@@ -1,9 +1,9 @@
 // Each look is captured once. The images of the whole page show how its parts fit together at each size, and the others
 // show one part each.
 import { expect, test } from "@playwright/test";
+import { openMap } from "@prn-parking-lots/shared/tests/mapUtils.ts";
 import {
   expectPartToMatch,
-  openMap,
   waitForLots,
 } from "@prn-parking-lots/shared/tests/screenshotUtils.ts";
 

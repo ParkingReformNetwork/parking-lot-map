@@ -1,8 +1,6 @@
 import { expect, test } from "@playwright/test";
-import {
-  openMap,
-  waitForLots,
-} from "@prn-parking-lots/shared/tests/screenshotUtils.ts";
+import { openMap } from "@prn-parking-lots/shared/tests/mapUtils.ts";
+import { waitForLots } from "@prn-parking-lots/shared/tests/screenshotUtils.ts";
 
 test.use({ viewport: { width: 1280, height: 800 } });
 
