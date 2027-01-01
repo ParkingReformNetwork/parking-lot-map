@@ -13,16 +13,16 @@ export async function loadMap(page: Page, anchor?: string): Promise<void> {
 }
 
 /**
- * Zoom the map out by `levels`, resolving once the map has actually settled.
+ * Zoom the map to `zoom`, resolving once the map has actually settled.
  *
  * Drives Leaflet directly and awaits its `moveend` event.
  */
-export async function zoomOut(page: Page, levels: number): Promise<void> {
+export async function setZoom(page: Page, zoom: number): Promise<void> {
   await page.evaluate(
-    (levels) =>
+    (zoom) =>
       new Promise<void>((resolve) => {
         const { map } = window.mapTestHandles!;
-        const target = Math.max(map.getZoom() - levels, map.getMinZoom());
+        const target = Math.max(zoom, map.getMinZoom());
         if (target === map.getZoom()) {
           resolve();
           return;
@@ -30,8 +30,14 @@ export async function zoomOut(page: Page, levels: number): Promise<void> {
         map.once("moveend", () => resolve());
         map.setZoom(target);
       }),
-    levels,
+    zoom,
   );
+}
+
+/** Zoom the map out by `levels`, resolving once the map has actually settled. */
+export async function zoomOut(page: Page, levels: number): Promise<void> {
+  const zoom = await page.evaluate(() => window.mapTestHandles!.map.getZoom());
+  await setZoom(page, zoom - levels);
 }
 
 export async function readCityStats<T extends BaseCityStats>(): Promise<

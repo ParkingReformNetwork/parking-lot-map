@@ -17,8 +17,9 @@
   `failedCities` removed, a second visit to the city still made no request, in both Chromium and WebKit, because the failed
   `import()` is remembered. Getting around that means fetching the data some other way than a dynamic import, which is a lot
   for a rare failure.*
-- **Lots load above zoom 7**, the zoom at which clicking a boundary starts to work (`citiesLayer.ts`). At 7, a downtown is a
-  few pixels wide. Both places share one constant.
+- **Lots load from zoom 11.** At 10, the median downtown is 16 pixels wide, or 9 in Connecticut, and its boundary line
+  covers most of that. *Rejected: loading above 7, where clicking a boundary starts to work (`citiesLayer.ts`), because at 8
+  and 9 the lots still can't be made out, and nearly all of Connecticut's 190 cities are in view.*
 - **The current city always loads**, at any zoom, through `subscribeToCity`.
 
 ## PR 1: Say when a city's lots didn't load
@@ -28,11 +29,10 @@
 - The score card is drawn again on each change of city, so the message has to come and go with the city.
 - Test: with one city's file blocked, choosing that city shows the message, and choosing another hides it.
 
-## PR 2: Don't load lots that are too small to see
+## PR 2 (done): Don't load lots that are too small to see
 
-- `setCityByMapPosition` skips `load()` at zoom 7 and below. It still changes the current city.
-- Test: zooming out to the minimum requests no other city's file. “map only loads parking lots for visible cities” already
-  covers the closer zooms, and passed with this change in a prototype.
+- `setCityByMapPosition` skips `load()` below zoom 11. It still changes the current city.
+- Test: “map only loads parking lots that are in view and large enough to see”.
 
 ## Verification
 

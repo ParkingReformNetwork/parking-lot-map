@@ -5,6 +5,12 @@ import type { BaseCityStats, CityEntryCollection, CityId } from "./model/types";
 import type { ViewStateManager } from "./state/ViewState";
 
 /**
+ * Zoomed out further than this, a downtown is so small that its boundary line covers most of its parking lots, while
+ * enough cities are in view to download most of the data, above all in Connecticut.
+ */
+const MIN_ZOOM_TO_LOAD_LOTS = 11;
+
+/**
  * Centers view to city, but translated down to account for the top UI elements.
  */
 function snapToCity(map: LeafletMap, layer: Polygon): void {
@@ -32,7 +38,8 @@ export function subscribeSnapToCity<T extends BaseCityStats>(
 /**
  * Change the city to whatever is in the center of the map.
  *
- * Regardless of if the city is chosen, ensure its parking lots are loaded when in view.
+ * Regardless of if the city is chosen, ensure its parking lots are loaded when in view and large enough to see. The
+ * chosen city's are loaded at any zoom, by `ParkingLotLoader.subscribe()`.
  */
 export function setCityByMapPosition<T extends BaseCityStats>(
   viewState: ViewStateManager,
@@ -41,12 +48,13 @@ export function setCityByMapPosition<T extends BaseCityStats>(
   parkingLotLoader: ParkingLotLoader,
 ): void {
   map.on("moveend", () => {
+    const shouldLoadLots = map.getZoom() >= MIN_ZOOM_TO_LOAD_LOTS;
     let centralCityDistance: number | null = null;
     let centralCity: CityId | null = null;
     cityIdEntries(cityEntries).forEach(([cityId, scorecard]) => {
       const bounds = scorecard.layer.getBounds();
       if (!map.getBounds().intersects(bounds)) return;
-      void parkingLotLoader.load(cityId);
+      if (shouldLoadLots) void parkingLotLoader.load(cityId);
 
       const distance = map
         .getBounds()

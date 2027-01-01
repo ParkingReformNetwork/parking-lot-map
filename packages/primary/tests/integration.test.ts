@@ -6,6 +6,7 @@ import {
   getCurrentCity,
   loadMap,
   readCityStats,
+  setZoom,
   zoomOut,
 } from "@prn-parking-lots/shared/tests/integrationUtils.ts";
 
@@ -268,25 +269,24 @@ test("scorecard pulls up city closest to center", async ({ page }) => {
   expect(cityId).toEqual("birmingham-al");
 });
 
-test("map only loads parking lots for visible cities", async ({ page }) => {
-  let birminghamLoaded = false;
-  page.route("**/*", (route) => {
-    const requestUrl = route.request().url();
-    if (requestUrl.includes("birmingham-al")) {
-      birminghamLoaded = true;
-    }
-    route.continue();
-  });
+test("map only loads parking lots that are in view and large enough to see", async ({
+  page,
+}) => {
+  const requestedUrls: string[] = [];
+  page.on("request", (request) => requestedUrls.push(request.url()));
+  const isRequested = (cityId: string) =>
+    requestedUrls.some((url) => url.includes(cityId));
 
-  await loadMap(page);
-  await zoomOut(page, 6);
+  await loadMap(page, "#city=santa-ana-ca");
 
-  // Check that Birmingham's parking lots are not loaded
-  expect(birminghamLoaded).toBe(false);
+  // Anaheim and San Bernardino are both in view, but too small.
+  await setZoom(page, 10);
+  expect(isRequested("anaheim-ca")).toBe(false);
 
-  // Drag map to bring Birmingham into view.
-  await dragMap(page, 400);
-
-  // Birmingham's parking lots should now be requested.
-  await expect.poll(() => birminghamLoaded).toBe(true);
+  // Now only Anaheim is in view. Once its lots arrive, any request for San Bernardino would have been seen, including
+  // one from the zoom before.
+  const anaheimResponse = page.waitForResponse(/anaheim-ca/);
+  await setZoom(page, 11);
+  await anaheimResponse;
+  expect(isRequested("san-bernardino-ca")).toBe(false);
 });
