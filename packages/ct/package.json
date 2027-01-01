@@ -1,13 +1,11 @@
 {
   "name": "@prn-parking-lots/ct",
   "version": "1.0.0",
-  "source": "src/index.html",
   "type": "module",
   "scripts": {
-    "clean": "rm -rf dist ../../.parcel-cache",
     "test": "playwright test",
-    "start": "npm run clean; parcel",
-    "build": "npm run clean; parcel build --detailed-report",
+    "start": "vite",
+    "build": "vite build",
     "serve-dist": "cd dist; http-server",
     "test-dist": "PORT=8080 playwright test"
   },
@@ -15,10 +13,5 @@
     "@prn-parking-lots/shared": "workspace:*",
     "choices.js": "^10.2.0",
     "leaflet": "~1.9.4"
-  },
-  "targets": {
-    "default": {
-      "publicUrl": "./"
-    }
   }
 }

@@ -7,7 +7,7 @@ This is the **Parking Lot Map**, an interactive web application for the Parking 
 ## Tech Stack
 
 - **No frameworks** — vanilla TypeScript for simplicity (not React, Svelte, or Vue)
-- **Bundler**: Parcel 2
+- **Bundler**: Vite, with its config and our small plugins in packages/shared/viteConfig.ts
 - **Language**: TypeScript (strict)
 - **Styling**: Sass with theme folder
 - **UI components**: Leaflet, Choices.js
@@ -50,7 +50,7 @@ All PRs require passing lint, type checks, and tests.
 
 ### Testing
 
-- Playwright tests start the server. If there are issues starting the server, try `rm -rf .parcel-cache` and retry
+- Playwright tests start the server, on port 1234. It fails to start if something else uses that port.
 - Note that packages/primary/tests has more tests than packages/ct/tests because we don't want to duplicate tests for the common functionality.
 - The `primary` and `ct` packages both serve on the same port, so their tests can't run concurrently. Either run the top-level `pnpm test` (which forces `--workspace-concurrency 1`), or scope to one package at a time with `pnpm -F <pkg> test`. Don't run `npx playwright test` or `pnpm -r test` directly across the whole workspace, since that allows both packages to run at once.
 - `pnpm test` runs the development server, but CI tests the production builds, which can behave differently. So check a change to styles or dependencies on a production build too: `pnpm -F primary build`, then `pnpm -F primary test-dist`, and the same for `ct`. Look at the page as well, with `pnpm -F primary serve-dist`.

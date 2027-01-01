@@ -1,8 +1,10 @@
+import { keyByFileName } from "@prn-parking-lots/shared/src/js/model/keyByFileName";
 import type {
   CityBoundaries,
   CityStatsCollection,
   ParkingLotGeoJSONModules,
 } from "@prn-parking-lots/shared/src/js/model/types";
+import type { Feature, Geometry } from "geojson";
 import UNTYPED_CITY_STATS_DATA from "../../data/city-stats.json" with {
   type: "json",
 };
@@ -17,10 +19,11 @@ import UNTYPED_CITY_BOUNDARIES_GEOJSON from "../../data/city-boundaries.geojson"
 
 const CITY_BOUNDARIES_GEOJSON: CityBoundaries = UNTYPED_CITY_BOUNDARIES_GEOJSON;
 
-const PARKING_LOT_GEOJSON_MODULES = import(
-  // @ts-expect-error Dynamic import with glob pattern
-  "../../data/parking-lots/*"
-) as unknown as ParkingLotGeoJSONModules;
+const PARKING_LOT_GEOJSON_MODULES: ParkingLotGeoJSONModules = keyByFileName(
+  import.meta.glob<Feature<Geometry>>("../../data/parking-lots/*.geojson", {
+    import: "default",
+  }),
+);
 
 export {
   CITY_BOUNDARIES_GEOJSON,
