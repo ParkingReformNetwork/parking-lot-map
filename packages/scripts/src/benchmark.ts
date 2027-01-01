@@ -11,7 +11,11 @@ import {
 
 import { runScript } from "./runScript.ts";
 
-const PORT = process.env.PORT || "8080";
+const { PORT } = process.env;
+if (!PORT) {
+  // No default, because another worktree's server could be on it.
+  throw new Error("Set PORT to the port that `serve-dist` printed.");
+}
 const BASE_URL = `http://127.0.0.1:${PORT}`;
 
 const SCORECARD_TITLE = ".scorecard-title";
@@ -111,7 +115,7 @@ async function assertServerReachable(): Promise<void> {
         `Start it first, e.g.:\n` +
         `  pnpm --filter @prn-parking-lots/primary build\n` +
         `  pnpm --filter @prn-parking-lots/primary serve-dist\n` +
-        `(Override the port with the PORT env var.)`,
+        `Then set PORT to the port it prints.`,
     );
     process.exit(1);
   }
