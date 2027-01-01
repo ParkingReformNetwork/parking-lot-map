@@ -34,28 +34,30 @@ What the map does stays as it is. The problems, roughly by how much they get in 
   could hide a missing city goes away with PR 6.*
 - **For `/test-rigor`, not this pass**: the browser tests of both apps, where `ct` repeats two of `primary`'s.
 
-## PR 1: Split the browser tests by subject
+## PR 1 (done): Split the browser tests by subject
 
 Each subject gets one file in an app's `tests/`, which holds both its unit and its browser tests. `integration.test.ts` goes
-away.
+away. `primary` groups its files in `header/` and `map/`, as `packages/shared/src/js/` does, and keeps the rest directly in
+`tests/`.
 
 | File in `primary` | Browser tests it gets |
 | --- | --- |
-| `cityPicker.test.ts` | all about the list of cities and its search |
-| `scorecard.test.ts` | the score card of a chosen city, and its details staying open |
-| `layersMenu.test.ts` | both on a small touchscreen |
-| `share.test.ts` | the three about copying the link |
+| `header/cityPicker.test.ts` | all about the list of cities and its search |
+| `scorecard.test.ts` | the score card of a chosen city, with its details staying open |
+| `map/layersMenu.test.ts` | both on a small touchscreen |
+| `header/share.test.ts` | the three about copying the link, and the full-screen link. PR 4 moves that link to `fullScreen.ts`, so its test moves too |
 | `address.test.ts` | the two about opening a link, and the two about the address bar |
-| `position.test.ts` | the three about clicking a boundary, and the city closest to the center. `dragMap()` goes here |
-| `parkingLots.test.ts` | which lots load, and the message when they don't |
+| `map/position.test.ts` | the three about clicking a boundary, and the city closest to the center. `dragMap()` goes here |
+| `map/parkingLots.test.ts` | which lots load, and the message when they don't |
 
 - **One way to open the map.** `loadMap()` and `openMap()` do the same job, so keep `openMap()`, which waits for the score card.
   Put it with `setZoom()` and `zoomOut()` in `packages/shared/tests/mapUtils.ts`.
 - **Add `chooseCity(page, name)` and `expectCity(page, name)`** there. They replace 6 copies of the clicks and most of the 11
   uses of `.scorecard-title`. `getCurrentCity()` and `getAllCityPickerValues()` go away, since they read the page without waiting
   for it.
-- “correctly load the city score card” formats every line again. Have it check the title and one detail, since
-  `formatScorecard()` has unit tests. PR 5 then doesn't need to change it.
+- “correctly load the city score card” formats every line again, which the unit tests of `formatScorecard()` cover. It becomes
+  part of the test that the details stay open, which checks the title and the type of the city. PR 5 then doesn't need to
+  change it.
 - **In `.claude/rules/tests.md`**, a browser test goes in the file of its subject, which is what stops one file from growing
   back.
 - `ct`'s `integration.test.ts` becomes part of its `cityPicker.test.ts`.

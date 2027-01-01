@@ -5,12 +5,6 @@ import {
   type Page,
 } from "@playwright/test";
 
-export async function openMap(page: Page, hash = ""): Promise<void> {
-  await page.goto(hash);
-  // The app shows the score card last, so by now every button works.
-  await expect(page.locator(".scorecard-container")).toBeVisible();
-}
-
 /** Wait for the parking lots, which load after the page. */
 export async function waitForLots(page: Page | FrameLocator): Promise<void> {
   await expect(page.locator('path[fill="#FF0000"]').first()).toBeAttached();
