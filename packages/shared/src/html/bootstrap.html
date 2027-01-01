@@ -1,6 +1,8 @@
 <script type="module">
 import initApp from "./js/main";
 
+// Wait for `load`, because WebKit runs this script before the styles apply, and Leaflet would measure the map at the
+// wrong size. So anything slow that the page asks for before `load` delays the map.
 window.onload = async () => {
   await initApp();
 };
