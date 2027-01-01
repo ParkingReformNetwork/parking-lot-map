@@ -1,7 +1,12 @@
 import { expect, test } from "@playwright/test";
 
 import { compareResults } from "../src/benchmark/compare";
-import { type BenchmarkResults, summarize } from "../src/benchmark/report";
+import type { RunResult } from "../src/benchmark/measure";
+import {
+  type BenchmarkResults,
+  createResults,
+  summarize,
+} from "../src/benchmark/report";
 
 test.describe("summarize()", () => {
   test("takes the middle of an odd number of values", () => {
@@ -10,6 +15,68 @@ test.describe("summarize()", () => {
 
   test("takes the mean of the middle two of an even number", () => {
     expect(summarize([10, 2, 1, 5])).toEqual({ median: 3.5, min: 1, max: 10 });
+  });
+});
+
+test("createResults() splits each total into stages that add up to it", () => {
+  const source = {
+    timestamp: "2027-01-01T00:00:00.000Z",
+    gitCommit: "abc1234",
+    url: "http://127.0.0.1:8080",
+  };
+  const run: RunResult = {
+    initialLoad: {
+      responseEndMs: 10,
+      firstContentfulPaintMs: 30,
+      dataFetchedMs: 70,
+      scorecardReadyMs: 150,
+      paintedMs: 310,
+    },
+    cityChange: { jsMs: 5, paintedMs: 25 },
+    numCities: 108,
+    totalBytes: 1_000,
+    resources: {},
+  };
+  const only = (value: number) => ({ median: value, min: value, max: value });
+
+  expect(createResults([run], source)).toEqual({
+    ...source,
+    numCities: 108,
+    tasks: {
+      initialLoad: {
+        total: only(310),
+        stages: {
+          network: only(10),
+          firstPaint: only(20),
+          dataFetch: only(40),
+          jsBuild: only(80),
+          render: only(160),
+        },
+      },
+      cityChange: {
+        total: only(25),
+        stages: { js: only(5), paint: only(20) },
+      },
+    },
+    transfer: only(1_000),
+    runs: [
+      {
+        tasks: {
+          initialLoad: {
+            total: 310,
+            stages: {
+              network: 10,
+              firstPaint: 20,
+              dataFetch: 40,
+              jsBuild: 80,
+              render: 160,
+            },
+          },
+          cityChange: { total: 25, stages: { js: 5, paint: 20 } },
+        },
+        totalBytes: 1_000,
+      },
+    ],
   });
 });
 

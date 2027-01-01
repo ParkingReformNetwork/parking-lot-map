@@ -2,7 +2,9 @@ import { expect, type Page, test } from "@playwright/test";
 
 import {
   expectCity,
+  expectOnScreen,
   openMap,
+  setZoom,
   zoomOut,
 } from "@prn-parking-lots/shared/tests/mapUtils.ts";
 
@@ -22,28 +24,26 @@ test("moving the map chooses the city closest to its center", async ({
   page,
 }) => {
   await openMap(page);
-  await zoomOut(page, 6);
+  await setZoom(page, 8);
 
   // Drag map until Birmingham is closer to the center than Atlanta.
-  await dragMap(page, 600);
+  await dragMap(page, 300);
 
   await expectCity(page, "Birmingham, AL");
+  // The map stays where the visitor left it, rather than move to Birmingham.
+  await expectOnScreen(page, "atlanta-ga");
 });
 
 test.describe("clicking a city's boundary", () => {
   test("chooses the city", async ({ page }) => {
     await openMap(page);
-    await zoomOut(page, 6);
-
-    // Bring Birmingham into view, but keep Atlanta closest to the center so that only the click can change the city.
-    await dragMap(page, 400);
+    // The furthest out that a click counts. Atlanta stays closest to the center, so only the click can change the city.
+    await setZoom(page, 8);
     await expectCity(page, "Atlanta, GA");
 
-    const birmingham = page.locator("#birmingham-al");
-    await birmingham.click({ force: true });
+    await page.locator("#birmingham-al").click({ force: true });
 
     await expectCity(page, "Birmingham, AL");
-    await expect(birmingham).toBeInViewport();
   });
 
   test("shows the city as on the first load", async ({ page }) => {
@@ -66,7 +66,7 @@ test.describe("clicking a city's boundary", () => {
 
   test("does nothing when zoomed far out", async ({ page }) => {
     await openMap(page);
-    await zoomOut(page, 10);
+    await setZoom(page, 7);
 
     await page.locator("#birmingham-al").click({ force: true });
 

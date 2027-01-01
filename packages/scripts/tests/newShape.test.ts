@@ -23,7 +23,11 @@ test.describe("readNewShape()", () => {
     });
   });
 
-  for (const fileName of ["empty-update", "too-many-updates"]) {
+  for (const fileName of [
+    "empty-update",
+    "too-many-updates",
+    "not-a-collection",
+  ]) {
     test(`errors unless there is exactly one feature: ${fileName}`, async () => {
       await expect(
         readNewShape(`tests/data/${fileName}.geojson`),

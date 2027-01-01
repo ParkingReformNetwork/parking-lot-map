@@ -1,5 +1,9 @@
 import fs from "node:fs/promises";
 import { expect, test } from "@playwright/test";
+import {
+  NICKNAMES,
+  STATE_NAMES,
+} from "@prn-parking-lots/primary/src/js/searchTerms.ts";
 
 import { compareIds } from "../src/cityId";
 
@@ -53,6 +57,26 @@ async function assertKeysAgree(dataDir: string): Promise<void> {
 test("city-stats.json, city-boundaries.geojson, and parking-lots/ agree on city IDs", async () => {
   await assertKeysAgree("../ct/data");
   await assertKeysAgree("../primary/data");
+});
+
+async function readPrimaryStats(): Promise<Record<string, { name: string }>> {
+  return JSON.parse(
+    await fs.readFile("../primary/data/city-stats.json", "utf8"),
+  );
+}
+
+test("every primary city's name ends with the code of a known state", async () => {
+  const names = Object.values(await readPrimaryStats()).map(({ name }) => name);
+  const unknown = names.filter(
+    (name) => !((name.split(", ")[1] ?? "") in STATE_NAMES),
+  );
+  expect(unknown).toEqual([]);
+});
+
+test("every nickname belongs to a city on the map", async () => {
+  const stats = await readPrimaryStats();
+  const unknown = Object.keys(NICKNAMES).filter((id) => !(id in stats));
+  expect(unknown).toEqual([]);
 });
 
 type Stats = Record<string, unknown>;

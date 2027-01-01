@@ -9,6 +9,9 @@ import { parseCityId } from "../src/js/model/cityId";
 const STATES: Record<string, string> = {
   CA: "California",
   CT: "Connecticut",
+  FL: "Florida",
+  HI: "Hawaii",
+  KY: "Kentucky",
   LA: "Louisiana",
   MO: "Missouri",
   NC: "North Carolina",
@@ -38,6 +41,7 @@ const US_CITIES = [
   createCity("Baton Rouge, LA", "LA"),
   createCity("Charlotte, NC", "NC"),
   createCity("Fort Worth, TX", "TX"),
+  createCity("Honolulu, HI", "HI"),
   createCity("Las Vegas, NV", "NV"),
   createCity("Los Angeles, CA", "CA", { nicknames: ["LA"] }),
   createCity("McAllen, TX", "TX"),
@@ -111,6 +115,11 @@ test.describe("searchCities()", () => {
     },
     { rule: "accents", queries: ["San José"], expected: ["San Jose, CA"] },
     {
+      rule: "an ʻokina, however it is typed",
+      queries: ["Hawaiʻi", "Hawai'i", "Hawai‘i", "Hawai’i"],
+      expected: ["Honolulu, HI"],
+    },
+    {
       rule: "a missing space",
       queries: ["sanjose", "sanjoes"],
       expected: ["San Jose, CA"],
@@ -132,7 +141,7 @@ test.describe("searchCities()", () => {
     },
     {
       rule: "two typos only in a long word",
-      queries: ["sharlotte", "astun", "chorlatte city", "vagos"],
+      queries: ["sharlotte", "astun", "aostun", "chorlatte city", "vagos"],
       expected: [],
     },
     {
@@ -153,6 +162,22 @@ test.describe("searchCities()", () => {
       }
     });
   }
+
+  test("saint and St. in the middle of a name", () => {
+    const cities = [createCity("Port St. Lucie, FL", "FL")].map(indexCity);
+    expect(searchCities(cities, "saint lucie")).toEqual(["Port St. Lucie, FL"]);
+  });
+
+  test("a name that starts with the search comes before one with it later", () => {
+    const cities = [
+      createCity("Fort Worth, TX", "TX"),
+      createCity("Worthington, KY", "KY"),
+    ].map(indexCity);
+    expect(searchCities(cities, "worth")).toEqual([
+      "Worthington, KY",
+      "Fort Worth, TX",
+    ]);
+  });
 
   test("two typos in a long word", () => {
     expect(searchCities(US_CITIES, "chorlatte")).toEqual(["Charlotte, NC"]);
@@ -211,6 +236,8 @@ test.describe("searchCities()", () => {
       "Hartford County",
       "hartford cou",
       "Hartford County, CT",
+      "Hartford County, Connecticut",
+      "hartfordcounty",
     ]) {
       expect(searchCities(CT_CITIES, query), query).toEqual(expected);
     }

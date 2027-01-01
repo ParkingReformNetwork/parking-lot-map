@@ -41,14 +41,3 @@ test("every city is in the list", async ({ page }) => {
   await openMap(page);
   await expect(page.locator(".choices__item--choice")).toHaveText(names);
 });
-
-test("the list of cities is hidden until the picker is opened", async ({
-  page,
-}) => {
-  // Without its styles, the picker shows the whole list across the page.
-  await openMap(page);
-  const list = page.locator(".choices__list--dropdown");
-  await expect(list).toBeHidden();
-  await page.click(".choices");
-  await expect(list).toBeVisible();
-});

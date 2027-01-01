@@ -49,11 +49,18 @@ test.describe("the share button in another site's iframe", () => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     const map = await embedMap(page, baseURL!);
 
-    await map.getByRole("button", { name: "copy link" }).click();
+    const shareButton = map.getByRole("button", { name: "copy link" });
+    await shareButton.click();
 
     await expect(map.locator(".share-check-icon")).toBeVisible();
     await expect(map.getByRole("status")).toHaveText("Link copied");
     expect(await readClipboard(page)).toEqual(`${baseURL}/#city=atlanta-ga`);
+    await expect(shareButton).toBeFocused();
+
+    // Both go away, so that the next copy shows again.
+    await expect(map.locator(".share-check-icon")).toBeHidden();
+    await expect(map.locator(".share-link-icon")).toBeVisible();
+    await expect(map.getByRole("status")).toBeEmpty();
   });
 
   test("shows no tick when the copy fails", async ({ page, baseURL }) => {

@@ -17,6 +17,19 @@ export async function expectCity(
   await expect(page.locator(".choices__list--single")).toHaveText(name);
 }
 
+/**
+ * Check that the city is on the part of the map that shows.
+ *
+ * Not with `toBeInViewport()`, which always passes: Leaflet keeps a boundary that is out of view as an empty path in the
+ * corner of the map.
+ */
+export async function expectOnScreen(
+  page: Page,
+  cityId: string,
+): Promise<void> {
+  await expect(page.locator(`#${cityId}`)).toBeVisible();
+}
+
 /** Choose a city from the city picker, resolving once the page shows it. */
 export async function chooseCity(
   page: Page | FrameLocator,

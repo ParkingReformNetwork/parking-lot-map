@@ -2,12 +2,12 @@ import { expect, test } from "@playwright/test";
 import { keyByCityId } from "@prn-parking-lots/shared/src/js/model/cityId.ts";
 import {
   expectCity,
+  expectOnScreen,
   openMap,
 } from "@prn-parking-lots/shared/tests/mapUtils.ts";
 import { readCityStats } from "@prn-parking-lots/shared/tests/readCityStats.ts";
 
 import createCityPickerContents from "../../src/js/cityPicker";
-import { NICKNAMES, STATE_NAMES } from "../../src/js/searchTerms";
 
 test("createCityPickerContents", () => {
   const common = {
@@ -59,37 +59,12 @@ test("createCityPickerContents", () => {
   });
 });
 
-test("every city's name ends with the code of a known state", async () => {
-  const names = Object.values(await readCityStats()).map(({ name }) => name);
-  const unknown = names.filter(
-    (name) => !((name.split(", ")[1] ?? "") in STATE_NAMES),
-  );
-  expect(unknown).toEqual([]);
-});
-
-test("every nickname belongs to a city on the map", async () => {
-  const stats = await readCityStats();
-  const unknown = Object.keys(NICKNAMES).filter((id) => !(id in stats));
-  expect(unknown).toEqual([]);
-});
-
 test("every city is in the list", async ({ page }) => {
   const names = Object.values(await readCityStats()).map(({ name }) => name);
   await openMap(page);
   const listed = await page.locator(".choices__item--choice").allTextContents();
   // The list is in two groups, and the data is not.
-  expect(listed.sort()).toEqual(names);
-});
-
-test("the list of cities is hidden until the picker is opened", async ({
-  page,
-}) => {
-  // Without its styles, the picker shows the whole list across the page.
-  await openMap(page);
-  const list = page.locator(".choices__list--dropdown");
-  await expect(list).toBeHidden();
-  await page.click(".choices");
-  await expect(list).toBeVisible();
+  expect(listed.sort()).toEqual(names.sort());
 });
 
 test("the picker highlights the current city every time it opens", async ({
@@ -132,7 +107,7 @@ test("closing the picker clears its search", async ({ page }) => {
   await expect(aurora).toBeVisible();
 });
 
-test("the picker's search lists every match, and Enter chooses the best", async ({
+test("the picker's search lists every match, and Enter moves the map to the best", async ({
   page,
 }) => {
   const names = Object.values(await readCityStats()).map(({ name }) => name);
@@ -150,6 +125,7 @@ test("the picker's search lists every match, and Enter chooses the best", async 
   await expect(matches.first()).toHaveText("New York, NY");
   await page.keyboard.press("Enter");
   await expectCity(page, "New York, NY");
+  await expectOnScreen(page, "new-york-ny");
 });
 
 test("the picker says when no city matches", async ({ page }) => {

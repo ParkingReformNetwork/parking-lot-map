@@ -1,29 +1,24 @@
 import { expect, test } from "@playwright/test";
 
-test("about popup can be opened and closed", async ({ page }) => {
-  await page.goto("");
+import { openMap } from "@prn-parking-lots/shared/tests/mapUtils.ts";
 
-  const aboutIcon = ".header-about-icon-container";
+test("the About popup can be opened and closed", async ({ page }) => {
+  await openMap(page);
+  const openButton = page.getByRole("button", {
+    name: "toggle a popup describing the map",
+  });
+  const popup = page.getByRole("dialog", { name: "about the map" });
+  await expect(popup).toBeHidden();
 
-  const aboutIsVisible = async () =>
-    page.$eval(".about-popup", (el) => (el as HTMLDialogElement).open);
+  await openButton.click();
+  await popup.getByRole("heading", { name: "FAQ" }).click();
+  await expect(popup).toBeVisible();
+  await popup.getByRole("button", { name: "close the about popup" }).click();
+  await expect(popup).toBeHidden();
 
-  // before click
-  expect(await aboutIsVisible()).toBe(false);
-
-  // click about icon (open popup)
-  await page.click(aboutIcon);
-  expect(await aboutIsVisible()).toBe(true);
-
-  // click x icon in popup
-  await page.click(".about-popup-close-icon-container");
-  expect(await aboutIsVisible()).toBe(false);
-
-  // click about icon (open popup)
-  await page.click(aboutIcon);
-  expect(await aboutIsVisible()).toBe(true);
-
-  // click the backdrop, outside the dialog's content box
+  await openButton.click();
+  await expect(popup).toBeVisible();
+  // Outside the popup.
   await page.mouse.click(5, 5);
-  expect(await aboutIsVisible()).toBe(false);
+  await expect(popup).toBeHidden();
 });

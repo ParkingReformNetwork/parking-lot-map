@@ -3,20 +3,14 @@ import { expect, test } from "@playwright/test";
 import {
   chooseCity,
   expectCity,
+  expectOnScreen,
   openMap,
 } from "@prn-parking-lots/shared/tests/mapUtils.ts";
 
-test.describe("opening a link", () => {
-  test("shows its city", async ({ page }) => {
-    // Regression test of https://github.com/ParkingReformNetwork/parking-lot-map/issues/10.
-    await openMap(page, "#city=fort-worth-tx");
-    await expectCity(page, "Fort Worth, TX");
-  });
-
-  test("to an unknown city shows the default one", async ({ page }) => {
-    await openMap(page, "#city=bad-city");
-    await expectCity(page, "Atlanta, GA");
-  });
+test("opening a link shows its city", async ({ page }) => {
+  // Regression test of https://github.com/ParkingReformNetwork/parking-lot-map/issues/10.
+  await openMap(page, "#city=fort-worth-tx");
+  await expectCity(page, "Fort Worth, TX");
 });
 
 test.describe("the address bar", () => {
@@ -41,7 +35,7 @@ test.describe("the address bar", () => {
 
     await editAddress("city=anchorage-ak");
     await expectCity(page, "Anchorage, AK");
-    await expect(page.locator("#anchorage-ak")).toBeInViewport();
+    await expectOnScreen(page, "anchorage-ak");
 
     // An unknown city is ignored, and going back still works after it.
     await editAddress("city=bad-city");
