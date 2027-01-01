@@ -79,7 +79,7 @@ test.describe("searchCities()", () => {
     },
     {
       rule: "a city comes before the rest of the state it shares a name with",
-      queries: ["New York", "New York, NY"],
+      queries: ["New York", "New York, NY", "york", "new yrok", "New Yrok, NY"],
       expected: ["New York, NY", "Albany, NY"],
     },
     {
@@ -94,18 +94,25 @@ test.describe("searchCities()", () => {
     },
     {
       rule: "saint and St.",
-      queries: ["St. Louis", "st louis", "Saint Louis", "sain"],
+      queries: [
+        "St. Louis",
+        "st louis",
+        "Saint Louis",
+        "sain",
+        "St.Louis, MO",
+        "saintlouis",
+      ],
       expected: ["St. Louis, MO"],
     },
     {
       rule: "fort and Ft.",
-      queries: ["Fort Worth", "Ft. Worth"],
+      queries: ["Fort Worth", "Ft. Worth", "Ft.Worth", "fortworth tx"],
       expected: ["Fort Worth, TX"],
     },
     { rule: "accents", queries: ["San José"], expected: ["San Jose, CA"] },
     {
       rule: "a missing space",
-      queries: ["sanjose"],
+      queries: ["sanjose", "sanjoes"],
       expected: ["San Jose, CA"],
     },
     {
@@ -135,7 +142,7 @@ test.describe("searchCities()", () => {
     },
     {
       rule: "a city that isn't on the map",
-      queries: ["Boise", "東京"],
+      queries: ["Boise", "Newport", "東京"],
       expected: [],
     },
   ];
@@ -149,6 +156,7 @@ test.describe("searchCities()", () => {
 
   test("two typos in a long word", () => {
     expect(searchCities(US_CITIES, "chorlatte")).toEqual(["Charlotte, NC"]);
+    expect(searchCities(US_CITIES, "angilas")).toEqual(["Los Angeles, CA"]);
   });
 
   test("the fewest typos come first", () => {
@@ -160,6 +168,23 @@ test.describe("searchCities()", () => {
       "Stamford - Glenbrook",
       "Stafford - Center",
     ]);
+  });
+
+  test("a town with a typo comes before others that share its name", () => {
+    expect(searchCities(CT_CITIES, "hartfrod")).toEqual([
+      "Hartford - Downtown",
+      "East Hartford - Center",
+      "New Hartford - Center",
+    ]);
+  });
+
+  test("a district without its town, and without a space", () => {
+    const cities = [createCity("Greenwich - Cos Cob", "CT")].map(indexCity);
+    for (const query of ["cos cob", "coscob"]) {
+      expect(searchCities(cities, query), query).toEqual([
+        "Greenwich - Cos Cob",
+      ]);
+    }
   });
 
   test("only punctuation lists every city", () => {
@@ -182,11 +207,24 @@ test.describe("searchCities()", () => {
       "East Hartford - Center",
       "Hartford - Downtown",
     ];
-    expect(searchCities(CT_CITIES, "Hartford County")).toEqual(expected);
-    expect(searchCities(CT_CITIES, "hartford cou")).toEqual(expected);
+    for (const query of [
+      "Hartford County",
+      "hartford cou",
+      "Hartford County, CT",
+    ]) {
+      expect(searchCities(CT_CITIES, query), query).toEqual(expected);
+    }
   });
 
   test("a county that shares no name with a town needs no more than its name", () => {
     expect(searchCities(CT_CITIES, "Tolland")).toEqual(["Mansfield - Storrs"]);
+  });
+
+  test("a county with a typo, where its own town comes first", () => {
+    expect(searchCities(CT_CITIES, "Hartfrod County")).toEqual([
+      "Hartford - Downtown",
+      "Avon - Center",
+      "East Hartford - Center",
+    ]);
   });
 });

@@ -1,4 +1,4 @@
-// The search of the city picker: whole words first, then counties, and typos only when nothing else matches.
+// The search of the city picker: names and states first, then counties, and typos only when nothing else matches.
 //
 // *Rejected: Fuse.js, which Choices.js includes. Strict enough that "CA" doesn't find Chicago, it misses "pheonix", and it
 // can't match "Austin Texas" when the city and the state are separate fields.*
@@ -20,15 +20,18 @@ export interface SearchableCity {
 
 export interface IndexedCity {
   id: CityId;
-  /** The city and its nicknames without spaces, so that "newyork" and "mc allen" match. */
+  /**
+   * The city, its district and its nicknames, each without spaces, so that "newyork" and "mc allen" match. Those with a
+   * word that has two spellings are here in both.
+   */
   names: string[];
   words: string[];
   stateCode: string;
   stateWords: string[];
-  county: string;
+  countyWords: string[];
 }
 
-const SAME_WORD: Record<string, string> = {
+const OTHER_SPELLING: Record<string, string> = {
   st: "saint",
   saint: "st",
   ft: "fort",
@@ -47,22 +50,26 @@ function toWords(text: string): string[] {
   );
 }
 
-function withoutSpaces(text: string): string {
-  return toWords(text).join("");
+function respell(words: string[]): string[] {
+  return words.map((word) => OTHER_SPELLING[word] ?? word);
 }
 
 export function indexCity(city: SearchableCity): IndexedCity {
-  const [cityName] = city.name.split(/,\s|\s-\s/);
+  const [nameWithoutState] = city.name.split(", ");
+  const names = [...nameWithoutState.split(" - "), ...city.nicknames]
+    .map(toWords)
+    .flatMap((words) => [words.join(""), respell(words).join("")]);
   const words = [city.name, ...city.nicknames, city.state.code].flatMap(
     toWords,
   );
+  const countyWords = toWords(city.county ?? "");
   return {
     id: city.id,
-    names: [cityName, ...city.nicknames].map(withoutSpaces),
-    words: [...words, ...words.flatMap((word) => SAME_WORD[word] ?? [])],
-    stateCode: withoutSpaces(city.state.code),
+    names,
+    words: [...words, ...respell(words)],
+    stateCode: toWords(city.state.code).join(""),
     stateWords: toWords(city.state.name),
-    county: withoutSpaces(city.county ?? ""),
+    countyWords: [...countyWords, countyWords.join("")],
   };
 }
 
@@ -105,33 +112,59 @@ type Rank = number;
 
 function rankByWords(city: IndexedCity, typedWords: string[]): Rank {
   const typed = typedWords.join("");
-  // Otherwise, "CA" would find the Carolinas.
-  const cityWords =
-    typed.length < 3 ? city.words : [...city.words, ...city.stateWords];
-  const hasEveryWord = typedWords.every((typedWord) =>
-    cityWords.some((word) => word.startsWith(typedWord)),
-  );
   const startsName = city.names.some((name) => name.startsWith(typed));
-  if (!hasEveryWord && !startsName) return Infinity;
+  // With the names, for "newyork ny".
+  const cityWords = [...city.words, ...city.names];
+  const isCity = hasEveryWord(cityWords, typedWords);
+  const isState =
+    // Otherwise, "CA" would find the Carolinas.
+    typed.length > 2 &&
+    hasEveryWord([...cityWords, ...city.stateWords], typedWords);
+  if (!startsName && !isCity && !isState) return Infinity;
 
   // More than the name may be typed, as in "New York, NY".
   if (city.names.some((name) => typed.startsWith(name))) return 0;
   if (typed === city.stateCode) return 1;
-  return startsName ? 2 : 3;
+  if (startsName) return 2;
+  return isCity ? 3 : 4;
 }
 
-function rankByTypos(city: IndexedCity, typedWords: string[]): Rank {
-  const cityWords = [...city.words, ...city.stateWords];
-  return typedWords
+function hasEveryWord(words: string[], typedWords: string[]): boolean {
+  return typedWords.every((typed) =>
+    words.some((word) => word.startsWith(typed)),
+  );
+}
+
+/** The typos in the closest of `words`, or `Infinity` if each has more than `max`. */
+function fewestTypos(typed: string, words: string[], max: number): number {
+  const typos = words
+    // The first letter is rarely wrong, and checking it keeps a city that we don't have from finding another one.
+    .filter((word) => word[0] === typed[0])
+    .map((word) => countTypos(typed, word));
+  const fewest = Math.min(...typos);
+  return fewest <= max ? fewest : Infinity;
+}
+
+function rankByTypos(
+  city: IndexedCity,
+  typedWords: string[],
+  searchedWords: string[],
+): Rank {
+  const typos = typedWords
     .map((typed) => {
-      const typos = cityWords
-        // The first letter is rarely wrong, and checking it keeps a city that we don't have from finding another one.
-        .filter((word) => word[0] === typed[0])
-        .map((word) => countTypos(typed, word));
-      const fewest = Math.min(...typos);
-      return fewest <= maxTypos(typed) ? fewest : Infinity;
+      const max = maxTypos(typed);
+      return Math.min(
+        fewestTypos(typed, searchedWords, max),
+        // For "sanfransisco". With two typos, "Newport" would find New York.
+        fewestTypos(typed, city.names, Math.min(max, 1)),
+      );
     })
-    .reduce((total, typos) => total + typos, 0);
+    .reduce((total, count) => total + count, 0);
+  const [firstWord] = typedWords;
+  const startsName =
+    fewestTypos(firstWord, city.names, maxTypos(firstWord)) !== Infinity;
+  // Otherwise, "washinton" would find Seattle before Washington, DC.
+  return startsName ? typos : typos + 0.5;
 }
 
 function findMatches(
@@ -148,14 +181,23 @@ function findMatches(
 /** Every city that matches, with the best match first. Equal matches keep the order of `cities`. */
 export function searchCities(cities: IndexedCity[], query: string): CityId[] {
   const typedWords = toWords(query);
+  // Without the words of the name, since New Hartford isn't in Hartford County.
+  const getCountyWords = (city: IndexedCity) => [
+    ...city.countyWords,
+    ...city.stateWords,
+    city.stateCode,
+  ];
 
-  const byWords = findMatches(cities, (city) => rankByWords(city, typedWords));
-  if (byWords.length > 0) return byWords;
-
-  const byCounty = findMatches(cities, ({ county }) =>
-    county.startsWith(typedWords.join("")) ? 0 : Infinity,
-  );
-  if (byCounty.length > 0) return byCounty;
-
-  return findMatches(cities, (city) => rankByTypos(city, typedWords));
+  const searches: ((city: IndexedCity) => Rank)[] = [
+    (city) => rankByWords(city, typedWords),
+    (city) => (hasEveryWord(getCountyWords(city), typedWords) ? 0 : Infinity),
+    (city) =>
+      rankByTypos(city, typedWords, [...city.words, ...city.stateWords]),
+    (city) => rankByTypos(city, typedWords, getCountyWords(city)),
+  ];
+  for (const rank of searches) {
+    const matches = findMatches(cities, rank);
+    if (matches.length > 0) return matches;
+  }
+  return [];
 }

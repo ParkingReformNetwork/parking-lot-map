@@ -1,19 +1,25 @@
 /** By city ID. Only what someone would type instead of the name, and not what the search finds without help, such as "Vegas". */
 export const NICKNAMES: Record<string, string[]> = {
+  "albuquerque-nm": ["ABQ"],
+  "austin-tx": ["ATX"],
   "cincinnati-oh": ["Cincy"],
   "indianapolis-in": ["Indy"],
   "jacksonville-fl": ["Jax"],
   "kansas-city-mo": ["KC"],
   "los-angeles-ca": ["LA"],
   "new-orleans-la": ["NOLA"],
-  "new-york-ny": ["NYC"],
+  "new-york-ny": ["NY", "NYC", "New York City"],
   "oklahoma-city-ok": ["OKC"],
   "philadelphia-pa": ["Philly"],
+  "portland-or": ["PDX"],
   "salt-lake-city-ut": ["SLC"],
   "san-francisco-ca": ["SF"],
 };
 
-/** With every state, so that adding a city needs no change here. */
+/**
+ * With every state, so that adding a city needs no change here. "State" is part of a name only where people add it, to
+ * tell the state from a city.
+ */
 export const STATE_NAMES: Record<string, string> = {
   AL: "Alabama",
   AK: "Alaska",
@@ -47,7 +53,7 @@ export const STATE_NAMES: Record<string, string> = {
   NH: "New Hampshire",
   NJ: "New Jersey",
   NM: "New Mexico",
-  NY: "New York",
+  NY: "New York State",
   NC: "North Carolina",
   ND: "North Dakota",
   OH: "Ohio",
@@ -63,7 +69,7 @@ export const STATE_NAMES: Record<string, string> = {
   UT: "Utah",
   VT: "Vermont",
   VA: "Virginia",
-  WA: "Washington",
+  WA: "Washington State",
   WV: "West Virginia",
   WI: "Wisconsin",
   WY: "Wyoming",
