@@ -1,0 +1,81 @@
+@use "theme/borders";
+@use "theme/colors";
+@use "theme/spacing";
+@use "theme/typography";
+
+.scorecard-accordion-content {
+  display: grid;
+  gap: 20px;
+  padding: 20px spacing.$container-edge-spacing spacing.$container-edge-spacing;
+  border-top: borders.$component-inner-divider;
+
+  ul {
+    margin: 0;
+  }
+
+  .scorecard-note {
+    font-size: typography.$font-size-sm;
+  }
+}
+
+.scorecard-comparison {
+  font-weight: typography.$font-weight-medium;
+}
+
+.scorecard-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 52px;
+  margin-top: 12px;
+  border-bottom: borders.$component-inner-divider;
+}
+
+.scorecard-bar {
+  flex: 1;
+  // Otherwise, New York's 0.4% would not show.
+  min-height: 2px;
+  background-color: colors.$gray-light;
+
+  // High contrast mode replaces any other background color, which would hide the bars.
+  @media (forced-colors: active) {
+    background-color: GrayText;
+  }
+}
+
+.scorecard-bar-current {
+  background-color: colors.$gray;
+
+  @media (forced-colors: active) {
+    background-color: CanvasText;
+  }
+}
+
+.scorecard-bars-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3px;
+  font-size: typography.$font-size-xs;
+  color: colors.$gray;
+}
+
+.scorecard-figures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: spacing.$element-gap;
+
+  p {
+    font-size: typography.$font-size-sm;
+  }
+}
+
+.scorecard-figure {
+  display: block;
+  font-size: typography.$font-size-md;
+  font-weight: typography.$font-weight-medium;
+}
+
+.scorecard-score-and-reforms {
+  display: grid;
+  gap: 8px;
+}

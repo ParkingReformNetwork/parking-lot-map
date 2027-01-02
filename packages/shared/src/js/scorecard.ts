@@ -10,8 +10,8 @@ export interface ScorecardValues {
   /** The rest of the sentence that `percentage` begins. */
   percentageDescription: string;
   isCommunityMaintained: boolean;
-  /** HTML, since some entries have a link. */
-  listEntries: string[];
+  /** What the card shows once a visitor opens it. */
+  detailsHtml: string;
 }
 
 export type ScorecardFormatter<T extends BaseCityStats> = (
@@ -76,19 +76,19 @@ export default function subscribeScorecard<T extends BaseCityStats>(
   const percentageDescription = document.querySelector(
     ".scorecard-percentage-description",
   );
-  const communityWarning = document.querySelector<HTMLElement>(
-    ".community-contribution-warning",
+  const communityCredit = document.querySelector<HTMLElement>(
+    ".scorecard-community-credit",
   );
   const lotsError = document.querySelector(".scorecard-lots-error");
-  const detailsList = document.querySelector(".scorecard-details-list");
+  const details = document.querySelector(".scorecard-accordion-content");
   if (
     !container ||
     !name ||
     !percentage ||
     !percentageDescription ||
-    !communityWarning ||
+    !communityCredit ||
     !lotsError ||
-    !detailsList
+    !details
   )
     return;
 
@@ -97,11 +97,9 @@ export default function subscribeScorecard<T extends BaseCityStats>(
     name.textContent = values.name;
     percentage.textContent = values.percentage;
     percentageDescription.textContent = values.percentageDescription;
-    communityWarning.hidden = !values.isCommunityMaintained;
+    communityCredit.hidden = !values.isCommunityMaintained;
     lotsError.replaceChildren();
-    detailsList.innerHTML = values.listEntries
-      .map((entry) => `<li>${entry}</li>`)
-      .join("");
+    details.innerHTML = values.detailsHtml;
     container.hidden = false;
   });
 }

@@ -7,11 +7,11 @@ import {
 import type { CityStats } from "./types.ts";
 
 export default function formatScorecard(stats: CityStats): ScorecardValues {
-  const listEntries = [
+  const facts = [
     `${formatCount(stats.population)} city residents`,
     stats.transitStation ? `Transit station: ${stats.transitStation}` : null,
     stats.county,
-  ].filter((entry) => entry !== null);
+  ].filter((fact) => fact !== null);
 
   return {
     ...formatHeader({
@@ -20,6 +20,6 @@ export default function formatScorecard(stats: CityStats): ScorecardValues {
       boundaryDescription: "district",
     }),
     isCommunityMaintained: false,
-    listEntries,
+    detailsHtml: `<ul>${facts.map((fact) => `<li>${fact}</li>`).join("")}</ul>`,
   };
 }

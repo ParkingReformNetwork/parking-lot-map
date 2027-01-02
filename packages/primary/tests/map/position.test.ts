@@ -78,7 +78,8 @@ test.describe("the whole city shows", () => {
 
       await page.click(".scorecard-accordion-toggle");
       await zoomOut(page, 3);
-      await page.locator("#newark-nj").click({ force: true });
+      // Not with the mouse, since the open details cover the city.
+      await page.locator("#newark-nj").dispatchEvent("click");
 
       await expect.poll(() => readView(page)).toEqual(firstView);
     });
