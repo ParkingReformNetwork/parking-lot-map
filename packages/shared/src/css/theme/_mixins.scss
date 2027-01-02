@@ -8,9 +8,10 @@
   justify-content: $justify;
 }
 
-@mixin panel-border {
+@mixin panel {
   border: borders.$component-border;
   border-radius: borders.$border-radius;
+  box-shadow: borders.$component-shadow;
 }
 
 @mixin icon-button-container($display: inline-flex) {

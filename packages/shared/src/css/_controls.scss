@@ -1,5 +1,6 @@
 @use "theme/borders";
 @use "theme/colors";
+@use "theme/icons";
 @use "theme/mixins";
 @use "theme/spacing";
 @use "theme/typography";
@@ -17,7 +18,7 @@ $zoom-controls-top-offset: calc(
 
 .leaflet-control-zoom.leaflet-bar.leaflet-control,
 .leaflet-control-layers.leaflet-control {
-  @include mixins.panel-border;
+  @include mixins.panel;
 }
 
 .leaflet-control-zoom.leaflet-bar {
@@ -29,32 +30,50 @@ $zoom-controls-top-offset: calc(
 
     @include mixins.flex-center;
 
+    &:not(.leaflet-disabled) {
+      color: colors.$gray;
+    }
+
     svg {
-      stroke-width: 1.5;
+      stroke-linecap: round;
+      // The round ends reach past the icon's box.
+      overflow: visible;
     }
 
     &:hover,
     &:focus {
-      color: unset;
       text-decoration: none;
     }
 
     &:first-child {
       border-bottom: borders.$component-inner-divider;
-      border-top-left-radius: borders.$border-radius;
-      border-top-right-radius: borders.$border-radius;
+      border-top-left-radius: borders.$inner-border-radius;
+      border-top-right-radius: borders.$inner-border-radius;
     }
 
     &:last-child {
-      border-bottom-left-radius: borders.$border-radius;
-      border-bottom-right-radius: borders.$border-radius;
+      border-bottom-left-radius: borders.$inner-border-radius;
+      border-bottom-right-radius: borders.$inner-border-radius;
     }
   }
 }
 
-.leaflet-touch.leaflet-control-layers-toggle {
-  width: spacing.$min-touch-target;
-  height: spacing.$min-touch-target;
+.leaflet-control-layers .leaflet-control-layers-toggle {
+  background-image: none;
+
+  &::before {
+    content: "";
+    display: block;
+    height: 100%;
+    background-color: colors.$gray;
+    mask: url("../../assets/images/layers.svg") center / icons.$icon-size-md
+      no-repeat;
+
+    // High contrast mode replaces any other background color, which would hide the icon.
+    @media (forced-colors: active) {
+      background-color: LinkText;
+    }
+  }
 }
 
 #map > div.leaflet-control-container > div.leaflet-top.leaflet-right {
@@ -85,8 +104,16 @@ $zoom-controls-top-offset: calc(
   font-size: $label-font-size;
   line-height: 1;
 
+  // So that the highlight stays inside the menu's round corners.
   &:first-child {
     border-bottom: borders.$component-inner-divider;
+    border-top-left-radius: borders.$inner-border-radius;
+    border-top-right-radius: borders.$inner-border-radius;
+  }
+
+  &:last-child {
+    border-bottom-left-radius: borders.$inner-border-radius;
+    border-bottom-right-radius: borders.$inner-border-radius;
   }
 
   @include mixins.flex-center($justify: flex-start);

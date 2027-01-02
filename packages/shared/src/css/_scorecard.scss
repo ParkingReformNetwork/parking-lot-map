@@ -29,7 +29,7 @@ $top: calc(header.$header-height + spacing.$map-controls-margin-top);
   background-color: colors.$white;
   color: colors.$black;
 
-  @include mixins.panel-border;
+  @include mixins.panel;
 
   @include breakpoints.gte-xs {
     width: 280px;
@@ -77,8 +77,8 @@ $top: calc(header.$header-height + spacing.$map-controls-margin-top);
   margin-top: spacing.$container-edge-spacing;
   min-height: spacing.$min-touch-target;
   overflow-y: auto;
-  border-bottom-left-radius: borders.$border-radius;
-  border-bottom-right-radius: borders.$border-radius;
+  border-bottom-left-radius: borders.$inner-border-radius;
+  border-bottom-right-radius: borders.$inner-border-radius;
 }
 
 summary.scorecard-accordion-toggle {
@@ -171,7 +171,8 @@ details[open] > summary.scorecard-accordion-toggle {
 
     font-size: typography.$font-size-base;
 
-    @include mixins.panel-border;
+    border: borders.$component-border;
+    border-radius: borders.$border-radius;
     @include mixins.hover-highlight;
   }
 }

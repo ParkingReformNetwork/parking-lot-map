@@ -1,7 +1,12 @@
 @use "colors";
 
-$border-radius: 5px;
+$border-radius: 8px;
 
 $border-thickness: 1px;
-$component-border: $border-thickness solid colors.$black-translucent;
-$component-inner-divider: $border-thickness solid colors.$black-translucent;
+$component-border: $border-thickness solid hsla(0, 0%, 0%, 0.22);
+$component-inner-divider: $border-thickness solid hsla(0, 0%, 0%, 0.12);
+
+// For what fills a corner of a component, inside its border.
+$inner-border-radius: calc($border-radius - $border-thickness);
+
+$component-shadow: 0 1px 4px hsla(0, 0%, 0%, 0.14);
