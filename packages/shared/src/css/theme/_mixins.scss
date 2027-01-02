@@ -22,8 +22,8 @@
   @include flex-center($display);
 }
 
-@mixin hover-highlight($color: colors.$hover-white) {
+@mixin hover-highlight {
   &:hover {
-    background-color: $color;
+    background-color: colors.$hover-white;
   }
 }

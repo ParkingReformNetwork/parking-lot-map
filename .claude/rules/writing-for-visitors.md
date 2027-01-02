@@ -4,6 +4,7 @@ paths:
   - "packages/*/src/html/**"
   - "packages/*/src/js/scorecard.ts"
   - "packages/shared/src/js/header/**"
+  - "packages/shared/src/js/page-buttons/**"
 ---
 
 # Writing for visitors

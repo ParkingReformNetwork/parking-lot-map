@@ -5,41 +5,4 @@
     id="city-picker"
     aria-label="select the city"
   ></select>
-  <nav class="header-icons">
-    <button
-      type="button"
-      class="header-icon-container header-about-icon-container"
-      title="about the map"
-      aria-haspopup="dialog"
-      aria-controls="about-popup"
-    >
-      <svg aria-hidden="true"><use href="#icon-circle-question"></use></svg>
-      <span class="sr-only">toggle a popup describing the map</span>
-    </button>
-    <button
-      type="button"
-      class="header-icon-container header-share-icon-container"
-      title="copy link"
-    >
-      <svg class="share-link-icon" aria-hidden="true">
-        <use href="#icon-link"></use>
-      </svg>
-      <svg class="share-check-icon" style="display: none;" aria-hidden="true">
-        <use href="#icon-check"></use>
-      </svg>
-    </button>
-    <span class="sr-only header-share-status" role="status"></span>
-    <!-- biome-ignore lint/a11y/useValidAnchor: `fullScreen.ts` sets the `href` before it shows the link. -->
-    <a
-      class="header-icon-container header-full-screen-icon-container"
-      title="view fullscreen"
-      target="_blank"
-      hidden
-    >
-      <svg aria-hidden="true">
-        <use href="#icon-up-right-from-square"></use>
-      </svg>
-      <span class="sr-only">view fullscreen (opens in new tab)</span>
-    </a>
-  </nav>
 </header>

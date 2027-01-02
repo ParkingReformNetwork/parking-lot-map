@@ -29,32 +29,47 @@ function readView(page: Page): Promise<string> {
   });
 }
 
-/** Where the city's boundary is on the page, and what is around it. */
-function readEdges(page: Page, cityId: string) {
-  return page.evaluate((cityId) => {
+/** Check that the whole city is on the map, and that nothing covers it. */
+async function expectClear(page: Page, cityId: string): Promise<void> {
+  const problems = await page.evaluate((cityId) => {
     const measure = (selector: string) =>
       document.querySelector(selector)!.getBoundingClientRect();
-    return {
-      city: measure(`#${cityId}`),
-      map: measure("#map"),
-      card: measure(".scorecard-container"),
-      footer: measure(".leaflet-control-attribution"),
-    };
+    const city = measure(`#${cityId}`);
+    const map = measure("#map");
+    const isOnMap =
+      city.width > 0 &&
+      city.left > map.left &&
+      city.right < map.right &&
+      city.top > map.top &&
+      city.bottom < map.bottom;
+    const covering = [
+      ".scorecard-container",
+      ".leaflet-control-zoom",
+      ".leaflet-control-layers",
+      ".page-buttons",
+      ".prn-logo",
+      ".leaflet-control-attribution",
+    ].filter((selector) => {
+      const part = measure(selector);
+      return (
+        part.left < city.right &&
+        part.right > city.left &&
+        part.top < city.bottom &&
+        part.bottom > city.top
+      );
+    });
+    return isOnMap ? covering : ["outside the map", ...covering];
   }, cityId);
+  expect(problems).toEqual([]);
 }
 
 test.describe("the whole city shows", () => {
   test.describe("on a wide screen", () => {
     test.use({ viewport: { width: 1200, height: 675 } });
 
-    test("beside the score card", async ({ page }) => {
+    test("between the buttons and the score card", async ({ page }) => {
       await openMap(page);
-
-      const { city, map, card, footer } = await readEdges(page, "atlanta-ga");
-      expect(city.left).toBeGreaterThan(map.left);
-      expect(city.right).toBeLessThan(card.left);
-      expect(city.top).toBeGreaterThan(map.top);
-      expect(city.bottom).toBeLessThan(footer.top);
+      await expectClear(page, "atlanta-ga");
     });
   });
 
@@ -63,13 +78,9 @@ test.describe("the whole city shows", () => {
     test.use({ viewport: { width: 335, height: 600 } });
 
     test("below the score card", async ({ page }) => {
-      await openMap(page, "#city=newark-nj");
-
-      const { city, map, card, footer } = await readEdges(page, "newark-nj");
-      expect(city.left).toBeGreaterThan(map.left);
-      expect(city.right).toBeLessThan(map.right);
-      expect(city.top).toBeGreaterThan(card.bottom);
-      expect(city.bottom).toBeLessThan(footer.top);
+      // So wide that the buttons or the logo would cover it if the map didn't keep clear of them.
+      await openMap(page, "#city=detroit-mi");
+      await expectClear(page, "detroit-mi");
     });
 
     test("just as large when the details are open", async ({ page }) => {

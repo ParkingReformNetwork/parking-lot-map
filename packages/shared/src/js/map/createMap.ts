@@ -26,7 +26,11 @@ const BASE_LAYERS = {
 };
 
 function addLayersControl(map: LeafletMap): void {
-  const control = new LayersControl(BASE_LAYERS).addTo(map);
+  const control = new LayersControl(
+    BASE_LAYERS,
+    {},
+    { position: "topleft" },
+  ).addTo(map);
 
   // Leaflet opens the menu as soon as a finger touches the icon, so lifting the finger then chooses the layer under it.
   // Without this event, the menu opens on the click instead. Remove this once Leaflet has
