@@ -3,11 +3,24 @@
 @use "theme/spacing";
 @use "theme/typography";
 
-.scorecard-accordion-content {
-  display: grid;
+.scorecard-details {
+  &:not([hidden]) {
+    display: grid;
+  }
   gap: 20px;
   padding: 20px spacing.$container-edge-spacing spacing.$container-edge-spacing;
   border-top: borders.$component-inner-divider;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-bottom-left-radius: borders.$inner-border-radius;
+  border-bottom-right-radius: borders.$inner-border-radius;
+  // A shadow at the bottom while there is more to scroll to, since phones hide the scroll bar. The first background moves
+  // with the details, and covers the shadow at their end.
+  background:
+    linear-gradient(transparent, colors.$white 75%) bottom / 100% 40px no-repeat
+      local,
+    linear-gradient(transparent, rgb(0 0 0 / 25%)) bottom / 100% 14px no-repeat;
 
   .scorecard-note {
     font-size: typography.$font-size-sm;

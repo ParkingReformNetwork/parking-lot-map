@@ -13,18 +13,48 @@
     Data from a community member
   </div>
   <div class="scorecard-lots-error" role="alert"></div>
-  <details class="scorecard-accordion">
-    <summary class="scorecard-accordion-toggle">
-      <span class="scorecard-accordion-title">{{ detailsLabel }}</span>
-      <span class="scorecard-accordion-icon-container">
-        <svg class="chevron-down-icon" aria-hidden="true">
-          <use href="#icon-chevron-down"></use>
-        </svg>
-        <svg class="chevron-up-icon" aria-hidden="true">
-          <use href="#icon-chevron-up"></use>
-        </svg>
-      </span>
-    </summary>
-    <div class="scorecard-accordion-content"></div>
-  </details>
+  <div class="scorecard-buttons">
+    <button
+      type="button"
+      class="scorecard-button scorecard-details-toggle"
+      aria-expanded="false"
+      aria-controls="scorecard-details"
+    >
+      {{ detailsLabel }}
+      <svg class="chevron-down-icon" aria-hidden="true">
+        <use href="#icon-chevron-down"></use>
+      </svg>
+      <svg class="chevron-up-icon" aria-hidden="true">
+        <use href="#icon-chevron-up"></use>
+      </svg>
+    </button>
+    <button
+      type="button"
+      class="scorecard-button change-city-button"
+      aria-haspopup="listbox"
+    >
+      <svg aria-hidden="true"><use href="#icon-magnifying-glass"></use></svg>
+      {{ changeCityLabel }}
+    </button>
+  </div>
+  <div id="scorecard-details" class="scorecard-details" hidden></div>
+  <div class="city-picker">
+    <svg class="city-picker-search-icon" aria-hidden="true">
+      <use href="#icon-magnifying-glass"></use>
+    </svg>
+    <select
+      single
+      name="city-picker"
+      id="city-picker"
+      aria-label="select the city"
+    ></select>
+    <button
+      type="button"
+      class="city-picker-close-button"
+      title="close the list"
+      aria-label="close the list"
+    >
+      <svg aria-hidden="true"><use href="#icon-circle-xmark"></use></svg>
+    </button>
+  </div>
 </section>

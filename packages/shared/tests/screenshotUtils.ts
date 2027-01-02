@@ -23,9 +23,9 @@ export async function expectPartToMatch(
   // Otherwise, the mouse highlights whatever is under it.
   await part.page().mouse.move(0, 0);
   await part.evaluate(async (element: HTMLElement) => {
-    // The width can depend on the font.
+    // The size can depend on the font.
     await document.fonts.ready;
-    const { width } = element.getBoundingClientRect();
+    const { width, height } = element.getBoundingClientRect();
     document.body.style.visibility = "hidden";
     Object.assign(element.style, {
       visibility: "visible",
@@ -33,6 +33,8 @@ export async function expectPartToMatch(
       inset: "20px auto auto 20px",
       margin: "0",
       width: `${width}px`,
+      minHeight: "0",
+      height: `${height}px`,
     });
   });
   await expect(part).toHaveScreenshot(image);

@@ -87,7 +87,7 @@ test.describe("the whole city shows", () => {
       await openMap(page, "#city=newark-nj");
       const firstView = await readView(page);
 
-      await page.click(".scorecard-accordion-toggle");
+      await page.click(".scorecard-details-toggle");
       await zoomOut(page, 3);
       // Not with the mouse, since the open details cover the city.
       await page.locator("#newark-nj").dispatchEvent("click");

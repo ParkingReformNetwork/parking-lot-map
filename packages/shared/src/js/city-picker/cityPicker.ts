@@ -1,7 +1,7 @@
 // This build leaves out the fuzzy search of Choices.js, since `citySearch.ts` replaces it.
 import ChoicesJS from "choices.js/search-prefix";
-import { parseCityId } from "../../model/cityId";
-import type { ViewStateManager } from "../../state/ViewState";
+import { parseCityId } from "../model/cityId";
+import type { ViewStateManager } from "../state/ViewState";
 import {
   type CityPickerContents,
   convertToChoicesJs,
@@ -72,12 +72,72 @@ function createCityPicker(
   return cityPicker;
 }
 
+/** Choices.js expects its own box, with the chosen city, to open the list. We hide that box, and use a button instead. */
+function initOpenAndClose(
+  cityPicker: ChoicesJS,
+  {
+    container,
+    openButton,
+    closeButton,
+  }: { container: Element; openButton: HTMLElement; closeButton: Element },
+): void {
+  openButton.addEventListener("click", (event) => {
+    // Choices.js closes the list on any click outside it, which includes this one and those on `closeButton`.
+    event.stopPropagation();
+    cityPicker.showDropdown();
+  });
+  // Otherwise, the search box loses focus as soon as the mouse is down. That closes the list, and the click then lands on
+  // whatever was behind it.
+  closeButton.addEventListener("mousedown", (event) => event.preventDefault());
+
+  cityPicker.passedElement.element.addEventListener("hideDropdown", () => {
+    // Unless the visitor closed the list by going to something else.
+    if (container.contains(document.activeElement)) openButton.focus();
+  });
+}
+
+/**
+ * Let the mouse highlight a city only when it moves.
+ *
+ * The list opens under the mouse, which just clicked “Change city”, and a search puts other cities there. Browsers then
+ * send `mouseover` for a mouse that is still, and Safari `mousemove` too. Choices.js would highlight that city, and Enter
+ * would choose it rather than the best match.
+ */
+function highlightOnlyOnMouseMove(
+  cityPicker: ChoicesJS,
+  container: Element,
+): void {
+  container.addEventListener("mouseover", (e) => e.stopPropagation(), {
+    capture: true,
+  });
+
+  let lastPosition = "";
+  // On the whole page, to know where the mouse was when the list opened.
+  document.addEventListener("mousemove", ({ clientX, clientY, target }) => {
+    const position = `${clientX},${clientY}`;
+    if (position === lastPosition) return;
+    lastPosition = position;
+
+    const city = (target as Element).closest<HTMLElement>(
+      ".choices__item--choice:not(.is-highlighted)",
+    );
+    if (city) cityPicker._highlightChoice(city);
+  });
+}
+
 export default function initCityPicker(
   contents: CityPickerContents,
   text: CityPickerText,
   viewState: ViewStateManager,
 ): void {
+  const container = document.querySelector(".city-picker");
+  const openButton = document.querySelector<HTMLElement>(".change-city-button");
+  const closeButton = document.querySelector(".city-picker-close-button");
+  if (!container || !openButton || !closeButton) return;
+
   const cityPicker = createCityPicker(contents, text);
+  initOpenAndClose(cityPicker, { container, openButton, closeButton });
+  highlightOnlyOnMouseMove(cityPicker, container);
 
   viewState.subscribeToCity("set city picker to city", (cityId) =>
     cityPicker.setChoiceByValue(cityId),

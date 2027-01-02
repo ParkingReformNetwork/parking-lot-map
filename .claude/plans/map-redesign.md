@@ -5,14 +5,11 @@
 A UI review on 2027-01-01, at phone, embed and desktop sizes. The page should keep the red parking lots as its highlight, work on a
 phone and in a 525px-tall embed, and still make sense as a screenshot on social media.
 
-The first steps are live: the large percentage, the faded streets, and the details that compare cities. Seen together, the score card
-was too full, and moving the header's picker and buttons into it, as #434 did, made that worse. So the rest of the design was done
-again.
+The large percentage, the faded streets, the details that compare cities, and the layout are done. The header is gone, the buttons are on
+the map, and “Change city” is in the score card. What is left is what the card says.
 
 **The prototype to build is “Final” in https://claude.ai/artifact/AzYWq1ufWJobw2eR4cMg5D** (private to Eric), for every size and state
 below. Its source has the CSS to start from. “Round four” there is an older version, kept to compare.
-
-PR #434 was closed without merging, but its branch `header-into-scorecard` has work to reuse. The PRs below say what.
 
 ## Decisions
 
@@ -49,6 +46,9 @@ PR #434 was closed without merging, but its branch `header-into-scorecard` has w
 - **“Change city” is a button in the card, after “Details”.** Details is about the city that someone is reading about, and changing city
   leaves it. *Rejected: a magnifying glass alone, which can also mean “zoom in”, the bare name with an arrow, which is easy to miss, and
   “Find a city”, which suggests that any city is here.*
+- **“Details” is a button with `aria-expanded`, beside “Change city” in `.scorecard-buttons`.** *Rejected: `<details>` with “Change city”
+  over half of its `<summary>`, because the Tab key would then reach the two in a different order from how they look.*
+- **The list of cities covers the score card**, and is at least as tall, so that no part of the card shows below it.
 - **A chosen city stays clear of the score card, the buttons, the logo and the footer.** The old page drew 46 of the 108 cities partly under
   the buttons in a 600×500 embed. So about 40 get smaller there, but on parkingreform.org and in a 375×525 embed the typical city is about
   20% larger. The middle of the free area, not of the map, decides which city is chosen and where the zoom buttons zoom. *Rejected: testing
@@ -90,27 +90,9 @@ PR #434 was closed without merging, but its branch `header-into-scorecard` has w
 - **No new dependency.**
 - **`css/theme/` is ours to change.** *Rejected: keeping it the same as the Parking Reform Map's, because the two projects have been
   diverging.*
-- **Each PR moves and renames the code that it changes**, so nothing is left named after the header.
+- **Each PR moves and renames the code that it changes.**
 
-## PR 1: Change the city from the score card
-
-- The header goes, with `header.html`, `_header.scss` and the heights worked out from it. The `city-picker/` folder and its test move
-  out of `header/`.
-- “Details” and “Change city” share a row, half each, and each half is one button of at least 44px. The chevron is at the right
-  edge of its half.
-- **Open:** a `<summary>` can't hold a second button. Try placing “Change city” over the right half of the row. If that breaks the
-  keyboard or a screen reader, a button with `aria-expanded` replaces `<details>`. `freeArea.ts` measures the card down to its
-  `<summary>`.
-- The list opens over the card, with the search box at the top and a button that closes it. Escape closes it too, and focus goes back to
-  “Change city”. Choices.js shows the chosen city when it is closed, so it needs a button of our own. The Parking Reform Map's search
-  popup does this.
-- The card is 300px wide, or what the column leaves on a narrower screen. At 335px, “Change district” fits only without its icon.
-- #434's branch has the shadow that shows there is more to scroll on a short map, the list that shrinks to fit, and the footer's
-  “parkingreform.org”.
-- The benchmark waits for the name in `.scorecard-name`.
-- By hand, on an iPhone: the list opens, the keyboard doesn't zoom the page, and the card isn't under the notch in landscape.
-
-## PR 2: Write a new headline, and spell out the states
+## PR 1: Write a new headline, and spell out the states
 
 - The sizes, in a 300px card: the city 24px, the state 16px, the number 40px, “of land is parking” 20px, and the caption 14px. Below
   290px: 22, 14, 34, 18 and 13px. New York's “0.4%” is the widest number, so it is 32px. Keep the decimal as large as the rest, or it
@@ -122,7 +104,7 @@ PR #434 was closed without merging, but its branch `header-into-scorecard` has w
 - The list of cities uses the full names too. The line about community data at the top of the card goes.
 - Tests: the unit that splits a name into a city and its state, with DC, Puerto Rico and a Connecticut district.
 
-## PR 3: Save the land areas
+## PR 2: Save the land areas
 
 - The panel needs three areas for each city: parking, all land excluding streets, and all land. **Measure them from our own GeoJSON.**
   In a trial, we compared 100 cities with our spreadsheet: all land was within 3% for each of them, and parking for 99. *Rejected:
@@ -132,7 +114,7 @@ PR #434 was closed without merging, but its branch `header-into-scorecard` has w
 - Tests: the unit that measures a shape, with a hole and with several parts. In `dataFolder.test.ts`, the areas agree with the GeoJSON,
   and the percentage is within 1.5 points of them. Today the largest gap is 1.1, for Arcata.
 
-## PR 4: Put all the numbers in a panel
+## PR 3: Put all the numbers in a panel
 
 - The details keep the comparison, the parking reforms and the community note. “All the numbers” opens the panel over the card, and
   closing it goes back to the details.
@@ -146,9 +128,11 @@ PR #434 was closed without merging, but its branch `header-into-scorecard` has w
 
 ## For a maintainer
 
-- **Before PR 1 reaches production**, the page on parkingreform.org has to change. It says “Click the drop-down in the upper-left
-  corner”.
-- **Before PR 4**, please check two rows of our data. Riverside has Henderson's population (317,610), and Virginia Beach has the
+- **Before the page without a header reaches production**, the page on parkingreform.org has to change. It says “Click the drop-down in
+  the upper-left corner”.
+- **Also before that, on an iPhone**: the list of cities opens with the keyboard, the keyboard doesn't zoom the page, and the card isn't
+  under the notch in landscape.
+- **Before PR 3**, please check two rows of our data. Riverside has Henderson's population (317,610), and Virginia Beach has the
   urbanized area of Las Vegas (2,196,623), where Norfolk, next to it, has 1,451,578. Neither city has a score, so no score is wrong.
 
 ## Verification

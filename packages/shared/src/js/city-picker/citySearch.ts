@@ -3,7 +3,7 @@
 // *Rejected: Fuse.js, which Choices.js includes. Strict enough that "CA" doesn't find Chicago, it misses "pheonix", and it
 // can't match "Austin Texas" when the city and the state are separate fields.*
 
-import type { CityId } from "../../model/types";
+import type { CityId } from "../model/types";
 
 export interface SearchableCity {
   id: CityId;

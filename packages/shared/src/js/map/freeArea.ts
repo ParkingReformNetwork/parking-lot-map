@@ -75,9 +75,9 @@ function measureFreeAreas(map: LeafletMap): Padding[] {
   const container = map.getContainer();
   const mapRect = container.getBoundingClientRect();
   const card = document.querySelector(".scorecard-container");
-  // The details stay open from one city to the next, and would leave almost no room on a phone. So measure the card as
-  // if they were closed.
-  const cardEnd = card?.querySelector("summary");
+  // Leaves out the details below the buttons. They stay open from one city to the next, and would leave almost no room on
+  // a phone.
+  const cardEnd = card?.querySelector(".scorecard-buttons");
   const buttons = document.querySelector(".page-buttons");
   const logo = document.querySelector(".prn-logo");
   const footer = container.querySelector(".leaflet-control-attribution");

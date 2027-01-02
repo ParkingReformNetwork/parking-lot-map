@@ -70,7 +70,7 @@ export function createMap(): LeafletMap {
     zoomSnap: 0.25,
   });
   map.attributionControl?.setPrefix(
-    '<a href="https://parkingreform.org/support/">Parking Reform Network</a>',
+    '<a href="https://parkingreform.org/" target="_blank">parkingreform.org</a>',
   );
 
   showAttributionEarly(map, BASE_LAYERS.Map);
