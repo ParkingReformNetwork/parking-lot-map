@@ -104,6 +104,10 @@ While iterating, run one package's tests matching a file name with `pnpm -F prim
   `.claude/rules/tests.md`.
 - **Also open the page** for what the images leave out: the map's background, anything that moves, and
   Safari.
+- **The map's background is off when you run `pnpm start`**, and the browser logs an error for each tile it blocked.
+  Stadia Maps limits how many tiles localhost can load. When the background matters, such as for the colors of the lots
+  or the boundary, add `?tiles` before the `#`: `http://127.0.0.1:1234/?tiles#parking-reform-map=atlanta-ga`. Load it as
+  few times as you can. `serve-dist` always loads the tiles. Give the user links with `?tiles`.
 
 A change that typechecks but has not been run is not verified. Report what you actually ran; if
 something is failing or you skipped a step, say so. A test that fails and then passes unchanged

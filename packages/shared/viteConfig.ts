@@ -59,6 +59,36 @@ function htmlIncludes(): Plugin {
   };
 }
 
+/**
+ * Keeps the map's background from loading when Claude Code started the server, unless the page's URL has `?tiles`.
+ *
+ * Stadia Maps strictly limits how many tiles localhost can load, and agents reload the page often enough to reach that.
+ *
+ * *Rejected: caching the tiles on disk or proxying them, because Stadia prohibits proxying and bulk caching.*
+ */
+function blockTilesForAgents(): Plugin {
+  return {
+    name: "block-tiles-for-agents",
+    apply: () => Boolean(process.env.CLAUDECODE),
+    transformIndexHtml(_html, { server, originalUrl }) {
+      if (!server) return;
+      const { searchParams } = new URL(originalUrl ?? "/", "http://localhost");
+      if (searchParams.has("tiles")) return;
+      return [
+        {
+          tag: "meta",
+          attrs: {
+            "http-equiv": "Content-Security-Policy",
+            // A policy can only list what is allowed, so this is every source of images but Stadia Maps.
+            content: "img-src 'self' data: blob: https://mt1.google.com",
+          },
+          injectTo: "head-prepend",
+        },
+      ];
+    },
+  };
+}
+
 function geojson(): Plugin {
   return {
     name: "geojson",
@@ -120,7 +150,7 @@ export default function appConfig(packageDir: string): UserConfig {
     root: resolve(packageDir, "src"),
     // Relative, because staging and production serve the same build from different paths.
     base: "./",
-    plugins: [htmlIncludes(), geojson(), precompress()],
+    plugins: [htmlIncludes(), blockTilesForAgents(), geojson(), precompress()],
     server: { host: "127.0.0.1", port: 1234 },
     build: {
       outDir: resolve(packageDir, "dist"),
