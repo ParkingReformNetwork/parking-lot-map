@@ -3,7 +3,7 @@ import { writeBoundary } from "./cityBoundaries.ts";
 import { findCityId, readCityStats } from "./cityId.ts";
 import { readNewShape } from "./newShape.ts";
 import { runScript } from "./runScript.ts";
-import { updateStreets } from "./streets.ts";
+import { updateStreets } from "./streets/streetFiles.ts";
 
 async function main(): Promise<void> {
   const { pkg, cityName } = determineArgs(

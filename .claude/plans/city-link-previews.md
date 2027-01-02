@@ -22,7 +22,7 @@ https://claude.ai/artifact/98ezAfZFCdrMsByhb91g1e (private to Eric).
 - **Connecticut's pictures have no streets**, only the boundary and the lots, on light gray outside the district. Its map has fewer
   visitors, and its 190 districts would be most of what we ask of a server that others share. The districts are small, so their lots fill
   the picture well enough.
-- **The streets are files in `packages/primary/data/streets/`, one for each city**, which `packages/scripts/src/streets.ts` writes. Then
+- **The streets are files in `packages/primary/data/streets/`, one for each city**, which `packages/scripts/src/streets/` writes. Then
   drawing needs no network, no key and no outside service, and gives the same picture each time. Each has one feature for the water, and
   one for each of three widths of street.
 - **A file covers a 4:3 frame around the city**, its `bbox`, which the city fills to at most 80% of the width and height. A picture that

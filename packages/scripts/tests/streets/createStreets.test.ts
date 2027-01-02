@@ -1,11 +1,10 @@
 import { expect, test } from "@playwright/test";
 
-import type { Area } from "../src/clip";
-import type { Shape } from "../src/newShape";
-import type { OsmElement } from "../src/overpass";
-import { createStreets, findFrame, isUpToDate } from "../src/streets";
+import { createStreets } from "../../src/streets/createStreets";
+import type { Frame } from "../../src/streets/frame";
+import type { OsmElement } from "../../src/streets/overpass";
 
-const AREA: Area = { west: 0, south: 0, east: 10, north: 10 };
+const FRAME: Frame = { west: 0, south: 0, east: 10, north: 10 };
 
 type Points = [lng: number, lat: number][];
 
@@ -19,7 +18,7 @@ const way = (tags: Record<string, string>, points: Points): OsmElement => ({
 });
 
 function findShapes(elements: OsmElement[]) {
-  const { features } = createStreets(elements, AREA);
+  const { features } = createStreets(elements, FRAME);
   return Object.fromEntries(
     features.map(({ properties, geometry }) => [
       properties.kind,
@@ -156,54 +155,4 @@ test.describe("createStreets()", () => {
       ],
     });
   });
-});
-
-test.describe("findFrame()", () => {
-  const square = (height: number, width: number, lat: number) =>
-    findFrame({
-      type: "MultiPolygon",
-      coordinates: [
-        [
-          [
-            [0, lat],
-            [0, lat + height],
-            [width, lat + height],
-            [0, lat],
-          ],
-        ],
-      ],
-    });
-
-  test("centers a tall city, with room around it", () => {
-    expect(square(0.8, 0.1, -0.4)).toEqual({
-      west: -0.61667,
-      south: -0.5,
-      east: 0.71667,
-      north: 0.5,
-    });
-  });
-
-  test("fits a wide city, far from the equator", () => {
-    const { west, south, east, north } = square(0.01, 0.8, 59.995);
-    expect(east - west).toBeCloseTo(1, 4);
-    // At 60° north, a degree of longitude is half as long as one of latitude.
-    expect(north - south).toBeCloseTo((1 / 2) * (3 / 4), 4);
-  });
-});
-
-test("isUpToDate() is false once the boundary reaches further", () => {
-  const boundary = (east: number): Shape => ({
-    type: "Polygon",
-    coordinates: [
-      [
-        [0, 0],
-        [0, 1],
-        [east, 1],
-        [0, 0],
-      ],
-    ],
-  });
-  const streets = createStreets([], findFrame(boundary(2)));
-  expect(isUpToDate(streets, boundary(2))).toBe(true);
-  expect(isUpToDate(streets, boundary(3))).toBe(false);
 });

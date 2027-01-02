@@ -7,7 +7,7 @@ import {
 import type { CityBoundaries } from "@prn-parking-lots/shared/src/js/model/types.ts";
 
 import { compareIds } from "../src/cityId";
-import { isUpToDate } from "../src/streets";
+import { isUpToDate } from "../src/streets/streetFiles";
 
 async function assertSortedGeojson(filePath: string): Promise<void> {
   const rawData = await fs.readFile(filePath, "utf8");

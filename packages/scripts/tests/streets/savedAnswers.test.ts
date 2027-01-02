@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 
-import { askOnce } from "../src/savedAnswers";
+import { askOnce } from "../../src/streets/savedAnswers";
 
 test.describe("askOnce()", () => {
   const fail = (): Promise<string[]> => Promise.reject(new Error("busy"));

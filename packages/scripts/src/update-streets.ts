@@ -1,13 +1,13 @@
 import { setTimeout as sleep } from "node:timers/promises";
 
 import { runScript } from "./runScript.ts";
-import { findOutdatedStreets, updateStreets } from "./streets.ts";
+import { findOutdatedCities, updateStreets } from "./streets/streetFiles.ts";
 
 /** Others share the server. */
 const PAUSE_BETWEEN_CITIES_MS = 5_000;
 
 async function main(): Promise<void> {
-  const outdated = await findOutdatedStreets();
+  const outdated = await findOutdatedCities();
   if (outdated.length === 0) {
     console.log("Every city has its streets, so there is nothing to get.");
     return;

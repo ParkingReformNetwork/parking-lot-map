@@ -8,7 +8,7 @@ import { readJson, writeJson } from "./json.ts";
 import { readNewShape } from "./newShape.ts";
 import { writeParkingLots } from "./parkingLots.ts";
 import { runScript } from "./runScript.ts";
-import { updateStreets } from "./streets.ts";
+import { updateStreets } from "./streets/streetFiles.ts";
 
 // Text in every field, even a number's, so that it can say what to fill in.
 type Placeholders<T> = Record<keyof T, string>;

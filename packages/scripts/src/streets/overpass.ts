@@ -7,7 +7,7 @@
  */
 import { setTimeout as sleep } from "node:timers/promises";
 
-import type { Area } from "./clip.ts";
+import type { Frame } from "./frame.ts";
 import { askOnce, findSharedFolder } from "./savedAnswers.ts";
 
 const SERVER = "https://overpass.private.coffee/api/interpreter";
@@ -41,7 +41,7 @@ type Answer =
   | { kind: "busy"; reason: string }
   | { kind: "error"; reason: string };
 
-export function readAnswer(status: number, body: string): Answer {
+export function parseAnswer(status: number, body: string): Answer {
   if ([429, 502, 503, 504].includes(status)) {
     return { kind: "busy", reason: `status ${status}` };
   }
@@ -56,11 +56,14 @@ export function readAnswer(status: number, body: string): Answer {
   return remark ? { kind: "busy", reason: remark } : { kind: "ok", elements };
 }
 
-function buildQuery({ west, south, east, north }: Area): string {
+function buildQuery(
+  { west, south, east, north }: Frame,
+  highways: readonly string[],
+): string {
   return `
     [out:json][timeout:60][bbox:${south},${west},${north},${east}];
     (
-      way[highway~"^((motorway|trunk|primary|secondary|tertiary)(_link)?|unclassified|residential|living_street|pedestrian)$"];
+      way[highway~"^(${highways.join("|")})$"];
       way[natural~"^(water|coastline)$"];
       relation[type=multipolygon][natural=water];
     );
@@ -75,33 +78,37 @@ async function request(query: string): Promise<Answer> {
       body: new URLSearchParams({ data: query }),
       signal: AbortSignal.timeout(90_000),
     });
-    return readAnswer(response.status, await response.text());
+    return parseAnswer(response.status, await response.text());
   } catch (err: unknown) {
     return { kind: "busy", reason: (err as Error).message };
   }
 }
 
-async function askUntilAnswered(query: string): Promise<OsmElement[]> {
-  for (const pause of [...PAUSES_BEFORE_RETRY_S, null]) {
-    const answer = await request(query);
-    if (answer.kind === "ok") return answer.elements;
-    if (answer.kind === "error" || pause === null) {
-      throw new Error(
-        `Overpass gave no streets: ${answer.reason}. Everything else is saved, so you only need to run 'pnpm -F scripts update-streets' later.`,
-      );
-    }
-    console.log(
-      `Overpass is busy (${answer.reason}). Trying again in ${pause} seconds.`,
+async function askUntilAnswered(
+  query: string,
+  [pause, ...laterPauses]: readonly number[] = PAUSES_BEFORE_RETRY_S,
+): Promise<OsmElement[]> {
+  const answer = await request(query);
+  if (answer.kind === "ok") return answer.elements;
+  if (answer.kind === "error" || pause === undefined) {
+    throw new Error(
+      `Overpass gave no streets: ${answer.reason}. Everything else is saved, so you only need to run 'pnpm -F scripts update-streets' later.`,
     );
-    await sleep(pause * 1000);
   }
-  throw new Error("Unreachable");
+  console.log(
+    `Overpass is busy (${answer.reason}). Trying again in ${pause} seconds.`,
+  );
+  await sleep(pause * 1000);
+  return askUntilAnswered(query, laterPauses);
 }
 
 const ANSWERS_FOLDER = "overpass-answers";
 
-export async function fetchStreetsAndWater(area: Area): Promise<OsmElement[]> {
-  const query = buildQuery(area);
+export async function fetchStreetsAndWater(
+  frame: Frame,
+  highways: readonly string[],
+): Promise<OsmElement[]> {
+  const query = buildQuery(frame, highways);
   return askOnce(findSharedFolder(ANSWERS_FOLDER), query, () =>
     askUntilAnswered(query),
   );
