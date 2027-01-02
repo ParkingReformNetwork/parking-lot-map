@@ -27,5 +27,7 @@
   img {
     background-color: colors.$white;
     width: 100%;
+    // With the size in the HTML, the logo has its height before it loads, which `freeArea.ts` needs.
+    height: auto;
   }
 }

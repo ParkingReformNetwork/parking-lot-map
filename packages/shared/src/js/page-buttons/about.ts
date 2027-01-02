@@ -1,6 +1,6 @@
 export default function initAbout(): void {
   const dialog = document.querySelector<HTMLDialogElement>("#about-popup");
-  const openButton = document.querySelector(".header-about-icon-container");
+  const openButton = document.querySelector(".about-button");
   const closeButton = document.querySelector(
     ".about-popup-close-icon-container",
   );

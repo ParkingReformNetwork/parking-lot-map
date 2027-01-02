@@ -1,0 +1,61 @@
+@use "theme/borders";
+@use "theme/breakpoints";
+@use "theme/colors";
+@use "theme/icons";
+@use "theme/mixins";
+@use "theme/spacing";
+@use "theme/zindex";
+@use "controls";
+
+.page-buttons {
+  position: absolute;
+  left: spacing.$map-controls-margin-x;
+  top: calc(
+    spacing.$map-controls-margin-top + controls.$group-height +
+      spacing.$map-controls-margin-x
+  );
+  z-index: zindex.$page-buttons;
+
+  display: flex;
+  flex-direction: column;
+
+  background-color: colors.$white;
+  @include mixins.panel;
+  // So that the highlight stays inside the round corners.
+  overflow: hidden;
+}
+
+.page-button {
+  @include mixins.icon-button-container;
+  box-sizing: content-box;
+  @include mixins.hover-highlight;
+
+  &:not(:first-child) {
+    border-top: borders.$component-inner-divider;
+  }
+
+  // The group would cut off an outline around the outside.
+  &:focus-visible {
+    outline-offset: -3px;
+  }
+
+  svg {
+    color: colors.$gray;
+    height: icons.$icon-size-sm;
+    width: icons.$icon-size-sm;
+  }
+}
+
+.full-screen-link {
+  // We don't show the link on small screens because it takes up
+  // too much screen real estate, and it's not very useful to see
+  // the map in full-screen vs iframe if you're on such a small screen.
+  //
+  // fullScreen.ts shows the link only in an iframe.
+  display: none;
+  @include breakpoints.gte-xs {
+    &:not([hidden]) {
+      display: inline-flex;
+    }
+  }
+}

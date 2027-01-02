@@ -5,12 +5,18 @@
 @use "theme/spacing";
 @use "theme/typography";
 @use "theme/zindex";
-@use "header";
 
 $label-font-size: typography.$font-size-md;
-$zoom-controls-top-offset: calc(
-  58px + spacing.$map-controls-margin-top - header.$header-height
+
+// The zoom buttons and the layers are one group. `_page-buttons.scss` puts the other one under it.
+$group-height: calc(
+  (spacing.$min-touch-target * 3) + (borders.$border-thickness * 3)
 );
+
+// Above the score card, which the open layers menu reaches on a narrow screen.
+.leaflet-top.leaflet-left {
+  z-index: zindex.$layers-control;
+}
 
 .leaflet-left .leaflet-control {
   margin-left: spacing.$map-controls-margin-x;
@@ -21,8 +27,11 @@ $zoom-controls-top-offset: calc(
   @include mixins.panel;
 }
 
-.leaflet-control-zoom.leaflet-bar {
-  top: $zoom-controls-top-offset;
+.leaflet-control-zoom.leaflet-bar.leaflet-control {
+  margin-top: spacing.$map-controls-margin-top;
+  border-bottom: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
 
   a {
     width: spacing.$min-touch-target;
@@ -45,6 +54,11 @@ $zoom-controls-top-offset: calc(
       text-decoration: none;
     }
 
+    // The layers would cover an outline around the outside.
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+
     &:first-child {
       border-bottom: borders.$component-inner-divider;
       border-top-left-radius: borders.$inner-border-radius;
@@ -52,14 +66,34 @@ $zoom-controls-top-offset: calc(
     }
 
     &:last-child {
-      border-bottom-left-radius: borders.$inner-border-radius;
-      border-bottom-right-radius: borders.$inner-border-radius;
+      border-radius: 0;
     }
+  }
+}
+
+.leaflet-control-layers.leaflet-control {
+  margin-top: 0;
+  border-top: borders.$component-inner-divider;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  // Otherwise, the shadow of the zoom buttons darkens the line between them.
+  background-clip: border-box;
+  // Keeps its shadow off the zoom buttons.
+  clip-path: inset(0 -8px -8px);
+
+  // The open menu is wider than the zoom buttons.
+  &.leaflet-control-layers-expanded {
+    border-top: borders.$component-border;
+    border-top-right-radius: borders.$border-radius;
   }
 }
 
 .leaflet-control-layers .leaflet-control-layers-toggle {
   background-image: none;
+
+  &:focus-visible {
+    outline-offset: -3px;
+  }
 
   &::before {
     content: "";
@@ -74,22 +108,6 @@ $zoom-controls-top-offset: calc(
       background-color: LinkText;
     }
   }
-}
-
-#map > div.leaflet-control-container > div.leaflet-top.leaflet-right {
-  $zoom-controls-height: calc(
-    (spacing.$min-touch-target * 2) + borders.$border-thickness
-  );
-  top: calc(
-    $zoom-controls-top-offset + $zoom-controls-height + spacing.$element-gap
-  );
-  margin-left: spacing.$map-controls-margin-x;
-  right: auto;
-}
-
-.leaflet-top.leaflet-right,
-.leaflet-control.leaflet-control-layers {
-  z-index: zindex.$layers-control;
 }
 
 .leaflet-control-layers-selector {
@@ -107,7 +125,6 @@ $zoom-controls-top-offset: calc(
   // So that the highlight stays inside the menu's round corners.
   &:first-child {
     border-bottom: borders.$component-inner-divider;
-    border-top-left-radius: borders.$inner-border-radius;
     border-top-right-radius: borders.$inner-border-radius;
   }
 
