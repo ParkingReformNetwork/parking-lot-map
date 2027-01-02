@@ -41,6 +41,19 @@ function addLayersControl(map: LeafletMap): void {
 }
 
 /**
+ * Give the footer its full height before the map has a position, since that decides where the map first goes.
+ *
+ * Leaflet adds a layer's attribution only once the map has a position. It counts how often each one was added, and shows
+ * it once.
+ */
+function showAttributionEarly(map: LeafletMap, layer: TileLayer): void {
+  const attribution = layer.getAttribution();
+  if (!attribution) return;
+  map.attributionControl?.addAttribution(attribution);
+  map.whenReady(() => map.attributionControl?.removeAttribution(attribution));
+}
+
+/**
  * Create the initial map object.
  *
  * This sets up Google Maps vs. High contrast, attribution, and zoom.
@@ -48,10 +61,15 @@ function addLayersControl(map: LeafletMap): void {
 export function createMap(): LeafletMap {
   const map = new LeafletMap("map", {
     layers: [BASE_LAYERS["High contrast"]],
+    // With whole levels, a city that doesn't quite fit would be drawn at half its size. The zoom buttons still move a
+    // whole level.
+    zoomSnap: 0.25,
   });
   map.attributionControl?.setPrefix(
     '<a href="https://parkingreform.org/support/">Parking Reform Network</a>',
   );
+
+  showAttributionEarly(map, BASE_LAYERS["High contrast"]);
 
   addLayersControl(map);
   return map;

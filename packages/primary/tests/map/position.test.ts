@@ -29,6 +29,88 @@ function readView(page: Page): Promise<string> {
   });
 }
 
+/** Where the city's boundary is on the page, and what is around it. */
+function readEdges(page: Page, cityId: string) {
+  return page.evaluate((cityId) => {
+    const measure = (selector: string) =>
+      document.querySelector(selector)!.getBoundingClientRect();
+    return {
+      city: measure(`#${cityId}`),
+      map: measure("#map"),
+      card: measure(".scorecard-container"),
+      footer: measure(".leaflet-control-attribution"),
+    };
+  }, cityId);
+}
+
+test.describe("the whole city shows", () => {
+  test.describe("on a wide screen", () => {
+    test.use({ viewport: { width: 1200, height: 675 } });
+
+    test("beside the score card", async ({ page }) => {
+      await openMap(page);
+
+      const { city, map, card, footer } = await readEdges(page, "atlanta-ga");
+      expect(city.left).toBeGreaterThan(map.left);
+      expect(city.right).toBeLessThan(card.left);
+      expect(city.top).toBeGreaterThan(map.top);
+      expect(city.bottom).toBeLessThan(footer.top);
+    });
+  });
+
+  test.describe("on a phone", () => {
+    // Here, the footer wraps to a second line.
+    test.use({ viewport: { width: 335, height: 600 } });
+
+    test("below the score card", async ({ page }) => {
+      await openMap(page, "#city=newark-nj");
+
+      const { city, map, card, footer } = await readEdges(page, "newark-nj");
+      expect(city.left).toBeGreaterThan(map.left);
+      expect(city.right).toBeLessThan(map.right);
+      expect(city.top).toBeGreaterThan(card.bottom);
+      expect(city.bottom).toBeLessThan(footer.top);
+    });
+
+    test("just as large when the details are open", async ({ page }) => {
+      await openMap(page, "#city=newark-nj");
+      const firstView = await readView(page);
+
+      await page.click(".scorecard-accordion-toggle");
+      await zoomOut(page, 3);
+      await page.locator("#newark-nj").click({ force: true });
+
+      await expect.poll(() => readView(page)).toEqual(firstView);
+    });
+  });
+});
+
+test("the zoom buttons keep the city on the screen", async ({ page }) => {
+  await openMap(page);
+  const cityCenter = await page.evaluate(() => {
+    const { map } = window.mapTestHandles!;
+    // Without the animation, each click has ended before the next.
+    map.options.zoomAnimationThreshold = 0;
+    const city = document.querySelector("#atlanta-ga")!.getBoundingClientRect();
+    const { left, top } = map.getContainer().getBoundingClientRect();
+    return map.containerPointToLatLng([
+      city.left + city.width / 2 - left,
+      city.top + city.height / 2 - top,
+    ]);
+  });
+
+  const zoomInButton = page.getByRole("button", { name: "Zoom in" });
+  await zoomInButton.click();
+  await zoomInButton.click();
+  await zoomInButton.click();
+
+  const isOnScreen = await page.evaluate(
+    (center) => window.mapTestHandles!.map.getBounds().contains(center),
+    cityCenter,
+  );
+  expect(isOnScreen).toBe(true);
+});
+
 test("moving the map chooses the city closest to its center", async ({
   page,
 }) => {

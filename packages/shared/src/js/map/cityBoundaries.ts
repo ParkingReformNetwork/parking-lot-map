@@ -7,6 +7,7 @@ import type {
   CityId,
 } from "../model/types";
 import type { ViewStateManager } from "../state/ViewState";
+import { findCityView } from "./freeArea";
 import { STYLES } from "./styles";
 
 /** Any further out, a click on a boundary is ignored. */
@@ -50,7 +51,7 @@ export function setCityOnBoundaryClick(
       if (zoom < MIN_ZOOM_TO_CLICK_BOUNDARY) return;
 
       const isChosen = viewState.getValue().cityId === cityId;
-      if (isChosen && zoom >= map.getBoundsZoom(boundary.getBounds())) return;
+      if (isChosen && zoom >= findCityView(map, boundary).zoom) return;
 
       viewState.setValue({ cityId, shouldSnapMap: true });
     });
