@@ -8,6 +8,7 @@ import { readJson, writeJson } from "./json.ts";
 import { readNewShape } from "./newShape.ts";
 import { writeParkingLots } from "./parkingLots.ts";
 import { runScript } from "./runScript.ts";
+import { updateStreets } from "./streets/streetFiles.ts";
 
 // Text in every field, even a number's, so that it can say what to fill in.
 type Placeholders<T> = Record<keyof T, string>;
@@ -82,6 +83,13 @@ async function main(): Promise<void> {
       `Then, run 'pnpm fmt'. Then, start the server with 'pnpm -F ${pkg} start' to see if ` +
       "the site is what you expect.",
   );
+
+  // Last, since it can take minutes, and can fail.
+  if (pkg === "primary") {
+    console.log("Saving the streets around the city, for its link preview...");
+    await updateStreets(cityId, boundary);
+    console.log("Streets saved!");
+  }
 }
 
 runScript(main);

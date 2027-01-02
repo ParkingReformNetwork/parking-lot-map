@@ -4,8 +4,10 @@ import {
   NICKNAMES,
   STATE_NAMES,
 } from "@prn-parking-lots/primary/src/js/searchTerms.ts";
+import type { CityBoundaries } from "@prn-parking-lots/shared/src/js/model/types.ts";
 
 import { compareIds } from "../src/cityId";
+import { isUpToDate } from "../src/streets/streetFiles";
 
 async function assertSortedGeojson(filePath: string): Promise<void> {
   const rawData = await fs.readFile(filePath, "utf8");
@@ -57,6 +59,32 @@ async function assertKeysAgree(dataDir: string): Promise<void> {
 test("city-stats.json, city-boundaries.geojson, and parking-lots/ agree on city IDs", async () => {
   await assertKeysAgree("../ct/data");
   await assertKeysAgree("../primary/data");
+});
+
+test("every primary city has the streets around its boundary", async () => {
+  const { features }: CityBoundaries = JSON.parse(
+    await fs.readFile("../primary/data/city-boundaries.geojson", "utf8"),
+  );
+  const fileNames = features.map(
+    ({ properties }) => `${properties.id}.geojson`,
+  );
+  const folder = "../primary/data/streets";
+  expect((await fs.readdir(folder)).sort()).toEqual(fileNames.sort());
+
+  const isCurrent = await Promise.all(
+    features.map(async ({ properties, geometry }) =>
+      isUpToDate(
+        JSON.parse(
+          await fs.readFile(`${folder}/${properties.id}.geojson`, "utf8"),
+        ),
+        geometry,
+      ),
+    ),
+  );
+  const outdated = features
+    .filter((_, i) => !isCurrent[i])
+    .map(({ properties }) => properties.id);
+  expect(outdated, "Run `pnpm -F scripts update-streets`").toEqual([]);
 });
 
 async function readPrimaryStats(): Promise<Record<string, { name: string }>> {
