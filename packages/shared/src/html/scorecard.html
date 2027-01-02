@@ -1,8 +1,13 @@
 <section class="scorecard-container" aria-label="parking summary" hidden>
   <div aria-live="polite" aria-atomic="true">
-    <!-- biome-ignore lint/a11y/useHeadingContent: `subscribeScorecard` fills it in before it shows the card. -->
-    <h1 class="scorecard-title"></h1>
-    <p class="scorecard-percentage"></p>
+    <h1 class="scorecard-title">
+      <span class="sr-only">Parking lots in</span>
+      <span class="scorecard-name"></span>
+    </h1>
+    <p class="scorecard-headline">
+      <span class="scorecard-percentage"></span>
+      <span class="scorecard-percentage-description"></span>
+    </p>
   </div>
   <div class="community-contribution-warning" hidden>
     <svg aria-hidden="true" width="1em" height="1em">
@@ -13,7 +18,7 @@
   <div class="scorecard-lots-error" role="alert"></div>
   <details class="scorecard-accordion">
     <summary class="scorecard-accordion-toggle">
-      <span class="scorecard-accordion-title">Additional details</span>
+      <span class="scorecard-accordion-title">Details</span>
       <span class="scorecard-accordion-icon-container">
         <svg class="chevron-down-icon" aria-hidden="true">
           <use href="#icon-chevron-down"></use>

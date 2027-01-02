@@ -9,7 +9,8 @@ test("formatHeader", () => {
     boundaryDescription: "downtown",
   });
   expect(result).toEqual({
-    title: "Parking lots in My City",
-    percentageLine: "25% of the downtown is off-street parking",
+    name: "My City",
+    percentage: "25%",
+    percentageDescription: "of the downtown is parking, excluding streets",
   });
 });

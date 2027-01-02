@@ -43,22 +43,37 @@
   margin-bottom: spacing.$element-gap;
   margin-left: spacing.$container-edge-spacing;
   margin-right: spacing.$container-edge-spacing;
-  line-height: typography.$line-height-tight;
+  line-height: typography.$line-height-snug;
 
-  color: colors.$teal-dark;
   font-weight: typography.$font-weight-bold;
-  font-size: typography.$font-size-lg;
+  font-size: typography.$font-size-md;
+}
 
-  @include breakpoints.gte-sm {
-    font-size: typography.$font-size-xl;
-  }
+.scorecard-headline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.scorecard-percentage-description {
+  font-size: typography.$font-size-sm;
+}
+
+.scorecard-percentage {
+  flex: none;
+  line-height: 1;
+  letter-spacing: -0.03em;
+
+  color: colors.$parking-red;
+  font-weight: typography.$font-weight-bold;
+  font-size: typography.$font-size-3xl;
 }
 
 summary.scorecard-accordion-toggle {
   height: spacing.$min-touch-target;
   width: 100%;
   padding: 0;
-  margin-top: spacing.$element-gap;
+  margin-top: spacing.$container-edge-spacing;
 
   font-size: typography.$font-size-base;
   cursor: pointer;
@@ -134,7 +149,7 @@ details[open] > summary.scorecard-accordion-toggle {
 }
 
 .scorecard-lots-error:not(:empty) {
-  margin-top: spacing.$element-gap;
+  margin-top: spacing.$container-edge-spacing;
   padding-top: spacing.$element-gap;
   border-top: borders.$component-inner-divider;
 

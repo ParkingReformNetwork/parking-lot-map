@@ -1,11 +1,11 @@
 import type { Browser, Page } from "@playwright/test";
 
-const SCORECARD_TITLE = ".scorecard-title";
+const SCORECARD_NAME = ".scorecard-name";
 const CHOICE_ITEM = ".choices__item--choice";
 
-const INITIAL_CITY_TITLE = "Parking lots in Atlanta, GA";
+const INITIAL_CITY_NAME = "Atlanta, GA";
 const TARGET_CITY_ID = "corpus-christi-tx";
-const TARGET_CITY_TITLE = "Parking lots in Corpus Christi, TX";
+const TARGET_CITY_NAME = "Corpus Christi, TX";
 
 /** Milliseconds from the start of the navigation, on the browser's own clock. */
 interface InitialLoadMarks {
@@ -43,8 +43,8 @@ const INITIAL_LOAD_INSTRUMENTATION = `
   window.__bench = { scorecardReady: null, painted: null };
   (function () {
     function poll() {
-      var el = document.querySelector("${SCORECARD_TITLE}");
-      if (el && (el.textContent || "").trim() === "${INITIAL_CITY_TITLE}") {
+      var el = document.querySelector("${SCORECARD_NAME}");
+      if (el && (el.textContent || "").trim() === "${INITIAL_CITY_NAME}") {
         window.__bench.scorecardReady = performance.now();
         var ch = new MessageChannel();
         ch.port1.onmessage = function () {
@@ -103,9 +103,9 @@ async function measureInitialLoad(
 
 /** Chooses a city in the city picker. Timed in the page, to leave out Playwright's round trips. */
 async function measureCityChange(page: Page): Promise<CityChange> {
-  const { title, ...cityChange } = await page.evaluate(
-    ({ itemSelector, titleSelector }) =>
-      new Promise<CityChange & { title: string }>((resolve, reject) => {
+  const { name, ...cityChange } = await page.evaluate(
+    ({ itemSelector, nameSelector }) =>
+      new Promise<CityChange & { name: string }>((resolve, reject) => {
         const item = document.querySelector<HTMLElement>(itemSelector);
         if (!item) {
           reject(new Error(`Not in the city picker: ${itemSelector}`));
@@ -125,8 +125,8 @@ async function measureCityChange(page: Page): Promise<CityChange> {
             resolve({
               jsMs,
               paintedMs: performance.now() - start,
-              title: (
-                document.querySelector(titleSelector)?.textContent ?? ""
+              name: (
+                document.querySelector(nameSelector)?.textContent ?? ""
               ).trim(),
             });
           };
@@ -135,13 +135,13 @@ async function measureCityChange(page: Page): Promise<CityChange> {
       }),
     {
       itemSelector: `${CHOICE_ITEM}[data-value="${TARGET_CITY_ID}"]`,
-      titleSelector: SCORECARD_TITLE,
+      nameSelector: SCORECARD_NAME,
     },
   );
 
-  if (title !== TARGET_CITY_TITLE) {
+  if (name !== TARGET_CITY_NAME) {
     throw new Error(
-      `City change did not update the scorecard: expected "${TARGET_CITY_TITLE}", got "${title}"`,
+      `City change did not update the scorecard: expected "${TARGET_CITY_NAME}", got "${name}"`,
     );
   }
   return cityChange;
