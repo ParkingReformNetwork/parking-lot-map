@@ -16,6 +16,7 @@ import {
   loadLotsByMapPosition,
   setCityByMapPosition,
   subscribeSnapToCity,
+  zoomAroundFocus,
 } from "./map/position";
 
 import { extractCityIdFromUrl } from "./model/cityUrl";
@@ -62,11 +63,13 @@ export default async function bootstrapApp<T extends BaseCityStats>(
   initShareButton(viewState);
   initFullScreenLink(viewState);
   syncAddressWithCity(viewState, cityIds);
+  // After the score card, whose height depends on the city, and which the map keeps clear of.
   subscribeSnapToCity(viewState, map, cities);
   parkingLotLoader.subscribe(viewState);
 
   setCityOnBoundaryClick(viewState, map, cities);
   setCityByMapPosition(viewState, map, cities);
+  zoomAroundFocus(viewState, map, cities);
   loadLotsByMapPosition(map, cities, parkingLotLoader);
 
   viewState.initialize();

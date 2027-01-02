@@ -1,7 +1,8 @@
-import type { LatLng, LeafletMap, Polygon } from "leaflet";
+import type { LatLng, LeafletMap, Point, Polygon } from "leaflet";
 import { getCity } from "../model/cityId";
 import type { BaseCityStats, City, CityId } from "../model/types";
 import type { ViewStateManager } from "../state/ViewState";
+import { findCityView, findFocus } from "./freeArea";
 import type ParkingLotLoader from "./ParkingLotLoader";
 
 /**
@@ -10,18 +11,13 @@ import type ParkingLotLoader from "./ParkingLotLoader";
  */
 const MIN_ZOOM_TO_LOAD_LOTS = 9;
 
-/**
- * Centers view to city, but translated down to account for the top UI elements.
- */
 function snapToCity(map: LeafletMap, boundary: Polygon): void {
-  const bounds = boundary.getBounds();
-  const zoom = map.getBoundsZoom(bounds);
-  const translateYPx = -40;
-  const translatedCenterPoint = map
-    .project(bounds.getCenter(), zoom)
-    .add([0, translateYPx]);
+  const { top, right, bottom, left } = findCityView(map, boundary).padding;
   // Move only once, since Leaflet may animate it, and the map's position can't be relied on until that ends.
-  map.setView(map.unproject(translatedCenterPoint, zoom), zoom);
+  map.fitBounds(boundary.getBounds(), {
+    paddingTopLeft: [left, top],
+    paddingBottomRight: [right, bottom],
+  });
 }
 
 export function subscribeSnapToCity(
@@ -61,7 +57,20 @@ export function findCentralCity(
   return closest?.cityId ?? null;
 }
 
-/** Change the city to whatever is in the center of the map. */
+function findChosenCityFocus(
+  viewState: ViewStateManager,
+  map: LeafletMap,
+  cities: ReadonlyMap<CityId, City<BaseCityStats>>,
+): Point {
+  const { cityId } = viewState.getValue();
+  return findFocus(map, getCity(cities, cityId).boundary);
+}
+
+/**
+ * Change the city to whatever is in the middle of the free area.
+ *
+ * *Rejected: the middle of the map, because a neighbor can be closer to it than the city that was just chosen.*
+ */
 export function setCityByMapPosition(
   viewState: ViewStateManager,
   map: LeafletMap,
@@ -69,11 +78,30 @@ export function setCityByMapPosition(
 ): void {
   map.on("moveend", () => {
     const cityId = findCentralCity(
-      map.getBounds().getCenter(),
+      map.containerPointToLatLng(findChosenCityFocus(viewState, map, cities)),
       findCitiesInView(map, cities),
     );
     if (cityId) viewState.setValue({ cityId, shouldSnapMap: false });
   });
+}
+
+/**
+ * Make the zoom buttons and the keyboard zoom around the middle of the free area.
+ *
+ * Leaflet zooms around the middle of the map, which would push the chosen city off the screen after a few clicks. Both
+ * call `setZoom()`, and Leaflet has no option for where it zooms.
+ */
+export function zoomAroundFocus(
+  viewState: ViewStateManager,
+  map: LeafletMap,
+  cities: ReadonlyMap<CityId, City<BaseCityStats>>,
+): void {
+  map.setZoom = (zoom, options) =>
+    map.setZoomAround(
+      findChosenCityFocus(viewState, map, cities),
+      zoom,
+      options,
+    );
 }
 
 /**
