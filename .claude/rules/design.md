@@ -85,5 +85,5 @@ small things yourself, such as spacing, sizes and an icon's weight, and show the
   look at the whole page again, since parts that each look good can be too much together.
 - **Link the artifact in the plan**, and say which version in it to build.
 - **A prototype doesn't prove the design.** In the app, check it over the real map, which the committed screenshots leave
-  out. One background that looked good in a prototype lost the small streets there. Stadia Maps limits how many tiles we
-  load in development, so don't reload it more than you need to.
+  out and your server loads only with `?tiles` (see `AGENTS.md`). One background that looked good in a prototype lost
+  the small streets there.
