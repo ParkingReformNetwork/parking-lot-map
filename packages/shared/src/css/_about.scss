@@ -24,7 +24,7 @@ $popup-margin-y: 16px;
   font-size: typography.$font-size-base;
   padding: 0;
 
-  @include mixins.panel-border;
+  @include mixins.panel;
 
   overflow: hidden;
   overflow-wrap: break-word;
@@ -34,7 +34,7 @@ $popup-margin-y: 16px;
   }
 
   details {
-    border-bottom: borders.$border-thickness solid colors.$gray-light;
+    border-bottom: borders.$component-inner-divider;
   }
 }
 

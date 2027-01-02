@@ -66,3 +66,11 @@ div.choices__item.choices__item--choice.choices__item--selectable {
   word-break: normal;
   overflow-wrap: anywhere;
 }
+
+// Choices.js gives an open list a border color of its own, hence `.choices`.
+.choices .choices__list--dropdown {
+  border: borders.$component-border;
+  border-bottom-left-radius: borders.$border-radius;
+  border-bottom-right-radius: borders.$border-radius;
+  box-shadow: borders.$component-shadow;
+}
