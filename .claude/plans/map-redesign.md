@@ -93,10 +93,9 @@ What gets in the way today:
 
 ## PR 5 (done): Make the percentage the score card's headline
 
-- The card reads “Atlanta, GA”, then a large “26%” beside “of the central city is parking lots and garages”.
-- The percentage is a share of 75% of the land, so the lots cover 19.6% of what the boundary of Atlanta holds. The FAQ explains that.
-  *Rejected: “not counting streets” in the card, because it looks bad on its own line, and inside the sentence it takes six lines on a
-  phone.*
+- The card reads “Atlanta, GA”, then a large “26%” beside “of the central city is parking, excluding streets”.
+- The percentage is a share of 75% of the land, so the lots cover 19.6% of what the boundary of Atlanta holds. Hence “excluding
+  streets”. *Rejected: “parking lots and garages”, which leaves no room to say so on a phone, and a line of its own, which looks bad.*
 - The `<h1>` keeps “Parking lots in” for screen readers, and `.scorecard-name` holds the name alone, which the benchmark waits for.
 
 ## PR 6: Lay the score card's details out in rows

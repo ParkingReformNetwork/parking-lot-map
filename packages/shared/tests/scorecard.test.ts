@@ -11,6 +11,6 @@ test("formatHeader", () => {
   expect(result).toEqual({
     name: "My City",
     percentage: "25%",
-    percentageDescription: "of the downtown is parking lots and garages",
+    percentageDescription: "of the downtown is parking, excluding streets",
   });
 });

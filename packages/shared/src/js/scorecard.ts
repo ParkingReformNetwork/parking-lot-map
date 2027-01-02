@@ -26,7 +26,7 @@ export function formatHeader(args: {
   return {
     name: args.name,
     percentage: `${args.percentage}%`,
-    percentageDescription: `of the ${args.boundaryDescription} is parking lots and garages`,
+    percentageDescription: `of the ${args.boundaryDescription} is parking, excluding streets`,
   };
 }
 
