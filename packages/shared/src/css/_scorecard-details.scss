@@ -24,7 +24,7 @@
   gap: 5px;
   height: 52px;
   margin-top: 12px;
-  border-bottom: borders.$component-inner-divider;
+  border-bottom: borders.$border-thickness solid colors.$black-translucent;
 }
 
 .scorecard-bar {

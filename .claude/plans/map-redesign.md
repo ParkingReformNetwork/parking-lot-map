@@ -63,7 +63,8 @@ PR #434 was closed without merging, but its branch `header-into-scorecard` has w
 - **The city's name is the largest text after the number, and its state is spelled out**, smaller and in gray: “**Atlanta,** Georgia”.
   Many visitors aren't from the US. When the state doesn't fit next to the city, it goes on its own line, without the comma.
   “Washington, DC” stays as it is. *Rejected: all of it in one size, because that wraps 30 names.*
-- **Panels look soft**: light lines inside, a light border, rounder corners and a small shadow. The darker lines made boxes in boxes.
+- **Panels look soft**: light lines inside, a light border, rounder corners and a small shadow, all from `css/theme/`. The darker
+  lines made boxes in boxes.
 - **Only the open details compare a city with others.** The goal is always less parking, and the closed card is what people post, so it
   must never suggest that a city is doing fine. *Rejected: “More parking than similar cities” under the percentage, because half of the
   cities would say “Less”.*
@@ -90,13 +91,7 @@ PR #434 was closed without merging, but its branch `header-into-scorecard` has w
   diverging.*
 - **Each PR moves and renames the code that it changes**, so nothing is left named after the header.
 
-## PR 1: Soften the panels
-
-- Change the values in `css/theme/_borders.scss`, which the card, the map's controls and the About popup already use: an 8px radius, a
-  border at 22% black, and lines inside at 12%. Add a shadow of `0 1px 4px` at 14%. The picker's list gets the same look.
-- The plus, the minus and the layers icon get the gray and the line weight of the others.
-
-## PR 2: Move the buttons onto the map
+## PR 1: Move the buttons onto the map
 
 - About, the link button and full screen leave the header for a second group in the left column. Zoom and layers become one group. Until
   the next PR, the header holds only the picker.
@@ -108,7 +103,7 @@ PR #434 was closed without merging, but its branch `header-into-scorecard` has w
 - Tests: `freeArea.test.ts` gets the areas below the card. The browser tests of About, the link and full screen only change how they
   find the button.
 
-## PR 3: Change the city from the score card
+## PR 2: Change the city from the score card
 
 - The header goes, with `header.html`, `_header.scss` and the heights worked out from it. The `city-picker/` folder and its test move
   out of `header/`.
@@ -126,7 +121,7 @@ PR #434 was closed without merging, but its branch `header-into-scorecard` has w
 - The benchmark waits for the name in `.scorecard-name`.
 - By hand, on an iPhone: the list opens, the keyboard doesn't zoom the page, and the card isn't under the notch in landscape.
 
-## PR 4: Write a new headline, and spell out the states
+## PR 3: Write a new headline, and spell out the states
 
 - The sizes, in a 300px card: the city 24px, the state 16px, the number 40px, “of land is parking” 20px, and the caption 14px. Below
   290px: 22, 14, 34, 18 and 13px. New York's “0.4%” is the widest number, so it is 32px. Keep the decimal as large as the rest, or it
@@ -138,7 +133,7 @@ PR #434 was closed without merging, but its branch `header-into-scorecard` has w
 - The list of cities uses the full names too. The line about community data at the top of the card goes.
 - Tests: the unit that splits a name into a city and its state, with DC, Puerto Rico and a Connecticut district.
 
-## PR 5: Save the land areas
+## PR 4: Save the land areas
 
 - The panel needs three areas for each city: parking, all land excluding streets, and all land. **Measure them from our own GeoJSON.**
   In a trial, we compared 100 cities with our spreadsheet: all land was within 3% for each of them, and parking for 99. *Rejected:
@@ -148,7 +143,7 @@ PR #434 was closed without merging, but its branch `header-into-scorecard` has w
 - Tests: the unit that measures a shape, with a hole and with several parts. In `dataFolder.test.ts`, the areas agree with the GeoJSON,
   and the percentage is within 1.5 points of them. Today the largest gap is 1.1, for Arcata.
 
-## PR 6: Put all the numbers in a panel
+## PR 5: Put all the numbers in a panel
 
 - The details keep the comparison, the parking reforms and the community note. “All the numbers” opens the panel over the card, and
   closing it goes back to the details.
@@ -162,9 +157,9 @@ PR #434 was closed without merging, but its branch `header-into-scorecard` has w
 
 ## For a maintainer
 
-- **Before PR 3 reaches production**, the page on parkingreform.org has to change. It says “Click the drop-down in the upper-left
+- **Before PR 2 reaches production**, the page on parkingreform.org has to change. It says “Click the drop-down in the upper-left
   corner”.
-- **Before PR 6**, please check two rows of our data. Riverside has Henderson's population (317,610), and Virginia Beach has the
+- **Before PR 5**, please check two rows of our data. Riverside has Henderson's population (317,610), and Virginia Beach has the
   urbanized area of Las Vegas (2,196,623), where Norfolk, next to it, has 1,451,578. Neither city has a score, so no score is wrong.
 
 ## Verification
