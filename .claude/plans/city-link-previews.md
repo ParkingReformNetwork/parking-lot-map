@@ -34,35 +34,65 @@ https://claude.ai/artifact/98ezAfZFCdrMsByhb91g1e (private to Eric).
 - **Each city gets a page at `/parking-lot-map/newark-nj/`**, and `ct` the same. It is the app's built `index.html` with its own title,
   description, image and address. *Rejected: a small page that redirects to `#city=`, because the address bar will show the city's page,
   so a reload has to open the map there.*
+- **A Vite plugin copies the built page for each city.** In a trial, that took about 15 lines and a second more for each build, and a
+  visitor downloads nothing extra. *Rejected: Eleventy, which the Parking Reform Map uses for about 6,400 pages of content. Ours are the
+  app itself with a few different tags, and it would add 125 packages and a second tool to the build. Reconsider it if these pages get
+  content of their own, such as a score card that search engines can read.*
+- **The app reads the city from the address**, which the page's own HTML doesn't repeat. The `#` wins when there are both.
+- **Sharing comes last**, because social sites keep a preview for a while, so a link shared before its picture exists could go on showing
+  the old one.
 - **The address bar shows the city's page too**, since people copy that, and not only the link button's.
 - **Old links keep working**, since they are in articles and embeds.
 
-## PR 1: Build a page for each city, with its picture
+## PR 1: Build a page for each city
+
+- This is a prefactor: every page is the same as the start page, with its title and tags, but opens its own city. Nothing links to them
+  yet.
+- The plugin in `viteConfig.ts` writes `<city>/index.html` from the built page, before `precompress()` so that they are compressed too.
+  Links to `./assets/` become `../assets/`. *Rejected: a Vite entry for each page, because each then gets a script of its own, which
+  doubles the number of scripts.*
+- `extractCityIdFromUrl()` also reads the last part of the path. `initViewState()` already ignores what isn't a city, such as
+  `parking-lot-map`.
+- The development server needs no change, since it answers any address with the start page. So an unknown city opens the default one
+  there, and is a 404 in production.
+- Until PR 4, choosing Tucson on Newark's page gives `/newark-nj/#city=tucson-az`, which opens Tucson.
+- Tests: the unit tests get the path, and the `#` that wins over it. In `address.test.ts`, a city's address opens that city, and its
+  parking lots load.
+- On staging, open a city's page with and without the last slash. The server must answer it, rather than pass it on to WordPress.
+
+## PR 2: Give each page its own words
+
+- The plugin fills in the title, the description and the address of each city, and of the start page. `page-tags.html` stays the one
+  place with the tags.
+- `og:url` must be the city's own address. Some sites read the tags of the page it names instead of the page that was posted.
+- The development server keeps the start page's tags.
+- Tests: the unit that writes a city's words, for each app. In `test-dist` only, a city's page has its own title and address.
+
+## PR 3: Give each page its own picture
 
 - A script draws a 1200×630 JPEG for each city of an app, in our font and with the logo. With streets, it writes “© OpenStreetMap” in the
   corner, as the license asks. The colors are those of the map.
-- A Vite plugin in `viteConfig.ts` writes `<city>/index.html` for each city from the built page. Links to `./assets/` become `../assets/`.
-- `og:url` must be the city's own address. Some sites read the tags of the page it names instead of the page that was posted.
-- `extractCityIdFromUrl()` also reads the city from the path. The `#` wins when there are both.
-- The start page gets a new picture too, without words over the map.
+- The start page gets a new picture too, without words over the map. The tags for the picture's size change with it.
 - The staging deploy draws the pictures after the build and before it copies the files. The production deploy copies from staging, and
   needs no change. This is a change to a workflow, which is part of this task.
-- Nothing links to the pages yet, so look through the pictures on staging before PR 2. Look for the smallest and the largest percentage,
-  0.4% and 49%, the longest names of both apps, and the district with two parts.
-- Tests: a city's address opens that city, in the development server too. In `test-dist` only, its page names its own picture.
+- Look through the pictures on staging before PR 4. Look for the smallest and the largest percentage, 0.4% and 49%, the longest names of
+  both apps, and the district with two parts.
+- Tests: in `test-dist` only, a city's page names its own picture.
 
-## PR 2: Share the city's page
+## PR 4: Share the city's page
 
 - `determineShareUrl()` returns the city's page, whether the map was opened at its start page, at another city, or from an old link. The link
-  button, the full-screen link, the address bar and “Reload the map” all use it already.
+  button, the full-screen link, the address bar and “Reload the map” all use it already. Only the list of cities tells a city's page from
+  the start page, whose last part differs on staging and in production.
 - The start page keeps its plain address until the visitor changes the city, as today. An old link becomes the new address as it opens, so
   that copying it gives the preview.
 - The FAQ's example for embeds uses the new address.
+- **Open:** panning changes the city, and so the path. Check whether Google Analytics then counts a page view for each city passed.
 - Tests: the unit tests get the new address, and the old one stays covered. In `address.test.ts`, choosing a city and reloading keeps it,
-  now at its own address, and its parking lots load.
+  now at its own address.
 
 ## Verification
 
 - `pnpm lint && pnpm check && pnpm test`, then `test-dist` on a build of each app.
-- On staging, open a city's page, change the city, and reload. The server must answer each address, rather than pass it on to WordPress.
-- After the production deploy, post a city's link in Slack, and try it in Facebook's Sharing Debugger.
+- On staging, open a city's page, change the city, and reload.
+- After PR 4's production deploy, post a city's link in Slack, and try it in Facebook's Sharing Debugger.
