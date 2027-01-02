@@ -62,6 +62,12 @@ export async function setZoom(page: Page, zoom: number): Promise<void> {
   );
 }
 
+/** Zoom the map in by `levels`, resolving once the map has actually settled. */
+export async function zoomIn(page: Page, levels: number): Promise<void> {
+  const zoom = await page.evaluate(() => window.mapTestHandles!.map.getZoom());
+  await setZoom(page, zoom + levels);
+}
+
 /** Zoom the map out by `levels`, resolving once the map has actually settled. */
 export async function zoomOut(page: Page, levels: number): Promise<void> {
   const zoom = await page.evaluate(() => window.mapTestHandles!.map.getZoom());

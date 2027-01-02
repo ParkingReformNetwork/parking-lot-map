@@ -38,6 +38,7 @@ export function createCityBoundaries<T extends BaseCityStats>(
   return cities;
 }
 
+/** Choose a city when a visitor clicks it, unless they have already zoomed in on it. */
 export function setCityOnBoundaryClick(
   viewState: ViewStateManager,
   map: LeafletMap,
@@ -45,7 +46,12 @@ export function setCityOnBoundaryClick(
 ): void {
   cities.forEach(({ boundary }, cityId) => {
     boundary.on("click", () => {
-      if (map.getZoom() < MIN_ZOOM_TO_CLICK_BOUNDARY) return;
+      const zoom = map.getZoom();
+      if (zoom < MIN_ZOOM_TO_CLICK_BOUNDARY) return;
+
+      const isChosen = viewState.getValue().cityId === cityId;
+      if (isChosen && zoom >= map.getBoundsZoom(boundary.getBounds())) return;
+
       viewState.setValue({ cityId, shouldSnapMap: true });
     });
   });
