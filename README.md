@@ -5,7 +5,7 @@ The code behind https://parkingreform.org/parking-lot-map/ and https://parkingre
 The code is fairly simple. We do not use frameworks like React or Svelte to keep things simple. However, we do use these techniques:
 
 - TypeScript
-- Sass and the folder `packages/shared/src/css/theme`, which should stay aligned with https://github.com/ParkingReformNetwork/reform-map
+- Sass, with the shared colors, sizes and borders in `packages/shared/src/css/theme`
 - Reactive state management - see [State diagram](#state-diagram)
 
 The repository is organized as a "monorepo":
