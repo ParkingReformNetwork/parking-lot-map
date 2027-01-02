@@ -9,10 +9,6 @@
   padding: 20px spacing.$container-edge-spacing spacing.$container-edge-spacing;
   border-top: borders.$component-inner-divider;
 
-  ul {
-    margin: 0;
-  }
-
   .scorecard-note {
     font-size: typography.$font-size-sm;
   }
@@ -33,8 +29,6 @@
 
 .scorecard-bar {
   flex: 1;
-  // Otherwise, New York's 0.4% would not show.
-  min-height: 2px;
   background-color: colors.$gray-light;
 
   // High contrast mode replaces any other background color, which would hide the bars.

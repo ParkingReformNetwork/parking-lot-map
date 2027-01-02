@@ -35,13 +35,9 @@ $top: calc(header.$header-height + spacing.$map-controls-margin-top);
     width: 280px;
   }
 
-  p,
-  li {
-    font-size: typography.$font-size-base;
-  }
-
   p {
     margin: 0;
+    font-size: typography.$font-size-base;
   }
 }
 
