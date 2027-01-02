@@ -3,41 +3,51 @@
 @use "theme/icons";
 @use "theme/mixins";
 @use "theme/spacing";
-@use "theme/typography";
-@use "theme/zindex";
 
-$label-font-size: typography.$font-size-md;
-
-// The zoom buttons and the layers are one group. `_page-buttons.scss` puts the other one under it.
+// The zoom buttons and the satellite button are one group. `_page-buttons.scss` puts the other one under it.
 $group-height: calc(
-  (spacing.$min-touch-target * 3) + (borders.$border-thickness * 3)
+  (spacing.$min-touch-target * 3) + (borders.$border-thickness * 2)
 );
-
-// Above the score card, which the open layers menu reaches on a narrow screen.
-.leaflet-top.leaflet-left {
-  z-index: zindex.$layers-control;
-}
 
 .leaflet-left .leaflet-control {
   margin-left: spacing.$map-controls-margin-x;
 }
 
-.leaflet-control-zoom.leaflet-bar.leaflet-control,
-.leaflet-control-layers.leaflet-control {
-  @include mixins.panel;
+.satellite-button {
+  @include mixins.icon-button-container;
+  background-color: colors.$white;
+  color: colors.$gray;
+  @include mixins.hover-highlight;
+
+  // The group would cut off an outline around the outside.
+  &:focus-visible {
+    outline-offset: -3px;
+  }
+
+  svg {
+    width: icons.$icon-size-md;
+    height: icons.$icon-size-md;
+  }
+
+  &[aria-pressed="true"] {
+    background-color: colors.$gray;
+    color: colors.$white;
+  }
 }
 
 .leaflet-control-zoom.leaflet-bar.leaflet-control {
   margin-top: spacing.$map-controls-margin-top;
-  border-bottom: 0;
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
+  @include mixins.panel;
+  // So that the highlight stays inside the round corners.
+  overflow: hidden;
 
   a {
     width: spacing.$min-touch-target;
     height: spacing.$min-touch-target;
 
     @include mixins.flex-center;
+
+    border-bottom: borders.$component-inner-divider;
 
     &:not(.leaflet-disabled) {
       color: colors.$gray;
@@ -54,94 +64,8 @@ $group-height: calc(
       text-decoration: none;
     }
 
-    // The layers would cover an outline around the outside.
     &:focus-visible {
       outline-offset: -3px;
     }
-
-    &:first-child {
-      border-bottom: borders.$component-inner-divider;
-      border-top-left-radius: borders.$inner-border-radius;
-      border-top-right-radius: borders.$inner-border-radius;
-    }
-
-    &:last-child {
-      border-radius: 0;
-    }
   }
-}
-
-.leaflet-control-layers.leaflet-control {
-  margin-top: 0;
-  border-top: borders.$component-inner-divider;
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
-  // Otherwise, the shadow of the zoom buttons darkens the line between them.
-  background-clip: border-box;
-  // Keeps its shadow off the zoom buttons.
-  clip-path: inset(0 -8px -8px);
-
-  // The open menu is wider than the zoom buttons.
-  &.leaflet-control-layers-expanded {
-    border-top: borders.$component-border;
-    border-top-right-radius: borders.$border-radius;
-  }
-}
-
-.leaflet-control-layers .leaflet-control-layers-toggle {
-  background-image: none;
-
-  &:focus-visible {
-    outline-offset: -3px;
-  }
-
-  &::before {
-    content: "";
-    display: block;
-    height: 100%;
-    background-color: colors.$gray;
-    mask: url("../../assets/images/layers.svg") center / icons.$icon-size-md
-      no-repeat;
-
-    // High contrast mode replaces any other background color, which would hide the icon.
-    @media (forced-colors: active) {
-      background-color: LinkText;
-    }
-  }
-}
-
-.leaflet-control-layers-selector {
-  top: 0px;
-}
-
-.leaflet-control-layers-expanded {
-  padding: 0px;
-}
-
-.leaflet-control-layers label {
-  font-size: $label-font-size;
-  line-height: 1;
-
-  // So that the highlight stays inside the menu's round corners.
-  &:first-child {
-    border-bottom: borders.$component-inner-divider;
-    border-top-right-radius: borders.$inner-border-radius;
-  }
-
-  &:last-child {
-    border-bottom-left-radius: borders.$inner-border-radius;
-    border-bottom-right-radius: borders.$inner-border-radius;
-  }
-
-  @include mixins.flex-center($justify: flex-start);
-
-  $padding-y: calc((spacing.$min-touch-target - $label-font-size) / 2);
-  padding: $padding-y spacing.$element-gap;
-
-  input[type="radio"] {
-    margin: 0;
-    vertical-align: middle;
-  }
-
-  @include mixins.hover-highlight;
 }

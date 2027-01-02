@@ -36,7 +36,7 @@ still light. The red lots stand out, and the streets and their names are easy to
 
 - Each color gets its dark value, and the head gets `<meta name="color-scheme" content="light dark">`. They land together, because the tag
   also turns the browser's own controls dark, and stops Safari from darkening the rest.
-- Bootstrap, Choices.js and Leaflet bring light colors of their own, for the list of cities, the layers menu and the footer.
+- Bootstrap, Choices.js and Leaflet bring light colors of their own, for the list of cities, the zoom buttons and the footer.
 - The map gets what the experiments chose. Leaflet's light gray, which shows while the tiles load, becomes the color of the dark land.
 - Tests: new images of the page in dark mode, with the details open and with the list of cities open. No other rule needs a test.
 
