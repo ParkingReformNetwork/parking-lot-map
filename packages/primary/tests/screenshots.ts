@@ -81,10 +81,11 @@ test("city picker", async ({ page }) => {
 });
 
 test("about popup", async ({ page }) => {
-  // So tall that the popup, which takes up at most 70% of it, doesn't scroll. So the image shows all of the popup.
-  await page.setViewportSize({ width: 335, height: 6000 });
+  // So tall that the popup doesn't scroll, and the image shows all of it.
+  await page.setViewportSize({ width: 335, height: 2000 });
   await openMap(page);
   await page.click(".header-about-icon-container");
+  await page.getByText("What does the map show?").click();
   await expectPartToMatch(page.locator(".about-popup"), "about.png");
 });
 

@@ -50,8 +50,201 @@
         ></include>
       </header>
 
-      <section aria-labelledby="about-popup-links-heading">
-        <h3 id="about-popup-links-heading">Relevant links</h3>
+      <div class="about-popup-content">
+        <details>
+          <include
+            src="packages/shared/src/html/about-popup-question.html"
+            locals='{"question": "What does the map show?"}'
+          ></include>
+          <div class="about-popup-answer">
+            <p>
+              The map shows parking lots and above-ground parking garages in the
+              middle of each city, an area that we call the central city. We
+              find them with OpenStreetMap and the satellite images in Google
+              Maps.
+            </p>
+            <p>The map leaves out:</p>
+            <ul>
+              <li>Street parking</li>
+              <li>Underground parking</li>
+              <li>
+                Podium parking, which takes up only the lower floors of a
+                building
+              </li>
+            </ul>
+          </div>
+        </details>
+        <include
+          src="packages/shared/src/html/about-popup-why-it-matters.html"
+        ></include>
+        <details>
+          <include
+            src="packages/shared/src/html/about-popup-question.html"
+            locals='{"question": "How is the percentage calculated?"}'
+          ></include>
+          <div class="about-popup-answer">
+            <p>
+              The percentage is the land used for parking, divided by 75% of the
+              land in the central city. We leave out the other 25% as an
+              estimate of the land used for streets and sidewalks.
+            </p>
+            <p>
+              We measure the land under a parking garage once, however many
+              floors the garage has.
+            </p>
+          </div>
+        </details>
+        <details>
+          <include
+            src="packages/shared/src/html/about-popup-question.html"
+            locals='{"question": "What is the parking score?"}'
+          ></include>
+          <div class="about-popup-answer">
+            <p>
+              The parking score, from 1 to 100, compares a city with others of a
+              similar size. A low score is good. It means that the city uses
+              less of its central land for parking than similar cities do.
+            </p>
+            <p>
+              To calculate the score, we find the 10 urbanized areas with the
+              closest population to the city’s own. An urbanized area includes a
+              city and the built-up suburbs around it. We then compare the
+              city’s percentage with the median percentage of those 10.
+            </p>
+            <p>
+              The score is made for comparing the cities on this map. Please
+              don’t use it for anything else.
+            </p>
+          </div>
+        </details>
+        <details>
+          <include
+            src="packages/shared/src/html/about-popup-question.html"
+            locals='{"question": "Why do some cities have no parking score?"}'
+          ></include>
+          <div class="about-popup-answer">
+            <p>
+              We score only core cities, which are the clear center of their
+              urbanized area. Most cities without a score are one of these
+              types:
+            </p>
+            <ul>
+              <li>Suburbs</li>
+              <li>
+                Principal cities, which are large but are not the clear center
+                of their urbanized area, such as Fort Worth
+              </li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <include
+            src="packages/shared/src/html/about-popup-question.html"
+            locals='{"question": "What does “central city” mean?"}'
+          ></include>
+          <div class="about-popup-answer">
+            <p>
+              “Central city” is our name for the densest and most valuable land
+              in the middle of a metropolitan area. It is usually the downtown,
+              often with the neighborhoods next to it. It does not mean the
+              whole city.
+            </p>
+            <p>
+              For example, the central city of New Orleans is made up of the
+              Central Business District and the French Quarter, which are next
+              to each other.
+            </p>
+            <p>
+              See
+              <a
+                class="external-link"
+                href="https://parkingreform.org/resources/parking-lot-map/parking-lot-map-boundary-methodology/"
+                target="_blank"
+                >how we drew the boundary of each central city</a
+              >.
+            </p>
+          </div>
+        </details>
+        <include
+          src="packages/shared/src/html/about-popup-embed.html"
+          locals='{"exampleUrl": "https://parkingreform.org/parking-lot-map/#city=salt-lake-city-ut"}'
+        ></include>
+        <details>
+          <include
+            src="packages/shared/src/html/about-popup-question.html"
+            locals='{"question": "Who made this map?"}'
+          ></include>
+          <div class="about-popup-answer">
+            <p>
+              This map was developed by
+              <a
+                class="external-link"
+                href="https://www.linkedin.com/in/thomas-carpenito/"
+                target="_blank"
+                >Thomas Carpenito</a
+              >
+              with the assistance of
+              <a
+                class="external-link"
+                href="https://www.linkedin.com/in/arellanoeric/"
+                target="_blank"
+                >Eric Arellano</a
+              >,
+              <a
+                class="external-link"
+                href="https://www.linkedin.com/in/tung-lin-bb1745163/"
+                target="_blank"
+                >Tung Lin</a
+              >,
+              <a
+                class="external-link"
+                href="https://www.geocadder.bg/en/"
+                target="_blank"
+                >Geocadder</a
+              >,
+              <a
+                class="external-link"
+                href="https://www.linkedin.com/in/davidrhunt/"
+                target="_blank"
+                >David Hunt</a
+              >,
+              <a
+                class="external-link"
+                href="https://www.linkedin.com/in/ellen-schwartz-614847132/"
+                target="_blank"
+                >Ellen Schwartz</a
+              >,
+              <a
+                class="external-link"
+                href="https://www.linkedin.com/in/tony-jordan-pdx/"
+                target="_blank"
+                >Tony Jordan</a
+              >,
+              <a
+                class="external-link"
+                href="https://www.linkedin.com/in/pameeela/"
+                target="_blank"
+                >Pamela Barone</a
+              >,
+              <a
+                class="external-link"
+                href="https://nathanwyand.com/"
+                target="_blank"
+                >Nathan Wyand</a
+              >, and
+              <a
+                class="external-link"
+                href="https://www.linkedin.com/in/justin-sawyer-59b0525/"
+                target="_blank"
+                >Justin Sawyer</a
+              >.
+              <include
+                src="packages/shared/src/html/about-popup-credits-tail.html"
+              ></include>
+            </p>
+            <p>Copyright Parking Reform Network - All Rights Reserved</p>
+          </div>
+        </details>
         <ul class="about-popup-links-list">
           <li>
             <a
@@ -73,166 +266,7 @@
             src="packages/shared/src/html/about-popup-support-link.html"
           ></include>
         </ul>
-      </section>
-
-      <h3>FAQ</h3>
-      <dl>
-        <dt>What does the map show?</dt>
-        <dd>
-          <p>
-            The map shows parking lots and above-ground parking garages in the
-            middle of each city, an area that we call the central city. We find
-            them with OpenStreetMap and the satellite images in Google Maps.
-          </p>
-          <p>The map leaves out:</p>
-          <ul>
-            <li>Street parking</li>
-            <li>Underground parking</li>
-            <li>
-              Podium parking, which takes up only the lower floors of a building
-            </li>
-          </ul>
-        </dd>
-        <include
-          src="packages/shared/src/html/about-popup-why-it-matters.html"
-        ></include>
-        <dt>How is the percentage calculated?</dt>
-        <dd>
-          <p>
-            The percentage is the land used for parking, divided by 75% of the
-            land in the central city. We leave out the other 25% as an estimate
-            of the land used for streets and sidewalks.
-          </p>
-          <p>
-            We measure the land under a parking garage once, however many floors
-            the garage has.
-          </p>
-        </dd>
-        <dt>What is the parking score?</dt>
-        <dd>
-          <p>
-            The parking score, from 1 to 100, compares a city with others of a
-            similar size. A low score is good. It means that the city uses less
-            of its central land for parking than similar cities do.
-          </p>
-          <p>
-            To calculate the score, we find the 10 urbanized areas with the
-            closest population to the city’s own. An urbanized area includes a
-            city and the built-up suburbs around it. We then compare the city’s
-            percentage with the median percentage of those 10.
-          </p>
-          <p>
-            The score is made for comparing the cities on this map. Please don’t
-            use it for anything else.
-          </p>
-        </dd>
-        <dt>Why do some cities have no parking score?</dt>
-        <dd>
-          <p>
-            We score only core cities, which are the clear center of their
-            urbanized area. Most cities without a score are one of these types:
-          </p>
-          <ul>
-            <li>Suburbs</li>
-            <li>
-              Principal cities, which are large but are not the clear center of
-              their urbanized area, such as Fort Worth
-            </li>
-          </ul>
-        </dd>
-        <dt>What does “central city” mean?</dt>
-        <dd>
-          <p>
-            “Central city” is our name for the densest and most valuable land in
-            the middle of a metropolitan area. It is usually the downtown, often
-            with the neighborhoods next to it. It does not mean the whole city.
-          </p>
-          <p>
-            For example, the central city of New Orleans is made up of the
-            Central Business District and the French Quarter, which are next to
-            each other.
-          </p>
-          <p>
-            See
-            <a
-              class="external-link"
-              href="https://parkingreform.org/resources/parking-lot-map/parking-lot-map-boundary-methodology/"
-              target="_blank"
-              >how we drew the boundary of each central city</a
-            >.
-          </p>
-        </dd>
-        <include
-          src="packages/shared/src/html/about-popup-embed.html"
-          locals='{"exampleUrl": "https://parkingreform.org/parking-lot-map/#city=salt-lake-city-ut"}'
-        ></include>
-      </dl>
-      <h3>Acknowledgments</h3>
-      <p>
-        This map was developed by
-        <a
-          class="external-link"
-          href="https://www.linkedin.com/in/thomas-carpenito/"
-          target="_blank"
-          >Thomas Carpenito</a
-        >
-        with the assistance of
-        <a
-          class="external-link"
-          href="https://www.linkedin.com/in/arellanoeric/"
-          target="_blank"
-          >Eric Arellano</a
-        >,
-        <a
-          class="external-link"
-          href="https://www.linkedin.com/in/tung-lin-bb1745163/"
-          target="_blank"
-          >Tung Lin</a
-        >,
-        <a
-          class="external-link"
-          href="https://www.geocadder.bg/en/"
-          target="_blank"
-          >Geocadder</a
-        >,
-        <a
-          class="external-link"
-          href="https://www.linkedin.com/in/davidrhunt/"
-          target="_blank"
-          >David Hunt</a
-        >,
-        <a
-          class="external-link"
-          href="https://www.linkedin.com/in/ellen-schwartz-614847132/"
-          target="_blank"
-          >Ellen Schwartz</a
-        >,
-        <a
-          class="external-link"
-          href="https://www.linkedin.com/in/tony-jordan-pdx/"
-          target="_blank"
-          >Tony Jordan</a
-        >,
-        <a
-          class="external-link"
-          href="https://www.linkedin.com/in/pameeela/"
-          target="_blank"
-          >Pamela Barone</a
-        >,
-        <a class="external-link" href="https://nathanwyand.com/" target="_blank"
-          >Nathan Wyand</a
-        >, and
-        <a
-          class="external-link"
-          href="https://www.linkedin.com/in/justin-sawyer-59b0525/"
-          target="_blank"
-          >Justin Sawyer</a
-        >.
-        <include
-          src="packages/shared/src/html/about-popup-credits-tail.html"
-        ></include>
-      </p>
-      <p>Copyright Parking Reform Network - All Rights Reserved</p>
+      </div>
     </dialog>
 
     <main>

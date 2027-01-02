@@ -1,58 +1,61 @@
-@use "theme/breakpoints";
+@use "theme/borders";
 @use "theme/colors";
 @use "theme/icons";
 @use "theme/mixins";
 @use "theme/spacing";
 @use "theme/typography";
 
+$popup-margin-y: 16px;
+
 .about-popup {
+  // At the top rather than centered. Otherwise, opening a question would move it away from the mouse.
+  margin: $popup-margin-y auto auto;
   width: 92%;
-  min-height: 50%;
-  max-height: 70%;
-  min-width: 200px;
-  max-width: 800px;
+  max-width: 680px;
+  max-height: calc(100% - ($popup-margin-y * 2));
+
+  // Only `[open]`, since any `display` would show a closed dialog.
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
 
   background-color: colors.$white;
   font-size: typography.$font-size-base;
-  padding: spacing.$container-edge-spacing;
+  padding: 0;
 
   @include mixins.panel-border;
 
-  overflow-y: auto;
+  overflow: hidden;
   overflow-wrap: break-word;
 
   &::backdrop {
     background-color: rgb(0 0 0 / 50%);
   }
 
-  h3 {
-    margin: 0;
-    font-size: typography.$font-size-lg;
-  }
-
-  dt {
-    padding-top: spacing.$element-gap;
-    padding-bottom: 5px;
+  details {
+    border-bottom: borders.$border-thickness solid colors.$gray-light;
   }
 }
 
 .about-popup-header {
-  width: 100%;
+  flex: none;
+  padding: 5px 5px 5px spacing.$container-edge-spacing;
+  border-bottom: borders.$component-inner-divider;
 
-  @include mixins.flex-center($display: inline-flex);
+  @include mixins.flex-center;
 
   h2 {
     flex: 1;
     margin: 0;
-    margin-right: spacing.$element-gap;
-    line-height: typography.$line-height-base;
-    font-size: typography.$font-size-xl;
-    font-weight: typography.$font-weight-medium;
+    line-height: typography.$line-height-snug;
+    font-size: typography.$font-size-md;
+    font-weight: 600;
   }
 }
 
 .about-popup-close-icon-container {
-  margin-left: auto;
+  flex: none;
 
   @include mixins.icon-button-container;
   @include mixins.hover-highlight;
@@ -60,14 +63,55 @@
   svg {
     height: icons.$icon-size-md;
     width: icons.$icon-size-md;
-
-    @include breakpoints.gte-md {
-      height: icons.$icon-size-lg;
-      width: icons.$icon-size-lg;
-    }
   }
 }
 
+// This scrolls rather than the popup, so that the title and the close button stay in view.
+.about-popup-content {
+  overflow-y: auto;
+}
+
+summary.about-popup-question {
+  @include mixins.flex-center($justify: space-between);
+  gap: spacing.$element-gap;
+  min-height: spacing.$min-touch-target;
+  padding: 8px spacing.$container-edge-spacing;
+
+  line-height: typography.$line-height-base;
+  font-weight: typography.$font-weight-medium;
+  cursor: pointer;
+
+  // The popup would cut off an outline around the row.
+  outline-offset: -3px;
+
+  list-style: none;
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  @include mixins.hover-highlight;
+
+  svg {
+    flex: none;
+    height: icons.$icon-size-sm;
+    width: icons.$icon-size-sm;
+  }
+
+  // Not one icon that turns around, because Safari would draw the outline around where it was, too.
+  details:not([open]) > & .chevron-up-icon,
+  details[open] > & .chevron-down-icon {
+    display: none;
+  }
+}
+
+.about-popup-answer {
+  padding: 5px spacing.$container-edge-spacing;
+}
+
 .about-popup-links-list {
-  margin-top: spacing.$element-gap;
+  margin: 0;
+  padding: spacing.$container-edge-spacing;
+  padding-inline-start: calc(
+    spacing.$container-edge-spacing + spacing.$list-indent
+  );
 }
