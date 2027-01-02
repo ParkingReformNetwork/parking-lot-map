@@ -1,7 +1,7 @@
 ---
 paths:
   - "packages/*/src/index.html"
-  - "packages/shared/src/html/**"
+  - "packages/*/src/html/**"
   - "packages/*/src/js/scorecard.ts"
   - "packages/shared/src/js/header/**"
 ---
