@@ -28,18 +28,3 @@ export function findSimilarCities(
     .slice(start, start + groupSize)
     .filter(({ name }) => name !== city.name);
 }
-
-export function describeComparison(
-  percentage: number,
-  otherPercentages: readonly number[],
-): string {
-  const total = otherPercentages.length;
-  const lower = otherPercentages.filter((other) => other < percentage).length;
-  const higher = otherPercentages.filter((other) => other > percentage).length;
-  if (lower === higher)
-    return `In the middle of ${total} cities of similar size`;
-
-  const count = Math.max(lower, higher);
-  const amount = lower > higher ? "More" : "Less";
-  return `${amount} parking than ${count === total ? "all" : `${count} of`} ${total} cities of similar size`;
-}

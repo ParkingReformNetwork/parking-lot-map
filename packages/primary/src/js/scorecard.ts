@@ -1,52 +1,35 @@
 import {
+  describeComparison,
+  formatComparison,
+} from "@prn-parking-lots/shared/src/js/comparison.ts";
+import {
   formatCount,
   formatHeader,
   type ScorecardValues,
 } from "@prn-parking-lots/shared/src/js/scorecard.ts";
 
-import { describeComparison, findSimilarCities } from "./comparison.ts";
+import { findSimilarCities } from "./comparison.ts";
 import type { CityStats, Reforms } from "./types.ts";
 
-function formatBars(
-  percentage: number,
-  otherPercentages: readonly number[],
-): string {
-  const bars = [
-    { value: percentage, className: "scorecard-bar scorecard-bar-current" },
-    ...otherPercentages.map((value) => ({ value, className: "scorecard-bar" })),
-  ].sort((a, b) => a.value - b.value);
-  const highest = Math.max(...bars.map(({ value }) => value));
-
-  // Hidden from screen readers, since the sentence above the bars says the same.
-  return `
-    <div aria-hidden="true">
-      <div class="scorecard-bars">
-        ${bars
-          .map(
-            ({ value, className }) =>
-              `<div class="${className}" style="height: ${(value / highest) * 100}%"></div>`,
-          )
-          .join("")}
-      </div>
-      <div class="scorecard-bars-ends">
-        <span>Less parking</span>
-        <span>More parking</span>
-      </div>
-    </div>`;
-}
-
-function formatComparison(
+function formatCityComparison(
   stats: CityStats,
   allCities: readonly CityStats[],
 ): string {
   const otherPercentages = findSimilarCities(stats, allCities).map(
     ({ percentage }) => percentage,
   );
-  return `
-    <div>
-      <p class="scorecard-comparison">${describeComparison(stats.percentage, otherPercentages)}</p>
-      ${formatBars(stats.percentage, otherPercentages)}
-    </div>`;
+  const bars = [
+    { value: stats.percentage, isCurrent: true },
+    ...otherPercentages.map((value) => ({ value, isCurrent: false })),
+  ].sort((a, b) => a.value - b.value);
+  return formatComparison(
+    describeComparison(
+      stats.percentage,
+      otherPercentages,
+      `${otherPercentages.length} cities of similar size`,
+    ),
+    bars,
+  );
 }
 
 export function explainMissingScore(cityType: string): string {
@@ -82,7 +65,7 @@ function formatDetails(
   return [
     stats.parkingScore === null
       ? `<p class="scorecard-note">${explainMissingScore(stats.cityType)}</p>`
-      : formatComparison(stats, allCities),
+      : formatCityComparison(stats, allCities),
     `<div class="scorecard-figures">
       ${formatFigure(stats.population, "city residents")}
       ${formatFigure(stats.urbanizedAreaPopulation, "urbanized area residents")}

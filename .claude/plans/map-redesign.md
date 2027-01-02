@@ -31,8 +31,8 @@ What gets in the way today: **the city's name shows twice**, in the city picker 
   and full sentences, which hide the numbers.*
 - **No card names the city type**, which is jargon. It only decides which reason a city without a score gives. The reason says “region”,
   not “urbanized area”: San Jose, Providence, New Haven and Worcester are the center of their own urbanized areas.
-- **Connecticut's card has its own design**, and compares a district with all the others, since there is no parking score. The county goes
-  from the card, but stays in the data for the picker's search. *Rejected: the other districts in the same town, because 130 of the 190
+- **Connecticut's card has its own design**, and compares a district with all the others, since there is no parking score. It leaves
+  out the county, which stays in the data for the picker's search. *Rejected: the other districts in the same town, because 130 of the 190
   are the only one in theirs, and a card with two facts and no button, which doesn't say whether 34% is a lot.*
 - **A community map says so as a credit, not a warning.** What matters is that the Parking Reform Network isn't responsible for the data.
 - **Zoomed out, the cities stay red and nothing fades.** In a trial, gray boundaries were hard to find on a map of the US or of
@@ -53,18 +53,7 @@ What gets in the way today: **the city's name shows twice**, in the city picker 
 - **No new dependency**, and no change to the map's tiles.
 - The Parking Reform Map shares `css/theme/`, so add to it, but don't remove what this page stops using.
 
-## PR 1: Compare a Connecticut district with the others
-
-- “Compare” replaces “Details” on the button.
-- “More parking than 140 of the other 189 districts”, over a histogram of every district's percentage in steps of 5, with this district's bar
-  dark. The sentence follows the same rules as `describeComparison` in `primary`'s `comparison.ts`, and the bars can use the
-  styles in `_scorecard-details.scss`.
-- This replaces the list in `detailsHtml`, and the `ul` rule in `_scorecard-details.scss`.
-- Under it: “Stamford has 135,470 residents.”, then “Transit station: Glenbrook” if there is one. The town is the part of the name before
-  “ - ”.
-- Unit tests: the sentence, which bar is dark, and a district without a station. The card needs its first screenshot of the details.
-
-## PR 2: Move the header into the score card
+## PR 1: Move the header into the score card
 
 - `header.html` goes away. The picker, the About button, the link button and the full-screen link form the first row of
   `scorecard.html`. The `<h1>` becomes `sr-only` as a whole. The benchmark waits for the
@@ -81,7 +70,7 @@ What gets in the way today: **the city's name shows twice**, in the city picker 
 - Expect every screenshot but the About popup and the layers menu to change.
 - By hand, on an iPhone: the list opens, the keyboard doesn't zoom the page, and the card isn't under the notch in landscape.
 
-## PR 3: Name the code after the new layout
+## PR 2: Name the code after the new layout
 
 - `packages/shared/src/js/header/`, `primary`'s `tests/header/`, `_header.scss` and the `header-` classes name a part of the page that is
   gone. Move them in with the score card, with no other change.
