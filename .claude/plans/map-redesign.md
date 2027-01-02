@@ -50,17 +50,18 @@ What gets in the way today:
 - Test in `map/position.test.ts`: after zooming in, a click on the boundary keeps the zoom. “shows the city as on the first load” stays,
   and covers the click from further out.
 
-## PR 2: Turn the FAQ into accordions
+## PR 2 (done): Turn the FAQ into accordions
 
 - Each question becomes a `<details>` with its question in the `<summary>`, in both apps and in the shared answers of
   `packages/shared/src/html/`. The chevron is the score card's. Rows are at least 44px tall.
 - The acknowledgments and the copyright line become a last question, “Who made this map?”.
 - The links move to the end, without their heading. The logo still leads to the donation page.
-- The title and the close button stay in view while the answers scroll. On a small screen, the popup may take up nearly all of the
-  height, in place of 70%.
+- The title and the close button stay in view while the answers scroll. On every screen, the popup may take up nearly all of the
+  height, in place of 70%. It starts at the top of the page rather than in the center, so that a question stays under the mouse when
+  it opens.
 - No new test, since `<details>` is the browser's. `about.png` shows one question open, so that one image has both looks. Update
   `.claude/rules/writing-for-visitors.md` if anything there no longer matches.
-- By hand: Chrome's and Firefox's find in page opens a closed answer. Safari only partly supports that, so see what it does.
+- **Open:** not checked yet. By hand: Chrome's and Firefox's find in page opens a closed answer. Safari only partly supports that, so see what it does.
 
 ## PR 3: Show the whole city, clear of the score card
 

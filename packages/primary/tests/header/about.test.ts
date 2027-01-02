@@ -11,7 +11,7 @@ test("the About popup can be opened and closed", async ({ page }) => {
   await expect(popup).toBeHidden();
 
   await openButton.click();
-  await popup.getByRole("heading", { name: "FAQ" }).click();
+  await popup.getByRole("heading").click();
   await expect(popup).toBeVisible();
   await popup.getByRole("button", { name: "close the about popup" }).click();
   await expect(popup).toBeHidden();
