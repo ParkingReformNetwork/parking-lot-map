@@ -106,7 +106,7 @@ test("about popup", async ({ page }) => {
   // So tall that the popup doesn't scroll, and the image shows all of it.
   await page.setViewportSize({ width: 335, height: 2000 });
   await openMap(page);
-  await page.click(".header-about-icon-container");
+  await page.click(".about-button");
   await page.getByText("What does the map show?").click();
   await expectPartToMatch(page.locator(".about-popup"), "about.png");
 });

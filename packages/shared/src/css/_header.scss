@@ -1,8 +1,5 @@
-@use "theme/breakpoints";
 @use "theme/colors";
 @use "theme/spacing";
-@use "theme/icons";
-@use "theme/mixins";
 
 // We don't use $container-edge-spacing to save vertical space.
 $header-y-padding: spacing.$element-gap;
@@ -21,34 +18,4 @@ $header-height: calc(
 
   background-color: colors.$gray;
   border-bottom: $header-border-bottom-size solid colors.$teal;
-}
-
-.header-icons {
-  display: flex;
-  margin-left: auto;
-}
-
-.header-icon-container {
-  @include mixins.icon-button-container;
-  @include mixins.hover-highlight(colors.$hover-gray);
-
-  svg {
-    color: colors.$white;
-    height: icons.$icon-size-md;
-    width: icons.$icon-size-md;
-  }
-}
-
-.header-full-screen-icon-container {
-  // We don't show the icon on small screens because it takes up
-  // too much screen real estate, and it's not very useful to see
-  // the map in full-screen vs iframe if you're on such a small screen.
-  //
-  // fullScreen.ts shows the link only in an iframe.
-  display: none;
-  @include breakpoints.gte-xs {
-    &:not([hidden]) {
-      display: inline-flex;
-    }
-  }
 }

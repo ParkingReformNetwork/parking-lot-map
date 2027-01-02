@@ -56,10 +56,8 @@ function announceCopy(status: HTMLElement, isCopied: boolean): void {
 }
 
 export default function initShareButton(viewState: ViewStateManager): void {
-  const shareIcon = document.querySelector<HTMLButtonElement>(
-    ".header-share-icon-container",
-  );
-  const status = document.querySelector<HTMLElement>(".header-share-status");
+  const shareIcon = document.querySelector<HTMLButtonElement>(".share-button");
+  const status = document.querySelector<HTMLElement>(".share-status");
   if (!shareIcon || !status) return;
 
   shareIcon.addEventListener("click", async () => {

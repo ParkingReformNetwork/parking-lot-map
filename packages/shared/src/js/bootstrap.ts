@@ -1,10 +1,7 @@
-import initAbout from "./header/about";
 import initCityPicker, {
   type CityPickerText,
 } from "./header/city-picker/cityPicker";
 import type { CityPickerContents } from "./header/city-picker/cityPickerContents";
-import initFullScreenLink from "./header/fullScreen";
-import initShareButton from "./header/share";
 
 import {
   createCityBoundaries,
@@ -22,6 +19,10 @@ import {
 
 import { extractCityIdFromUrl } from "./model/cityUrl";
 import type { BaseCityStats, CityId, DataSet } from "./model/types";
+
+import initAbout from "./page-buttons/about";
+import initFullScreenLink from "./page-buttons/fullScreen";
+import initShareButton from "./page-buttons/share";
 
 import subscribeScorecard, { type ScorecardFormatter } from "./scorecard";
 import syncAddressWithCity from "./state/address";
@@ -65,7 +66,8 @@ export default async function bootstrapApp<T extends BaseCityStats>(
   initShareButton(viewState);
   initFullScreenLink(viewState);
   syncAddressWithCity(viewState, cityIds);
-  // After the score card, whose height depends on the city, and which the map keeps clear of.
+  // After the score card, whose height depends on the city, and the full-screen link, which makes the column of buttons
+  // taller. The map keeps clear of both.
   subscribeSnapToCity(viewState, map, cities);
   parkingLotLoader.subscribe(viewState);
 

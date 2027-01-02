@@ -1,0 +1,33 @@
+<div class="page-buttons">
+  <button
+    type="button"
+    class="page-button about-button"
+    title="about the map"
+    aria-haspopup="dialog"
+    aria-controls="about-popup"
+  >
+    <svg aria-hidden="true"><use href="#icon-circle-question"></use></svg>
+    <span class="sr-only">toggle a popup describing the map</span>
+  </button>
+  <button type="button" class="page-button share-button" title="copy link">
+    <svg class="share-link-icon" aria-hidden="true">
+      <use href="#icon-link"></use>
+    </svg>
+    <svg class="share-check-icon" style="display: none;" aria-hidden="true">
+      <use href="#icon-check"></use>
+    </svg>
+  </button>
+  <span class="sr-only share-status" role="status"></span>
+  <!-- biome-ignore lint/a11y/useValidAnchor: `fullScreen.ts` sets the `href` before it shows the link. -->
+  <a
+    class="page-button full-screen-link"
+    title="view fullscreen"
+    target="_blank"
+    hidden
+  >
+    <svg aria-hidden="true">
+      <use href="#icon-up-right-from-square"></use>
+    </svg>
+    <span class="sr-only">view fullscreen (opens in new tab)</span>
+  </a>
+</div>
