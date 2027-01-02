@@ -1,3 +1,5 @@
+@use "theme/colors";
+
 main {
   flex: 1;
   width: 100%;
@@ -12,6 +14,24 @@ main {
   // Leaflet isolates the map, which would put all of it, including the open layers menu, behind the score card.
   // `theme/_zindex.scss` orders the map's controls among the rest of the page.
   isolation: auto;
+}
+
+// Between the map's background and its boundaries and parking lots.
+.leaflet-outsideCities-pane {
+  z-index: 300;
+  visibility: hidden;
+}
+
+.is-city-zoom {
+  .leaflet-outsideCities-pane {
+    visibility: visible;
+  }
+
+  // Red only means parking.
+  .city-boundary {
+    stroke: colors.$gray;
+    stroke-width: 3px;
+  }
 }
 
 .leaflet-grab {

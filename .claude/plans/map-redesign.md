@@ -8,20 +8,20 @@ a phone and in a 525px-tall embed, and still make sense as a screenshot on socia
 An interactive prototype of what was chosen is at https://claude.ai/artifact/98ezAfZFCdrMsByhb91g1e (private to Eric). Its switches show the
 rejected options too, and its source has CSS to start from.
 
-What gets in the way today:
-
-- **The city's name shows twice**, in the city picker and in the score card.
-- **The boundary is a second, thicker red**, beside the red of the lots and the percentage.
+What gets in the way today: **the city's name shows twice**, in the city picker and in the score card.
 
 ## Decisions
 
-- **Red means parking, and nothing else.** The boundary turns dark gray, since the percentage is large and in the lots' red. *Rejected:
+- **Red means parking, and nothing else.** The boundary is dark gray, since the percentage is large and in the lots' red. *Rejected:
   a small red square in the score card as a key, because the red number already makes the link.*
-- **The streets outside the city fade**, since the percentage doesn't count them.
+- **The streets outside the city fade**, since the percentage doesn't count them. `map/outsideCities.ts` draws the fade in a pane of its
+  own, between the map's background and the parking lots. The satellite images fade too. *Rejected: satellite images
+  without the fade, because the city is hard to pick out of a busy photo.*
 - **The score card says “excluding streets”**, because the percentage is a share of 75% of the land. *Rejected: “parking lots and garages”,
   which leaves no room to say so on a phone, and a line of its own, which looks bad.*
 - **Zoomed out, the cities stay red and nothing fades.** In a trial, gray boundaries were hard to find on a map of the US or of
-  Connecticut. On every screen from 335×525 up, every city is shown closer than zoom 12, so the new look starts there.
+  Connecticut. On every screen from 335×525 up, a chosen city is shown closer than zoom 12, so the fade starts there. Keep that true when
+  the free area changes.
 - **The header bar goes, and its contents move into the score card**, where the picker is also the title. That gives the map 68px of
   height, and the city's name shows once. *Rejected: a picker and buttons that float on the map, because the name shows twice and
   small screens lose more map.*
@@ -37,18 +37,7 @@ What gets in the way today:
 - **No new dependency**, and no change to the map's tiles.
 - The Parking Reform Map shares `css/theme/`, so add to it, but don't remove what this page stops using.
 
-## PR 1: Fade the streets outside the city
-
-- Add one polygon that covers the world, with a hole for each boundary, filled with white at 60%. It isn't interactive, and lies
-  under the parking lots. One district has two parts, so make a hole of each.
-- Boundaries are dark gray and 3px wide at zoom 12 and closer. Further out, they are red as today, and the polygon is hidden.
-  One class on the map, set on `zoomend`, lets the CSS do both.
-- In a trial, moving the map stayed at 60 frames a second with Connecticut's 190 districts, and white also worked on the satellite
-  images.
-- Test: the class is there for a chosen city, and gone after zooming out.
-- The screenshots have no tiles, so they don't show the fade. Look at both base layers by hand.
-
-## PR 2: Lay the score card's details out in rows
+## PR 1: Lay the score card's details out in rows
 
 - Replace `listEntries`, which is HTML, with rows of a label, a value and an optional link. Show them in a `<dl>`, with the values on the
   right.
@@ -58,7 +47,7 @@ What gets in the way today:
 - Connecticut's county loses the word “County” from its value, since the label says it.
 - Update the unit tests of both `formatScorecard()`s.
 
-## PR 3: Move the header into the score card
+## PR 2: Move the header into the score card
 
 - `header.html` goes away. The picker, the About button, the link button and the full-screen link form the first row of
   `scorecard.html`. The `<h1>` becomes `sr-only` as a whole. The benchmark waits for the
@@ -75,7 +64,7 @@ What gets in the way today:
 - Expect every screenshot but the About popup and the layers menu to change.
 - By hand, on an iPhone: the list opens, the keyboard doesn't zoom the page, and the card isn't under the notch in landscape.
 
-## PR 4: Name the code after the new layout
+## PR 3: Name the code after the new layout
 
 - `packages/shared/src/js/header/`, `primary`'s `tests/header/`, `_header.scss` and the `header-` classes name a part of the page that is
   gone. Move them in with the score card, with no other change.
