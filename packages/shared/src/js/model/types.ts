@@ -2,6 +2,7 @@ import type {
   Feature,
   FeatureCollection,
   Geometry,
+  MultiPolygon as MultiPolygonGeometry,
   Polygon as PolygonGeometry,
 } from "geojson";
 import type { Polygon } from "leaflet";
@@ -25,7 +26,10 @@ export interface City<T extends BaseCityStats> {
   boundary: Polygon;
 }
 
-export type CityBoundaries = FeatureCollection<PolygonGeometry, { id: string }>;
+export type CityBoundaries = FeatureCollection<
+  PolygonGeometry | MultiPolygonGeometry,
+  { id: string }
+>;
 
 /** Each city's parking lots are their own file, which is downloaded when its function is called. */
 export type ParkingLotImports = ReadonlyMap<

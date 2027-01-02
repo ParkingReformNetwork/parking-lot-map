@@ -11,6 +11,7 @@ import {
   setCityOnBoundaryClick,
 } from "./map/cityBoundaries";
 import { createMap } from "./map/createMap";
+import { fadeOutsideCities } from "./map/outsideCities";
 import ParkingLotLoader from "./map/ParkingLotLoader";
 import {
   loadLotsByMapPosition,
@@ -49,6 +50,7 @@ export default async function bootstrapApp<T extends BaseCityStats>(
     args.data.boundaries,
     args.data.stats,
   );
+  fadeOutsideCities(map, args.data.boundaries);
   const parkingLotLoader = new ParkingLotLoader(map, args.data.parkingLots);
 
   const cityIds = [...cities.keys()];
