@@ -5,7 +5,11 @@ import type { ViewStateManager } from "../state/ViewState";
 import { STYLES } from "./styles";
 
 function createParkingLotsLayer(map: LeafletMap): GeoJSON {
+  // In a pane of its own, below the boundaries, because the whole pane blends with the map's background.
+  const pane = "parkingLots";
+  map.createPane(pane);
   return new GeoJSON(undefined, {
+    pane,
     style() {
       return STYLES.parkingLots;
     },
@@ -65,7 +69,5 @@ export default class ParkingLotLoader {
     }
     const data = await importLots();
     this.layer.addData(data);
-    // Ensure the parking lots do not cover the city boundary.
-    this.layer.bringToBack();
   }
 }

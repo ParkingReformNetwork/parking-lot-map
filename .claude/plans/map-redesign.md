@@ -22,13 +22,14 @@ PR #434 was closed without merging, but its branch `header-into-scorecard` has w
   small red square in the score card as a key, because the red number already makes the link.*
 - **The lots are solid, in the percentage's own red, without an outline.** See-through lots were a lighter red than the number, and the
   streets under them made them look dirty.
-- **The background is Stadia's `alidade_smooth`, without its colors.** It draws streets in white and buildings in light gray, so the
-  lots are all that stands out. It downloads about 25% more than `stamen_toner_lite`. *Rejected: fading the old background, because its
-  wide gray streets still compete with the lots, and a layer of our own for the buildings, because these tiles have them.*
-- **Street names are darker than Stadia draws them, and show over the lots.** People have to find their own street. It names about as
-  many as the old background, but main streets and stations stand out less: in Newark, Broad Street has no name until the second tap on
-  “+”, and Market Street is only “CR 510”.
+- **The background is Stadia's `osm_bright`, turned gray by a filter in `_map.scss`.** Every street is white, main streets are wider,
+  and the land is light gray, so the lots are all that stands out, and people can still find their own street. It downloads about 35%
+  more than `stamen_toner_lite`, and names some shops and hospitals. *Rejected: `alidade_smooth`, the prototype's background, because
+  its small streets are as light as the land, and it doesn't name Broad Street when Newark opens. Fading `stamen_toner_lite`, because
+  its wide gray streets still compete with the lots.*
+- **Street names show over the lots**, which blend with the map's background.
 - **On the satellite images, the lots stay see-through**, because the parked cars are how people check that a lot is one.
+- **Open:** dragging stays at 60 frames a second in Chromium and WebKit on a computer, but nobody has tried it on a real phone.
 - **The streets outside the city fade**, since the percentage doesn't count them. `map/outsideCities.ts` draws the fade in a pane of its
   own, between the map's background and the parking lots. The satellite images fade too. *Rejected: satellite images without the fade,
   because the city is hard to pick out of a busy photo.*
@@ -89,24 +90,13 @@ PR #434 was closed without merging, but its branch `header-into-scorecard` has w
   diverging.*
 - **Each PR moves and renames the code that it changes**, so nothing is left named after the header.
 
-## PR 1: Draw a quieter map
-
-- `createMap.ts` asks for `alidade_smooth`. Its attribution and `about-popup-credits-tail.html` no longer name Stamen Design. The layers
-  menu calls it “High contrast”, which stops being true: “Map” and “Satellite” say what each one is.
-- The prototype's filter is `grayscale(1) brightness(.81) contrast(1.86)`. It darkens the names, and leaves the buildings as light as
-  they were. **Put it on each tile, and not on the tile pane**: the pane has no size of its own, and WebKit then ignores the filter.
-- The lots are `colors.$parking-red`, opaque, with `mix-blend-mode: darken` on their pane. That lets the names show. It also keeps one
-  red over buildings and open ground, which `multiply` doesn't: garages turned a darker red, as if that meant something.
-- The boundary is 2px. On the satellite images, the lots keep today's fill and no blend.
-- In a trial in the app, dragging stayed at 60 frames a second in Chromium and WebKit. **Open:** nobody has tried it on a real phone.
-
-## PR 2: Soften the panels
+## PR 1: Soften the panels
 
 - Change the values in `css/theme/_borders.scss`, which the card, the map's controls and the About popup already use: an 8px radius, a
   border at 22% black, and lines inside at 12%. Add a shadow of `0 1px 4px` at 14%. The picker's list gets the same look.
 - The plus, the minus and the layers icon get the gray and the line weight of the others.
 
-## PR 3: Move the buttons onto the map
+## PR 2: Move the buttons onto the map
 
 - About, the link button and full screen leave the header for a second group in the left column. Zoom and layers become one group. Until
   the next PR, the header holds only the picker.
@@ -118,7 +108,7 @@ PR #434 was closed without merging, but its branch `header-into-scorecard` has w
 - Tests: `freeArea.test.ts` gets the areas below the card. The browser tests of About, the link and full screen only change how they
   find the button.
 
-## PR 4: Change the city from the score card
+## PR 3: Change the city from the score card
 
 - The header goes, with `header.html`, `_header.scss` and the heights worked out from it. The `city-picker/` folder and its test move
   out of `header/`.
@@ -136,7 +126,7 @@ PR #434 was closed without merging, but its branch `header-into-scorecard` has w
 - The benchmark waits for the name in `.scorecard-name`.
 - By hand, on an iPhone: the list opens, the keyboard doesn't zoom the page, and the card isn't under the notch in landscape.
 
-## PR 5: Write a new headline, and spell out the states
+## PR 4: Write a new headline, and spell out the states
 
 - The sizes, in a 300px card: the city 24px, the state 16px, the number 40px, “of land is parking” 20px, and the caption 14px. Below
   290px: 22, 14, 34, 18 and 13px. New York's “0.4%” is the widest number, so it is 32px. Keep the decimal as large as the rest, or it
@@ -148,7 +138,7 @@ PR #434 was closed without merging, but its branch `header-into-scorecard` has w
 - The list of cities uses the full names too. The line about community data at the top of the card goes.
 - Tests: the unit that splits a name into a city and its state, with DC, Puerto Rico and a Connecticut district.
 
-## PR 6: Save the land areas
+## PR 5: Save the land areas
 
 - The panel needs three areas for each city: parking, all land excluding streets, and all land. **Measure them from our own GeoJSON.**
   In a trial, we compared 100 cities with our spreadsheet: all land was within 3% for each of them, and parking for 99. *Rejected:
@@ -158,7 +148,7 @@ PR #434 was closed without merging, but its branch `header-into-scorecard` has w
 - Tests: the unit that measures a shape, with a hole and with several parts. In `dataFolder.test.ts`, the areas agree with the GeoJSON,
   and the percentage is within 1.5 points of them. Today the largest gap is 1.1, for Arcata.
 
-## PR 7: Put all the numbers in a panel
+## PR 6: Put all the numbers in a panel
 
 - The details keep the comparison, the parking reforms and the community note. “All the numbers” opens the panel over the card, and
   closing it goes back to the details.
@@ -172,15 +162,14 @@ PR #434 was closed without merging, but its branch `header-into-scorecard` has w
 
 ## For a maintainer
 
-- **Before PR 4 reaches production**, the page on parkingreform.org has to change. It says “Click the drop-down in the upper-left
+- **Before PR 3 reaches production**, the page on parkingreform.org has to change. It says “Click the drop-down in the upper-left
   corner”.
-- **Before PR 7**, please check two rows of our data. Riverside has Henderson's population (317,610), and Virginia Beach has the
+- **Before PR 6**, please check two rows of our data. Riverside has Henderson's population (317,610), and Virginia Beach has the
   urbanized area of Las Vegas (2,196,623), where Norfolk, next to it, has 1,451,578. Neither city has a score, so no score is wrong.
 
 ## Verification
 
 - For each PR, `pnpm lint && pnpm check && pnpm test`. Then build both apps, and run `test-dist` and `pnpm screenshots:update` for each.
-- The screenshots have no map background, so look at PR 1 in the page itself, in WebKit too.
 - Open both maps at 335×600, 375×525, 390×844, 600×500, 1230×600, 1200×675 and 1440×900. 1230×600 is the embed on parkingreform.org on a
   laptop, where the open card has to fit without scrolling. Try Atlanta; Newark, which has no score; San Bernardino, whose state wraps;
   New York, which has the only decimal; Menlo Park, a community map; and Connecticut's “Stamford - Transportation Center”.

@@ -24,6 +24,18 @@ test.describe("the whole page", () => {
     await expect(page).toHaveScreenshot("page-phone.png");
   });
 
+  test("shows the satellite images through the parking lots", async ({
+    page,
+  }) => {
+    await openMap(page);
+    await waitForLots(page);
+    await page.locator(".leaflet-control-layers").hover();
+    await page.getByRole("radio", { name: "Satellite" }).click();
+    // The menu closes when the mouse leaves it.
+    await page.mouse.move(0, 0);
+    await expect(page).toHaveScreenshot("page-satellite.png");
+  });
+
   test.describe("in an article", () => {
     // Between two of `_breakpoints.scss`, and at the height that the About popup recommends.
     test.use({ viewport: { width: 600, height: 525 } });
