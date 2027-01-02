@@ -226,7 +226,7 @@
     "cityType": "core",
     "population": 874541,
     "urbanizedAreaPopulation": 1379873,
-    "parkingScore": 50,
+    "parkingScore": 52,
     "reforms": {
       "status": "adopted",
       "url": "https://parkingreform.org/mandates-map/city_detail/Charlotte_NC.html"
@@ -577,7 +577,7 @@
     "cityType": "core",
     "population": 949611,
     "urbanizedAreaPopulation": 1247374,
-    "parkingScore": 48,
+    "parkingScore": 50,
     "reforms": {
       "status": "adopted",
       "url": "https://parkingreform.org/mandates-map/city_detail/Jacksonville_FL.html"
@@ -808,7 +808,7 @@
     "cityType": "core",
     "population": 577222,
     "urbanizedAreaPopulation": 1306795,
-    "parkingScore": 32,
+    "parkingScore": 33,
     "reforms": {
       "status": "adopted",
       "url": "https://parkingreform.org/mandates-map/city_detail/Milwaukee_WI.html"
@@ -834,7 +834,7 @@
     "cityType": "core",
     "population": 689504,
     "urbanizedAreaPopulation": 1158642,
-    "parkingScore": 44,
+    "parkingScore": 45,
     "reforms": {
       "status": "adopted",
       "url": "https://parkingreform.org/mandates-map/city_detail/Nashville_TN.html"
@@ -925,7 +925,7 @@
     "cityType": "core",
     "population": 681054,
     "urbanizedAreaPopulation": 982276,
-    "parkingScore": 47,
+    "parkingScore": 48,
     "reforms": {
       "status": "adopted",
       "url": "https://parkingreform.org/mandates-map/city_detail/OklahomaCity_OK.html"
@@ -1042,7 +1042,7 @@
     "cityType": "core",
     "population": 226610,
     "urbanizedAreaPopulation": 1059150,
-    "parkingScore": 48,
+    "parkingScore": 49,
     "reforms": {
       "status": "adopted",
       "url": "https://parkingreform.org/mandates-map/city_detail/Richmond_VA.html"
@@ -1107,7 +1107,7 @@
     "cityType": "core",
     "population": 199723,
     "urbanizedAreaPopulation": 1178533,
-    "parkingScore": 60,
+    "parkingScore": 61,
     "reforms": {
       "status": "adopted",
       "url": "https://parkingreform.org/mandates-map/city_detail/SaltLakeCity_UT.html"
