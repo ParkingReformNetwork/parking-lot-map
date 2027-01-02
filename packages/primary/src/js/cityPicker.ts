@@ -1,5 +1,5 @@
-import type { CityPickerContents } from "@prn-parking-lots/shared/src/js/header/city-picker/cityPickerContents";
-import type { SearchableCity } from "@prn-parking-lots/shared/src/js/header/city-picker/citySearch";
+import type { CityPickerContents } from "@prn-parking-lots/shared/src/js/city-picker/cityPickerContents";
+import type { SearchableCity } from "@prn-parking-lots/shared/src/js/city-picker/citySearch";
 import type { CityId } from "@prn-parking-lots/shared/src/js/model/types";
 
 import { NICKNAMES, STATE_NAMES } from "./searchTerms";

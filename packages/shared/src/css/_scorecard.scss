@@ -1,39 +1,44 @@
 @use "theme/borders";
-@use "theme/breakpoints";
 @use "theme/colors";
 @use "theme/spacing";
 @use "theme/icons";
 @use "theme/mixins";
 @use "theme/typography";
 @use "theme/zindex";
-@use "header";
 
-$top: calc(header.$header-height + spacing.$map-controls-margin-top);
+$map-buttons-width: calc(
+  spacing.$min-touch-target + (borders.$border-thickness * 2)
+);
 
 .scorecard-container {
   z-index: zindex.$scorecard;
   position: fixed;
   right: spacing.$map-controls-margin-x;
-  top: $top;
+  top: spacing.$map-controls-margin-top;
 
   // On a short map, such as a phone in landscape, the details scroll.
-  max-height: calc(100dvh - $top - spacing.$map-controls-margin-top);
+  max-height: calc(100dvh - (spacing.$map-controls-margin-top * 2));
   &:not([hidden]) {
     display: flex;
     flex-direction: column;
   }
 
   padding: 0;
-  width: 260px;
+  // On a narrow map, whatever the map's buttons leave.
+  width: min(
+    300px,
+    100vw - $map-buttons-width - (spacing.$map-controls-margin-x * 3)
+  );
+
+  // So that the list of cities covers the layers menu.
+  &:has(.choices.is-open) {
+    z-index: zindex.$city-picker;
+  }
 
   background-color: colors.$white;
   color: colors.$black;
 
   @include mixins.panel;
-
-  @include breakpoints.gte-xs {
-    width: 280px;
-  }
 
   p {
     margin: 0;
@@ -73,76 +78,57 @@ $top: calc(header.$header-height + spacing.$map-controls-margin-top);
   font-size: typography.$font-size-3xl;
 }
 
-.scorecard-accordion {
+.scorecard-buttons {
+  flex: none;
+  // Half each, unless “Change district” needs more.
+  display: grid;
+  grid-template-columns: 1fr minmax(50%, max-content);
   margin-top: spacing.$container-edge-spacing;
-  min-height: spacing.$min-touch-target;
-  overflow-y: auto;
-  border-bottom-left-radius: borders.$inner-border-radius;
-  border-bottom-right-radius: borders.$inner-border-radius;
+  border-top: borders.$component-inner-divider;
 }
 
-summary.scorecard-accordion-toggle {
-  // So that a visitor who scrolled the details can still close them.
-  position: sticky;
-  top: 0;
-  background-color: colors.$white;
-
+.scorecard-button {
   height: spacing.$min-touch-target;
-  width: 100%;
-  padding: 0;
+  padding: 0 14px;
+  white-space: nowrap;
 
-  font-size: typography.$font-size-base;
-  cursor: pointer;
-  text-align: left;
-  padding-left: spacing.$container-edge-spacing;
-  padding-right: 0;
-
-  list-style: none;
-  &::-webkit-details-marker {
-    display: none;
-  }
-
-  @include mixins.flex-center($justify: space-between);
-
-  border-left: 0;
-  border-right: 0;
-  border-top: borders.$component-inner-divider;
-  border-bottom: 0;
+  @include mixins.flex-center($justify: flex-start);
+  gap: 8px;
 
   @include mixins.hover-highlight;
 
-  // The details would cut off an outline around the outside.
+  &:first-child {
+    padding-left: spacing.$container-edge-spacing;
+    border-bottom-left-radius: borders.$inner-border-radius;
+  }
+
+  &:last-child {
+    border-left: borders.$component-inner-divider;
+    border-bottom-right-radius: borders.$inner-border-radius;
+  }
+
+  // The other button would cover an outline around the outside.
   &:focus-visible {
     outline-offset: -3px;
   }
 
-  .scorecard-accordion-title {
-    flex: 1;
-  }
-
-  .scorecard-accordion-icon-container {
-    @include mixins.flex-center($display: inline-flex);
-    height: spacing.$min-touch-target;
-    width: spacing.$min-touch-target;
-
-    svg {
-      height: icons.$icon-size-sm;
-      width: icons.$icon-size-sm;
-    }
-  }
-
-  .chevron-up-icon {
-    display: none;
+  svg {
+    flex: none;
+    height: icons.$icon-size-xs;
+    width: icons.$icon-size-xs;
+    color: colors.$gray;
   }
 }
 
-details[open] > summary.scorecard-accordion-toggle {
-  .chevron-down-icon {
-    display: none;
+.scorecard-details-toggle {
+  // At the far edge, to show how much of the row opens the details.
+  svg {
+    margin-left: auto;
   }
 
-  .chevron-up-icon {
-    display: block;
+  &[aria-expanded="false"] .chevron-up-icon,
+  &[aria-expanded="true"] .chevron-down-icon {
+    display: none;
   }
 }
 

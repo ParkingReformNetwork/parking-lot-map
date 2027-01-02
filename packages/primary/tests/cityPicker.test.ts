@@ -7,7 +7,7 @@ import {
 } from "@prn-parking-lots/shared/tests/mapUtils.ts";
 import { readCityStats } from "@prn-parking-lots/shared/tests/readCityStats.ts";
 
-import createCityPickerContents from "../../src/js/cityPicker";
+import createCityPickerContents from "../src/js/cityPicker";
 
 test("createCityPickerContents", () => {
   const common = {
@@ -72,18 +72,17 @@ test("the picker highlights the current city every time it opens", async ({
 }) => {
   await openMap(page);
   const highlighted = page.locator(".choices__item--choice.is-highlighted");
-  await page.click(".choices");
-  // The closed picker already highlights the city, and a key pressed before it finishes opening is undone. Only an
-  // open picker sets this attribute.
+  // The list opens under the mouse, which highlights a city only once it moves.
+  await page.click(".change-city-button");
+  // A key pressed before the picker finishes opening is undone. Only an open picker sets this attribute.
   await expect(page.locator(".choices__input--cloned")).toHaveAttribute(
     "aria-activedescendant",
     /./,
   );
   await expect(highlighted).toHaveText("Atlanta, GA");
-  // With the keyboard, since the mouse highlights whatever is under it.
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
-  await expect(page.locator(".choices__list--dropdown")).toBeHidden();
+  await expect(page.locator(".city-picker")).toBeHidden();
 
   await page.keyboard.press("Enter");
   await expect(highlighted).toHaveText("Aurora, CO");
@@ -95,14 +94,14 @@ test("closing the picker clears its search", async ({ page }) => {
   const aurora = page.locator(".choices__item--choice", {
     hasText: "Aurora, CO",
   });
-  await page.click(".choices");
+  await page.click(".change-city-button");
   await search.fill("Atlanta");
   await expect(aurora).toBeHidden();
   // The city that is already on screen, so that the picker has nothing to change.
   await page.click('.choices__item--choice >> text="Atlanta, GA"');
   await expect(search).toBeHidden();
 
-  await page.click(".choices");
+  await page.click(".change-city-button");
   await expect(search).toHaveValue("");
   await expect(aurora).toBeVisible();
 });
@@ -116,7 +115,7 @@ test("the picker's search lists every match, and Enter moves the map to the best
     name: "Find a city or state",
   });
   const matches = page.locator(".choices__item--choice");
-  await page.click(".choices");
+  await page.click(".change-city-button");
   await search.fill("California");
   await expect(matches).toHaveText(names.filter((name) => name.endsWith("CA")));
 
@@ -130,9 +129,54 @@ test("the picker's search lists every match, and Enter moves the map to the best
 
 test("the picker says when no city matches", async ({ page }) => {
   await openMap(page);
-  await page.click(".choices");
+  await page.click(".change-city-button");
   await page.locator(".choices__input--cloned").fill("Boise");
   await expect(page.locator(".choices__list--dropdown")).toHaveText(
     "No matching cities",
   );
+});
+
+test("the picker closes without changing the city, and gives the focus back", async ({
+  page,
+}) => {
+  await openMap(page);
+  const openButton = page.getByRole("button", { name: "Change city" });
+  const search = page.getByRole("searchbox", { name: "Find a city or state" });
+  const waysToClose = [
+    () => page.keyboard.press("Escape"),
+    () => page.keyboard.press("Tab"),
+    () => page.getByRole("button", { name: "close the list" }).click(),
+  ];
+  for (const close of waysToClose) {
+    await openButton.click();
+    await expect(search).toBeFocused();
+    await close();
+    await expect(search).toBeHidden();
+    await expect(openButton).toBeFocused();
+  }
+  await expectCity(page, "Atlanta, GA");
+});
+
+test("the picker does not take the focus from what closed it", async ({
+  page,
+}) => {
+  await openMap(page);
+  const search = page.getByRole("searchbox", { name: "Find a city or state" });
+  const shareButton = page.getByRole("button", { name: "copy link" });
+  await page.click(".change-city-button");
+  await expect(search).toBeFocused();
+  await shareButton.click();
+  await expect(search).toBeHidden();
+  await expect(shareButton).toBeFocused();
+});
+
+test("the picker's whole list fits on a short map", async ({ page }) => {
+  // A phone in landscape, without the browser's own bars.
+  await page.setViewportSize({ width: 844, height: 340 });
+  await openMap(page);
+  await page.click(".change-city-button");
+  await expect(page.locator(".city-picker")).toBeInViewport({ ratio: 1 });
+  const lastCity = page.locator(".choices__item--choice").last();
+  await lastCity.scrollIntoViewIfNeeded();
+  await expect(lastCity).toBeInViewport({ ratio: 1 });
 });

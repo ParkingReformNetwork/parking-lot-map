@@ -3,7 +3,7 @@ paths:
   - "packages/*/src/index.html"
   - "packages/*/src/html/**"
   - "packages/*/src/js/scorecard.ts"
-  - "packages/shared/src/js/header/**"
+  - "packages/shared/src/js/city-picker/**"
   - "packages/shared/src/js/page-buttons/**"
 ---
 

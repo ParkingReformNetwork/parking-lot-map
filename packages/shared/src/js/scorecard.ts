@@ -65,6 +65,13 @@ export function showLotsError(cityId: CityId): void {
     ?.addEventListener("click", () => reloadAtCity(cityId));
 }
 
+function initDetailsToggle(toggle: Element, details: HTMLElement): void {
+  toggle.addEventListener("click", () => {
+    details.hidden = !details.hidden;
+    toggle.setAttribute("aria-expanded", String(!details.hidden));
+  });
+}
+
 export default function subscribeScorecard<T extends BaseCityStats>(
   viewState: ViewStateManager,
   cities: ReadonlyMap<CityId, City<T>>,
@@ -80,7 +87,8 @@ export default function subscribeScorecard<T extends BaseCityStats>(
     ".scorecard-community-credit",
   );
   const lotsError = document.querySelector(".scorecard-lots-error");
-  const details = document.querySelector(".scorecard-accordion-content");
+  const detailsToggle = document.querySelector(".scorecard-details-toggle");
+  const details = document.querySelector<HTMLElement>(".scorecard-details");
   if (
     !container ||
     !name ||
@@ -88,9 +96,12 @@ export default function subscribeScorecard<T extends BaseCityStats>(
     !percentageDescription ||
     !communityCredit ||
     !lotsError ||
+    !detailsToggle ||
     !details
   )
     return;
+
+  initDetailsToggle(detailsToggle, details);
 
   viewState.subscribeToCity("update scorecard", (cityId) => {
     const values = scorecardFormatter(getCity(cities, cityId).stats);

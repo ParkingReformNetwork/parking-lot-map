@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { convertToChoicesJs } from "../src/js/header/city-picker/cityPickerContents";
-import type { SearchableCity } from "../src/js/header/city-picker/citySearch";
+import { convertToChoicesJs } from "../src/js/city-picker/cityPickerContents";
+import type { SearchableCity } from "../src/js/city-picker/citySearch";
 import { parseCityId } from "../src/js/model/cityId";
 
 function createCity(id: string, name: string): SearchableCity {

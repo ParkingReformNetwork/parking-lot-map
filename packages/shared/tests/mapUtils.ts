@@ -6,7 +6,7 @@ export async function openMap(page: Page, hash = ""): Promise<void> {
   await expect(page.locator(".scorecard-container")).toBeVisible();
 }
 
-/** Check that both the score card and the city picker show the city. */
+/** Check that the score card shows the city, and that the city picker marks it in its list. */
 export async function expectCity(
   page: Page | FrameLocator,
   name: string,
@@ -14,7 +14,9 @@ export async function expectCity(
   await expect(page.locator(".scorecard-title")).toHaveText(
     `Parking lots in ${name}`,
   );
-  await expect(page.locator(".choices__list--single")).toHaveText(name);
+  await expect(page.locator(".choices__item--choice.is-selected")).toHaveText(
+    name,
+  );
 }
 
 /**
@@ -35,7 +37,7 @@ export async function chooseCity(
   page: Page | FrameLocator,
   name: string,
 ): Promise<void> {
-  await page.locator(".choices").click();
+  await page.locator(".change-city-button").click();
   await page.locator(`.choices__item--choice >> text="${name}"`).click();
   await expectCity(page, name);
 }

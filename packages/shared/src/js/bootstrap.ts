@@ -1,7 +1,5 @@
-import initCityPicker, {
-  type CityPickerText,
-} from "./header/city-picker/cityPicker";
-import type { CityPickerContents } from "./header/city-picker/cityPickerContents";
+import initCityPicker, { type CityPickerText } from "./city-picker/cityPicker";
+import type { CityPickerContents } from "./city-picker/cityPickerContents";
 
 import {
   createCityBoundaries,

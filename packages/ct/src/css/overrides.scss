@@ -1,13 +1,16 @@
-@use "../../../shared/src/css/theme/breakpoints";
+// “Change district” is longer than “Change city”.
+.scorecard-button {
+  gap: 6px;
+  padding: 0 10px;
+}
 
-// Make the city picker wider on large breakpoints.
-.choices[data-type*="select-one"] {
-  .choices__inner {
-    @include breakpoints.gte-xs() {
-      width: 245px;
-    }
-    @include breakpoints.gte-sm() {
-      width: 270px;
-    }
+// Where the score card is narrower than its full width.
+@media screen and (max-width: 369px) {
+  .scorecard-button {
+    font-size: 15px;
+  }
+
+  .change-city-button svg {
+    display: none;
   }
 }
