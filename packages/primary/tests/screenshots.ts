@@ -41,12 +41,22 @@ test.describe("the whole page", () => {
 });
 
 test("score card with its details open", async ({ page }) => {
-  // A community map, for its warning and its link to the maintainer.
-  await openMap(page, "#city=arcata-ca");
+  // So tall that the details don't scroll.
+  await page.setViewportSize({ width: 390, height: 1000 });
+  await openMap(page);
   await page.click(".scorecard-accordion-toggle");
   await expectPartToMatch(
     page.locator(".scorecard-container"),
     "scorecard-details.png",
+  );
+});
+
+test("score card of a community map without a score", async ({ page }) => {
+  await openMap(page, "#city=arcata-ca");
+  await page.click(".scorecard-accordion-toggle");
+  await expectPartToMatch(
+    page.locator(".scorecard-container"),
+    "scorecard-details-community.png",
   );
 });
 

@@ -8,11 +8,20 @@
 @use "theme/zindex";
 @use "header";
 
+$top: calc(header.$header-height + spacing.$map-controls-margin-top);
+
 .scorecard-container {
   z-index: zindex.$scorecard;
   position: fixed;
   right: spacing.$map-controls-margin-x;
-  top: calc(header.$header-height + spacing.$map-controls-margin-top);
+  top: $top;
+
+  // On a short map, such as a phone in landscape, the details scroll.
+  max-height: calc(100dvh - $top - spacing.$map-controls-margin-top);
+  &:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+  }
 
   padding: 0;
   width: 260px;
@@ -33,8 +42,6 @@
 
   p {
     margin: 0;
-    padding-left: spacing.$container-edge-spacing;
-    padding-right: spacing.$container-edge-spacing;
   }
 }
 
@@ -53,6 +60,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  padding: 0 spacing.$container-edge-spacing;
 }
 
 .scorecard-percentage-description {
@@ -69,11 +77,23 @@
   font-size: typography.$font-size-3xl;
 }
 
+.scorecard-accordion {
+  margin-top: spacing.$container-edge-spacing;
+  min-height: spacing.$min-touch-target;
+  overflow-y: auto;
+  border-bottom-left-radius: borders.$border-radius;
+  border-bottom-right-radius: borders.$border-radius;
+}
+
 summary.scorecard-accordion-toggle {
+  // So that a visitor who scrolled the details can still close them.
+  position: sticky;
+  top: 0;
+  background-color: colors.$white;
+
   height: spacing.$min-touch-target;
   width: 100%;
   padding: 0;
-  margin-top: spacing.$container-edge-spacing;
 
   font-size: typography.$font-size-base;
   cursor: pointer;
@@ -92,10 +112,13 @@ summary.scorecard-accordion-toggle {
   border-right: 0;
   border-top: borders.$component-inner-divider;
   border-bottom: 0;
-  border-bottom-left-radius: borders.$border-radius;
-  border-bottom-right-radius: borders.$border-radius;
 
   @include mixins.hover-highlight;
+
+  // The details would cut off an outline around the outside.
+  &:focus-visible {
+    outline-offset: -3px;
+  }
 
   .scorecard-accordion-title {
     flex: 1;
@@ -127,23 +150,10 @@ details[open] > summary.scorecard-accordion-toggle {
   }
 }
 
-.scorecard-accordion-content {
-  border-top: borders.$component-inner-divider;
-  padding-top: spacing.$element-gap;
-
-  ul {
-    margin-left: spacing.$container-edge-spacing;
-    margin-right: spacing.$container-edge-spacing;
-    margin-bottom: spacing.$container-edge-spacing;
-    margin-top: spacing.$element-gap;
-  }
-}
-
-.community-contribution-warning {
+.scorecard-community-credit {
   font-size: typography.$font-size-sm;
   color: colors.$gray;
   margin-top: spacing.$element-gap;
-  margin-bottom: spacing.$element-gap;
   margin-left: spacing.$container-edge-spacing;
   margin-right: spacing.$container-edge-spacing;
 }
@@ -152,6 +162,10 @@ details[open] > summary.scorecard-accordion-toggle {
   margin-top: spacing.$container-edge-spacing;
   padding-top: spacing.$element-gap;
   border-top: borders.$component-inner-divider;
+
+  p {
+    padding: 0 spacing.$container-edge-spacing;
+  }
 
   button {
     min-height: spacing.$min-touch-target;

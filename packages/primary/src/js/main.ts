@@ -5,6 +5,8 @@ import createCityPickerContents from "./cityPicker";
 import { DATA_SET } from "./data";
 import formatScorecard from "./scorecard";
 
+const ALL_CITIES = [...DATA_SET.stats.values()];
+
 export default async function initApp(): Promise<void> {
   await bootstrapApp({
     data: DATA_SET,
@@ -13,7 +15,7 @@ export default async function initApp(): Promise<void> {
       searchPlaceholder: "Find a city or state",
       noMatches: "No matching cities",
     },
-    scorecardFormatter: formatScorecard,
+    scorecardFormatter: (stats) => formatScorecard(stats, ALL_CITIES),
     defaultCity: parseCityId("atlanta-ga"),
   });
 }

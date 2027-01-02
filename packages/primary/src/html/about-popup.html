@@ -63,7 +63,8 @@
           To calculate the score, we find the 10 urbanized areas with the
           closest population to the city’s own. An urbanized area includes a
           city and the built-up suburbs around it. We then compare the city’s
-          percentage with the median percentage of those 10.
+          percentage with the median percentage of those 10. The largest cities
+          have few others of their size, so some of their 10 are much smaller.
         </p>
         <p>
           The score is made for comparing the cities on this map. Please don’t
@@ -78,14 +79,17 @@
       ></include>
       <div class="about-popup-answer">
         <p>
-          We score only core cities, which are the clear center of their
-          urbanized area. Most cities without a score are one of these types:
+          A score needs similar cities to compare with. A city has no score for
+          one of these reasons:
         </p>
         <ul>
-          <li>Suburbs</li>
           <li>
-            Principal cities, which are large but are not the clear center of
-            their urbanized area, such as Fort Worth
+            It is not at the center of its region. For example, Dallas is the
+            center of the region that includes Fort Worth.
+          </li>
+          <li>
+            We have mapped too few cities of its size. For example, Anchorage
+            has a small urbanized area.
           </li>
         </ul>
       </div>
