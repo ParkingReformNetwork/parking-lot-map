@@ -1,6 +1,6 @@
 // Each look is captured once. The images of the whole page show how its parts fit together at each size, and the others
 // show one part each.
-import { expect, test } from "@playwright/test";
+import { expect, type FrameLocator, type Page, test } from "@playwright/test";
 import { openMap } from "@prn-parking-lots/shared/tests/mapUtils.ts";
 import {
   expectPartToMatch,
@@ -24,18 +24,37 @@ test.describe("the whole page", () => {
     await expect(page).toHaveScreenshot("page-phone.png");
   });
 
+  async function openEmbed(page: Page, url: string): Promise<FrameLocator> {
+    // Chromium lets only a page from this computer embed another one.
+    await page.goto("");
+    await page.setContent(
+      `<iframe src="${url}" style="position: fixed; inset: 0; width: 100%; height: 100%; border: 0"></iframe>`,
+    );
+    const map = page.frameLocator("iframe");
+    await waitForLots(map);
+    return map;
+  }
+
   test.describe("in an article", () => {
     // Between two of `_breakpoints.scss`, and at the height that the About popup recommends.
     test.use({ viewport: { width: 600, height: 525 } });
 
     test("has a full-screen button", async ({ page, baseURL }) => {
-      // Chromium lets only a page from this computer embed another one.
-      await page.goto("");
-      await page.setContent(
-        `<iframe src="${baseURL}" style="position: fixed; inset: 0; width: 100%; height: 100%; border: 0"></iframe>`,
-      );
-      await waitForLots(page.frameLocator("iframe"));
+      await openEmbed(page, baseURL!);
       await expect(page).toHaveScreenshot("page-embed.png");
+    });
+  });
+
+  test.describe("on parkingreform.org", () => {
+    // The size there on a laptop.
+    test.use({ viewport: { width: 1230, height: 600 } });
+
+    test("has room for the open details", async ({ page, baseURL }) => {
+      const map = await openEmbed(page, baseURL!);
+      await map.locator(".scorecard-accordion-toggle").click();
+      // Otherwise, the mouse highlights the toggle.
+      await page.mouse.move(0, 0);
+      await expect(page).toHaveScreenshot("page-embed-wide.png");
     });
   });
 });

@@ -38,14 +38,15 @@ has CSS and wording to start from.
   the free area changes.
 - **The score card holds the picker and the buttons**, and the picker is also its title. There is no header bar, which gives the map
   68px of height, and the city's name shows once. *Rejected: a picker and buttons that float on the map, because the name shows twice
-  and small screens lose more map.*
+  and small screens lose more map.* The full-screen link is with the map's own controls instead, since a third button would leave the
+  picker too little room.
 - **The picker has a border, so that it looks like a field.** *Rejected: the bare name with an arrow, which is easy to miss, and a
   “Change” link, which adds a line under long names.*
 - **“parkingreform.org” replaces “Parking Reform Network” in the footer**, so that a screenshot says where it came from without
   covering more map. *Rejected: the address under the logo, for the space it takes.*
-- **A chosen city stays clear of the score card and the footer.** `map/freeArea.ts` measures `.scorecard-container` down to the bottom of
-  its `<summary>`, so a change to the card keeps both. The card has to show the new city before the map moves. The middle of that free
-  area, not of the map, decides which city is chosen and where the zoom buttons zoom.
+- **A chosen city stays clear of the score card and the footer**, and beside the card, of the map's buttons. `map/freeArea.ts` measures
+  `.scorecard-container` down to the bottom of its `<summary>`, so a change to the card keeps both. The card has to show the new city before
+  the map moves. The middle of that free area, not of the map, decides which city is chosen and where the zoom buttons zoom.
 - **Leaflet and the map of the whole country stay.** *Rejected: a page for one city at a time without them, because visitors would lose the
   street names, the satellite images, and the way to the next city.*
 - **No new dependency**, and no change to the map's tiles.

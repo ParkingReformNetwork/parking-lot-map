@@ -9,11 +9,9 @@ function isIFrame(): boolean {
   }
 }
 
-/** Shows the link only in an iframe, since it is redundant elsewhere. _header.scss also hides it on small screens. */
+/** Shows the link only in an iframe, since it is redundant elsewhere. _full-screen.scss also hides it on small screens. */
 export default function initFullScreenLink(viewState: ViewStateManager): void {
-  const link = document.querySelector<HTMLAnchorElement>(
-    ".header-full-screen-icon-container",
-  );
+  const link = document.querySelector<HTMLAnchorElement>(".full-screen-link");
   if (!link || !isIFrame()) return;
 
   viewState.subscribeToCity("update full-screen link", (cityId) => {

@@ -3,7 +3,6 @@ import initCityPicker, {
   type CityPickerText,
 } from "./header/city-picker/cityPicker";
 import type { CityPickerContents } from "./header/city-picker/cityPickerContents";
-import initFullScreenLink from "./header/fullScreen";
 import initShareButton from "./header/share";
 
 import {
@@ -11,6 +10,7 @@ import {
   setCityOnBoundaryClick,
 } from "./map/cityBoundaries";
 import { createMap } from "./map/createMap";
+import initFullScreenLink from "./map/fullScreen";
 import { fadeOutsideCities } from "./map/outsideCities";
 import ParkingLotLoader from "./map/ParkingLotLoader";
 import {

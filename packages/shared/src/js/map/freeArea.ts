@@ -1,6 +1,6 @@
 /**
- * The part of the map where a whole city shows, clear of the score card and the footer. It may be beside the score card
- * or below it, whichever shows the city larger.
+ * The part of the map where a whole city shows, clear of the score card and the footer. It may be below the score card, or
+ * between it and the map's buttons, whichever shows the city larger.
  */
 import { type LeafletMap, Point, type Polygon } from "leaflet";
 
@@ -28,6 +28,8 @@ export function findFreeAreas(
   map: Size,
   /** Measured from the top left corner of the map. */
   card: { left: number; bottom: number },
+  /** The right edge of the map's buttons, from the left of the map. */
+  buttonsRight: number,
   footerHeight: number,
 ): Padding[] {
   const edges = {
@@ -36,7 +38,11 @@ export function findFreeAreas(
     bottom: footerHeight + MARGIN,
     left: MARGIN,
   };
-  const besideCard = { ...edges, right: map.width - card.left + MARGIN };
+  const besideCard = {
+    ...edges,
+    right: map.width - card.left + MARGIN,
+    left: buttonsRight + MARGIN,
+  };
   const belowCard = { ...edges, top: card.bottom + MARGIN };
 
   const withRoom = [besideCard, belowCard].filter(
@@ -54,9 +60,10 @@ function measureFreeAreas(map: LeafletMap): Padding[] {
   // The details stay open from one city to the next, and would leave almost no room on a phone. So measure the card as
   // if they were closed.
   const cardEnd = card?.querySelector("summary");
+  const buttons = container.querySelector(".leaflet-control-zoom");
   const footer = container.querySelector(".leaflet-control-attribution");
   // Leaflet's timers can still move the map after the page's content was replaced.
-  if (!card || !cardEnd || !footer) {
+  if (!card || !cardEnd || !buttons || !footer) {
     return [{ top: 0, right: 0, bottom: 0, left: 0 }];
   }
   return findFreeAreas(
@@ -65,6 +72,7 @@ function measureFreeAreas(map: LeafletMap): Padding[] {
       left: card.getBoundingClientRect().left - mapRect.left,
       bottom: cardEnd.getBoundingClientRect().bottom - mapRect.top,
     },
+    buttons.getBoundingClientRect().right - mapRect.left,
     footer.getBoundingClientRect().height,
   );
 }

@@ -1,5 +1,4 @@
 @use "theme/borders";
-@use "theme/breakpoints";
 @use "theme/colors";
 @use "theme/spacing";
 @use "theme/icons";
@@ -33,13 +32,6 @@ $map-controls-width: spacing.$min-touch-target + 2px;
   // So that the open list covers the layers menu.
   &:has(.choices.is-open) {
     z-index: zindex.$city-picker;
-  }
-
-  // Where the full-screen link shows, the picker keeps its width.
-  @include breakpoints.gte-xs {
-    &:has(.header-full-screen-icon-container:not([hidden])) {
-      width: 300px + spacing.$min-touch-target;
-    }
   }
 
   background-color: colors.$white;

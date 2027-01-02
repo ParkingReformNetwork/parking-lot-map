@@ -1,0 +1,43 @@
+@use "theme/breakpoints";
+@use "theme/colors";
+@use "theme/icons";
+@use "theme/mixins";
+@use "theme/spacing";
+@use "theme/zindex";
+@use "controls";
+
+// Not in the score card, where a third button would leave the picker too little room.
+.full-screen-link {
+  position: absolute;
+  left: spacing.$map-controls-margin-x;
+  top: calc(
+    controls.$layers-control-top + controls.$layers-control-height +
+      spacing.$map-controls-margin-top
+  );
+  // The open layers menu covers it.
+  z-index: zindex.$logo;
+
+  @include mixins.icon-button-container;
+  box-sizing: content-box;
+  background-color: colors.$white;
+  @include mixins.panel-border;
+  @include mixins.hover-highlight;
+
+  svg {
+    color: colors.$gray;
+    height: icons.$icon-size-md;
+    width: icons.$icon-size-md;
+  }
+
+  // We don't show the link on small screens because it takes up
+  // too much screen real estate, and it's not very useful to see
+  // the map in full-screen vs iframe if you're on such a small screen.
+  //
+  // fullScreen.ts shows the link only in an iframe.
+  display: none;
+  @include breakpoints.gte-xs {
+    &:not([hidden]) {
+      display: inline-flex;
+    }
+  }
+}

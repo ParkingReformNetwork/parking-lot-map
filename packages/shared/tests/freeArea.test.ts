@@ -7,11 +7,12 @@ test.describe("findFreeAreas()", () => {
     const areas = findFreeAreas(
       { width: 1200, height: 600 },
       { left: 900, bottom: 180 },
+      54,
       20,
     );
 
     expect(areas).toEqual([
-      { top: 8, right: 308, bottom: 28, left: 8 },
+      { top: 8, right: 308, bottom: 28, left: 62 },
       { top: 188, right: 8, bottom: 28, left: 8 },
     ]);
   });
@@ -20,6 +21,7 @@ test.describe("findFreeAreas()", () => {
     const areas = findFreeAreas(
       { width: 375, height: 457 },
       { left: 107, bottom: 172 },
+      54,
       36,
     );
 
@@ -30,16 +32,18 @@ test.describe("findFreeAreas()", () => {
     const areas = findFreeAreas(
       { width: 667, height: 300 },
       { left: 379, bottom: 172 },
+      54,
       20,
     );
 
-    expect(areas).toEqual([{ top: 8, right: 296, bottom: 28, left: 8 }]);
+    expect(areas).toEqual([{ top: 8, right: 296, bottom: 28, left: 62 }]);
   });
 
   test("returns the whole map when neither area has room", () => {
     const areas = findFreeAreas(
       { width: 335, height: 250 },
       { left: 67, bottom: 172 },
+      54,
       36,
     );
 

@@ -6,6 +6,15 @@
 @use "theme/zindex";
 
 $label-font-size: typography.$font-size-md;
+$zoom-controls-height: calc(
+  (spacing.$min-touch-target * 2) + (borders.$border-thickness * 3)
+);
+$layers-control-top: calc(
+  (spacing.$map-controls-margin-top * 2) + $zoom-controls-height
+);
+$layers-control-height: calc(
+  spacing.$min-touch-target + (borders.$border-thickness * 2)
+);
 
 .leaflet-left .leaflet-control {
   margin-left: spacing.$map-controls-margin-x;
@@ -56,10 +65,8 @@ $label-font-size: typography.$font-size-md;
 }
 
 #map > div.leaflet-control-container > div.leaflet-top.leaflet-right {
-  $zoom-controls-height: calc(
-    (spacing.$min-touch-target * 2) + (borders.$border-thickness * 3)
-  );
-  top: calc(spacing.$map-controls-margin-top + $zoom-controls-height);
+  // The layers control adds its own margin.
+  top: calc($layers-control-top - spacing.$map-controls-margin-top);
   margin-left: spacing.$map-controls-margin-x;
   right: auto;
 }
