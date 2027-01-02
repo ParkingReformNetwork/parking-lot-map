@@ -1,42 +1,62 @@
 @use "theme/borders";
+@use "theme/breakpoints";
 @use "theme/colors";
+@use "theme/mixins";
 @use "theme/spacing";
 @use "theme/typography";
-@use "theme/zindex";
 
 .choices {
+  // So that the list is as wide as the card, rather than the picker.
+  position: static;
+  flex: 1;
+  min-width: 0;
   margin-bottom: 0;
 }
 
 .choices[data-type*="select-one"] {
   .choices__inner {
+    @include mixins.flex-center($justify: space-between);
+    @include mixins.panel-border;
+    gap: 6px;
+    min-height: spacing.$min-touch-target;
+    padding: 3px 8px 3px 6px;
+
+    background-color: colors.$white;
     color: colors.$black;
     font-size: typography.$font-size-base;
-    line-height: typography.$line-height-snug; // To vertically center the text.
+    font-weight: 600;
+    line-height: typography.$line-height-snug;
 
-    height: spacing.$min-touch-target;
-    width: 220px;
-
-    border-top-left-radius: borders.$border-radius;
-    border-top-right-radius: borders.$border-radius;
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
-
-    // Ensure the city picker does not ever make the header too tall if we have long
-    // entries. Note that the scorecard will already show the full title of the
-    // selected city.
-    .choices__list--single .choices__item--selectable {
-      white-space: nowrap;
-      overflow: hidden;
-      width: 95%;
+    @include breakpoints.gte-xs {
+      font-size: typography.$font-size-md;
     }
+
+    @include mixins.hover-highlight;
   }
 
-  &:not(.is-open) {
-    .choices__inner {
-      border-bottom-left-radius: borders.$border-radius;
-      border-bottom-right-radius: borders.$border-radius;
-    }
+  &:focus-visible .choices__inner {
+    outline: 2px solid colors.$black;
+    outline-offset: -2px;
+  }
+
+  // Choices.js places its own arrow with the same box as the list.
+  &::after {
+    display: none;
+  }
+  .choices__inner::after {
+    content: "";
+    flex: none;
+    border: 5px solid transparent;
+    border-top-color: colors.$gray;
+    margin-top: 5px;
+  }
+  &.is-open .choices__inner::after {
+    border-color: transparent transparent colors.$gray;
+    margin-top: -5px;
+  }
+
+  .choices__list--single {
+    padding: 0;
   }
 
   .choices__input {
@@ -60,9 +80,20 @@ div.choices__item.choices__item--choice.choices__item--selectable {
 
 .choices__list--dropdown,
 .choices__list[aria-expanded] {
-  z-index: zindex.$city-picker;
+  // Over the rest of the score card.
+  z-index: 1;
+  // Over the card's border.
+  left: -(borders.$border-thickness);
+  width: calc(100% + (borders.$border-thickness * 2));
   color: colors.$black;
   // Choices.js breaks a long name in the middle of a word.
   word-break: normal;
   overflow-wrap: anywhere;
+}
+
+// On a short map, such as a phone in landscape, the whole list still fits. What is above it takes up to 150px, with a
+// name on three lines.
+.choices__list--dropdown .choices__list,
+.choices__list[aria-expanded] .choices__list {
+  max-height: min(300px, 100dvh - 160px);
 }

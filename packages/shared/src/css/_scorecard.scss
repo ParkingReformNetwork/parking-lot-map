@@ -6,50 +6,51 @@
 @use "theme/mixins";
 @use "theme/typography";
 @use "theme/zindex";
-@use "header";
 
-$top: calc(header.$header-height + spacing.$map-controls-margin-top);
+// The zoom buttons and their border.
+$map-controls-width: spacing.$min-touch-target + 2px;
 
 .scorecard-container {
   z-index: zindex.$scorecard;
   position: fixed;
   right: spacing.$map-controls-margin-x;
-  top: $top;
+  top: spacing.$map-controls-margin-top;
 
   // On a short map, such as a phone in landscape, the details scroll.
-  max-height: calc(100dvh - $top - spacing.$map-controls-margin-top);
+  max-height: calc(100dvh - (spacing.$map-controls-margin-top * 2));
   &:not([hidden]) {
     display: flex;
     flex-direction: column;
   }
 
   padding: 0;
-  width: 260px;
+  // On a narrow map, whatever the map's controls leave.
+  width: min(
+    300px,
+    100vw - $map-controls-width - (spacing.$map-controls-margin-x * 3)
+  );
+
+  // So that the open list covers the layers menu.
+  &:has(.choices.is-open) {
+    z-index: zindex.$city-picker;
+  }
+
+  // Where the full-screen link shows, the picker keeps its width.
+  @include breakpoints.gte-xs {
+    &:has(.header-full-screen-icon-container:not([hidden])) {
+      width: 300px + spacing.$min-touch-target;
+    }
+  }
 
   background-color: colors.$white;
   color: colors.$black;
 
   @include mixins.panel-border;
 
-  @include breakpoints.gte-xs {
-    width: 280px;
-  }
-
   p {
     margin: 0;
     font-size: typography.$font-size-base;
   }
-}
-
-.scorecard-title {
-  margin-top: spacing.$container-edge-spacing;
-  margin-bottom: spacing.$element-gap;
-  margin-left: spacing.$container-edge-spacing;
-  margin-right: spacing.$container-edge-spacing;
-  line-height: typography.$line-height-snug;
-
-  font-weight: typography.$font-weight-bold;
-  font-size: typography.$font-size-md;
 }
 
 .scorecard-headline {
@@ -77,6 +78,14 @@ $top: calc(header.$header-height + spacing.$map-controls-margin-top);
   margin-top: spacing.$container-edge-spacing;
   min-height: spacing.$min-touch-target;
   overflow-y: auto;
+
+  // A shadow at the bottom while there is more to scroll to, since phones hide the scroll bar. The first background moves
+  // with the details, and covers the shadow at their end.
+  background:
+    linear-gradient(transparent, colors.$white 75%) bottom / 100% 40px no-repeat
+      local,
+    linear-gradient(transparent, rgb(0 0 0 / 25%)) bottom / 100% 14px no-repeat;
+
   border-bottom-left-radius: borders.$border-radius;
   border-bottom-right-radius: borders.$border-radius;
 }

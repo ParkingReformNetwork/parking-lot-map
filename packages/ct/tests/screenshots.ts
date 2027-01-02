@@ -4,7 +4,7 @@ import { waitForLots } from "@prn-parking-lots/shared/tests/screenshotUtils.ts";
 
 test.use({ viewport: { width: 1280, height: 800 } });
 
-// One image holds all that looks different from the primary app: the wider picker, and the score card's details.
+// One image holds all that looks different from the primary app: the score card's details.
 test("the whole page, with the score card's details open", async ({ page }) => {
   await openMap(page);
   await waitForLots(page);

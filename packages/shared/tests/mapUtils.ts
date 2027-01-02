@@ -11,7 +11,7 @@ export async function expectCity(
   page: Page | FrameLocator,
   name: string,
 ): Promise<void> {
-  await expect(page.locator(".scorecard-title")).toHaveText(
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     `Parking lots in ${name}`,
   );
   await expect(page.locator(".choices__list--single")).toHaveText(name);

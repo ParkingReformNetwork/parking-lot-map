@@ -136,3 +136,13 @@ test("the picker says when no city matches", async ({ page }) => {
     "No matching cities",
   );
 });
+
+test("the picker's whole list fits on a short map", async ({ page }) => {
+  // A phone in landscape, without the browser's own bars.
+  await page.setViewportSize({ width: 844, height: 340 });
+  await openMap(page);
+  await page.click(".choices");
+  await expect(page.locator(".choices__list--dropdown")).toBeInViewport({
+    ratio: 1,
+  });
+});

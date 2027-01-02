@@ -1,39 +1,27 @@
 @use "theme/breakpoints";
 @use "theme/colors";
-@use "theme/spacing";
 @use "theme/icons";
 @use "theme/mixins";
 
-// We don't use $container-edge-spacing to save vertical space.
-$header-y-padding: spacing.$element-gap;
-$header-border-bottom-size: 4px;
-$header-height: calc(
-  spacing.$min-touch-target + ($header-y-padding * 2) +
-    $header-border-bottom-size
-);
-
-.top-header {
-  width: 100%;
+.scorecard-top-row {
+  // The picker's list opens under this row.
+  position: relative;
   display: flex;
   align-items: center;
-
-  padding: $header-y-padding spacing.$element-gap;
-
-  background-color: colors.$gray;
-  border-bottom: $header-border-bottom-size solid colors.$teal;
+  padding: 8px 2px 12px 8px;
 }
 
 .header-icons {
+  flex: none;
   display: flex;
-  margin-left: auto;
 }
 
 .header-icon-container {
   @include mixins.icon-button-container;
-  @include mixins.hover-highlight(colors.$hover-gray);
+  @include mixins.hover-highlight;
 
   svg {
-    color: colors.$white;
+    color: colors.$gray;
     height: icons.$icon-size-md;
     width: icons.$icon-size-md;
   }

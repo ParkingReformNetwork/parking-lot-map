@@ -4,15 +4,15 @@
 @use "theme/spacing";
 @use "theme/typography";
 @use "theme/zindex";
-@use "header";
 
 $label-font-size: typography.$font-size-md;
-$zoom-controls-top-offset: calc(
-  58px + spacing.$map-controls-margin-top - header.$header-height
-);
 
 .leaflet-left .leaflet-control {
   margin-left: spacing.$map-controls-margin-x;
+}
+
+.leaflet-top .leaflet-control {
+  margin-top: spacing.$map-controls-margin-top;
 }
 
 .leaflet-control-zoom.leaflet-bar.leaflet-control,
@@ -21,8 +21,6 @@ $zoom-controls-top-offset: calc(
 }
 
 .leaflet-control-zoom.leaflet-bar {
-  top: $zoom-controls-top-offset;
-
   a {
     width: spacing.$min-touch-target;
     height: spacing.$min-touch-target;
@@ -59,11 +57,9 @@ $zoom-controls-top-offset: calc(
 
 #map > div.leaflet-control-container > div.leaflet-top.leaflet-right {
   $zoom-controls-height: calc(
-    (spacing.$min-touch-target * 2) + borders.$border-thickness
+    (spacing.$min-touch-target * 2) + (borders.$border-thickness * 3)
   );
-  top: calc(
-    $zoom-controls-top-offset + $zoom-controls-height + spacing.$element-gap
-  );
+  top: calc(spacing.$map-controls-margin-top + $zoom-controls-height);
   margin-left: spacing.$map-controls-margin-x;
   right: auto;
 }

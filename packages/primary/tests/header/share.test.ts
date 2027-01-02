@@ -42,7 +42,7 @@ test.describe("the share button in another site's iframe", () => {
       `<iframe src="${baseURL}" width="100%" height="525px"></iframe>`,
     );
     const map = page.frameLocator("iframe");
-    await expect(map.locator(".scorecard-title")).toBeVisible();
+    await expect(map.locator(".scorecard-container")).toBeVisible();
     // Otherwise, a slow computer could miss the tick and the announcement, which go away after a second.
     await page.clock.pauseAt(Date.now() + 60_000);
     return map;

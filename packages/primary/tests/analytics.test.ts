@@ -26,6 +26,6 @@ test("the map does not wait for analytics", async ({ page }) => {
 
   await page.goto("");
 
-  await expect(page.locator(".scorecard-title")).toBeVisible();
+  await expect(page.locator(".scorecard-container")).toBeVisible();
   await analyticsRequest;
 });

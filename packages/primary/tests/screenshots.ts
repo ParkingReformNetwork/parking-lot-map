@@ -60,6 +60,17 @@ test("score card of a community map without a score", async ({ page }) => {
   );
 });
 
+test("score card whose details scroll", async ({ page }) => {
+  // A phone in landscape.
+  await page.setViewportSize({ width: 844, height: 340 });
+  await openMap(page);
+  await page.click(".scorecard-accordion-toggle");
+  await expectPartToMatch(
+    page.locator(".scorecard-container"),
+    "scorecard-details-scroll.png",
+  );
+});
+
 test("score card of a city whose parking lots didn't load", async ({
   page,
 }) => {

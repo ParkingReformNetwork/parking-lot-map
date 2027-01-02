@@ -8,8 +8,6 @@ a phone and in a 525px-tall embed, and still make sense as a screenshot on socia
 An interactive prototype of what was chosen is at https://claude.ai/artifact/98ezAfZFCdrMsByhb91g1e (private to Eric). Its source
 has CSS and wording to start from.
 
-What gets in the way today: **the city's name shows twice**, in the city picker and in the score card.
-
 ## Decisions
 
 - **Red means parking, and nothing else.** The boundary is dark gray, since the percentage is large and in the lots' red. *Rejected:
@@ -38,9 +36,9 @@ What gets in the way today: **the city's name shows twice**, in the city picker 
 - **Zoomed out, the cities stay red and nothing fades.** In a trial, gray boundaries were hard to find on a map of the US or of
   Connecticut. On every screen from 335×525 up, a chosen city is shown closer than zoom 12, so the fade starts there. Keep that true when
   the free area changes.
-- **The header bar goes, and its contents move into the score card**, where the picker is also the title. That gives the map 68px of
-  height, and the city's name shows once. *Rejected: a picker and buttons that float on the map, because the name shows twice and
-  small screens lose more map.*
+- **The score card holds the picker and the buttons**, and the picker is also its title. There is no header bar, which gives the map
+  68px of height, and the city's name shows once. *Rejected: a picker and buttons that float on the map, because the name shows twice
+  and small screens lose more map.*
 - **The picker has a border, so that it looks like a field.** *Rejected: the bare name with an arrow, which is easy to miss, and a
   “Change” link, which adds a line under long names.*
 - **“parkingreform.org” replaces “Parking Reform Network” in the footer**, so that a screenshot says where it came from without
@@ -53,24 +51,7 @@ What gets in the way today: **the city's name shows twice**, in the city picker 
 - **No new dependency**, and no change to the map's tiles.
 - The Parking Reform Map shares `css/theme/`, so add to it, but don't remove what this page stops using.
 
-## PR 1: Move the header into the score card
-
-- `header.html` goes away. The picker, the About button, the link button and the full-screen link form the first row of
-  `scorecard.html`. The `<h1>` becomes `sr-only` as a whole. The benchmark waits for the
-  name in its `.scorecard-name`.
-- **The picker**: a 1px border, and the city's name in semibold, 16px on small screens and 18px on others. A long name wraps, where today
-  it is cut off. Its list is as wide as the card. `ct`'s `overrides.scss` only sets the picker's width, so it goes away.
-- **The card** is 300px wide, or whatever the map's controls leave on a narrower screen. Every button stays at least 44px. At 335px, that
-  leaves about 160px for the picker. Every name fits there at 16px, in up to two lines on the main map, and three for 9 of
-  Connecticut's. At 18px, three names there have a word that is too wide.
-- From 480px, an embed also has the full-screen link, so check that the picker still has room.
-- The offsets in `_controls.scss` and `_scorecard.scss` no longer need `$header-height`. The card's `$top` also limits its height, so
-  that the details scroll on a short map. Check the order in `_zindex.scss`: the open list covers the rest of the card.
-- The footer's prefix becomes “parkingreform.org”, and leads to that address rather than to the donation page.
-- Expect every screenshot but the About popup and the layers menu to change.
-- By hand, on an iPhone: the list opens, the keyboard doesn't zoom the page, and the card isn't under the notch in landscape.
-
-## PR 2: Name the code after the new layout
+## PR 1: Name the code after the new layout
 
 - `packages/shared/src/js/header/`, `primary`'s `tests/header/`, `_header.scss` and the `header-` classes name a part of the page that is
   gone. Move them in with the score card, with no other change.
@@ -95,6 +76,8 @@ What a trial in the app showed:
 
 - **Open:** the About popup's closed answers were never checked with find in page. Chrome and Firefox should open them, and Safari only
   partly supports that, so see what it does.
+- **Open:** the picker in the score card was never tried on an iPhone. Its list should open, the keyboard shouldn't zoom the page, and
+  the card shouldn't be under the notch in landscape.
 - For each PR, `pnpm lint && pnpm check && pnpm test`. Then build both apps, and run `test-dist` and `pnpm screenshots:update` for each.
 - Open both maps at 335×600, 375×525, 390×844, 1230×600, 1200×675 and 1440×900. 1230×600 is the embed on parkingreform.org on a
   laptop, where the open card has to fit without scrolling. Try Atlanta, Newark, Connecticut's “Manchester - Lower Main”, which
