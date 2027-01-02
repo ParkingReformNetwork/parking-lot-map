@@ -91,15 +91,13 @@ What gets in the way today:
 - Test: the class is there for a chosen city, and gone after zooming out.
 - The screenshots have no tiles, so they don't show the fade. Look at both base layers by hand.
 
-## PR 5: Make the percentage the score card's headline
+## PR 5 (done): Make the percentage the score card's headline
 
-- The card reads “Atlanta, GA”, then a large “26%” beside “of the central city is parking lots and garages”. This also ends the line
-  break in “off-street”, and says what the map shows: it leaves out underground parking.
-- Keep “Parking lots in” in the `<h1>` for screen readers, with `sr-only`. `expectCity()` and the benchmark keep working.
-- The number and its sentence stay one paragraph, so that the live region reads them together.
-- The red needs a contrast of 4.5 to 1 on white. `#d90000` has 5.3, where the lots' own red on the map has less than 3.
-- “Additional details” becomes “Details”.
-- `formatHeader()` returns the percentage and the rest of the sentence separately. Update its tests.
+- The card reads “Atlanta, GA”, then a large “26%” beside “of the central city is parking lots and garages”.
+- The percentage is a share of 75% of the land, so the lots cover 19.6% of what the boundary of Atlanta holds. The FAQ explains that.
+  *Rejected: “not counting streets” in the card, because it looks bad on its own line, and inside the sentence it takes six lines on a
+  phone.*
+- The `<h1>` keeps “Parking lots in” for screen readers, and `.scorecard-name` holds the name alone, which the benchmark waits for.
 
 ## PR 6: Lay the score card's details out in rows
 
