@@ -6,9 +6,8 @@ const CITIES_ON_EACH_SIDE = 5;
  * Returns the 10 cities that a city's parking score compares it with: the 5 whose urbanized areas have the next larger
  * populations, and the 5 with the next smaller.
  *
- * The scores are calculated outside this repository, and the methodology says only that the 10 are the closest in
- * population. *Rejected: the 10 smallest differences in population, because the published scores fit them less well. St.
- * Louis would have more parking than most of its 10, with a score of 50.*
+ * The scores are calculated in a spreadsheet, as the FAQ describes. *Rejected: the 10 smallest differences in population,
+ * because the spreadsheet doesn't use them. St. Louis would have more parking than most of its 10, with a score of 50.*
  */
 export function findSimilarCities(
   city: CityStats,

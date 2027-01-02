@@ -23,7 +23,7 @@ What gets in the way today: **the city's name shows twice**, in the city picker 
   never suggest that a city is doing fine. *Rejected: “More parking than similar cities” under the percentage, because half of the cities
   would say “Less”.*
 - **The comparison shows the 10 cities themselves**, as bars from the least parking to the most, with this city dark. They are the 10 that
-  the parking score uses, so nobody has to know what a median is. `primary`'s `comparison.ts` says how we know which 10. *Rejected: a bar
+  the parking score uses, so nobody has to know what a median is. `primary`'s `comparison.ts` finds them. *Rejected: a bar
   filled to the score with a mark at 50, because the mark isn't clear, and the score in a grid with the other figures, which doesn't say
   what it compares.*
 - **The score stays as a line of text**, since the FAQ and parkingreform.org explain it.
