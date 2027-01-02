@@ -7,7 +7,7 @@ import {
 
 /** Wait for the parking lots, which load after the page. */
 export async function waitForLots(page: Page | FrameLocator): Promise<void> {
-  await expect(page.locator('path[fill="#FF0000"]').first()).toBeAttached();
+  await expect(page.locator(".parking-lot").first()).toBeAttached();
 }
 
 /**

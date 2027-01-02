@@ -12,9 +12,6 @@ export const STYLES = {
     fillOpacity: 0.6,
   },
   parkingLots: {
-    fillColor: "#FF0000",
-    color: "#FF0000",
-    weight: 1,
-    fillOpacity: 0.6,
+    className: "parking-lot",
   },
 };

@@ -32,7 +32,7 @@ export function fadeOutsideCities(
   map: LeafletMap,
   boundaries: CityBoundaries,
 ): void {
-  // In a pane of its own, because the parking lots move to the back of theirs whenever more of them load.
+  // In a pane of its own, so that the parking lots stay over it.
   const pane = "outsideCities";
   map.createPane(pane);
   new Polygon(findOutsideCities(boundaries), {

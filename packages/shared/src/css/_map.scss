@@ -16,10 +16,51 @@ main {
   isolation: auto;
 }
 
-// Between the map's background and its boundaries and parking lots.
+// From the back: the map's background, this fade, the parking lots, and the boundaries.
 .leaflet-outsideCities-pane {
   z-index: 300;
   visibility: hidden;
+}
+
+.leaflet-parkingLots-pane {
+  z-index: 350;
+
+  // Lets the street names show over the lots. Unlike `multiply`, it keeps one red over buildings and open ground.
+  mix-blend-mode: darken;
+}
+
+.parking-lot {
+  fill: colors.$parking-red;
+  fill-opacity: 1;
+  stroke: none;
+}
+
+// See-through, because the parked cars are how people check that a lot is one.
+.is-satellite {
+  .leaflet-parkingLots-pane {
+    mix-blend-mode: normal;
+  }
+
+  .parking-lot {
+    fill: #f00;
+    fill-opacity: 0.6;
+    stroke: #f00;
+    stroke-width: 1px;
+  }
+}
+
+// Draws every street in white on light gray land, and the names nearly black, so that only the lots have a color.
+//
+// Stadia draws main streets in yellow and orange, which plain `grayscale()` makes as dark as buildings. Turning the hues
+// first, and saturating them, makes those the brightest colors instead. Halving the brightness leaves room for that, and
+// the last two steps undo it.
+//
+// This is on each tile because the pane has no size of its own, and WebKit then ignores the filter.
+//
+// *Rejected: an SVG filter, which could say this directly, because dragging the map stutters with it in WebKit.*
+.street-tiles .leaflet-tile {
+  filter: hue-rotate(110deg) brightness(0.5) saturate(5) grayscale(1)
+    brightness(1.6) contrast(1.7);
 }
 
 .is-city-zoom {
@@ -30,7 +71,7 @@ main {
   // Red only means parking.
   .city-boundary {
     stroke: colors.$gray;
-    stroke-width: 3px;
+    stroke-width: 2px;
   }
 }
 
