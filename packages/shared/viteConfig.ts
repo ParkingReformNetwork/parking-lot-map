@@ -36,10 +36,11 @@ function htmlIncludes(): Plugin {
   return {
     name: "html-includes",
     configureServer({ watcher, ws }) {
-      // Vite watches only the app's `src/` and the modules it imports, and an included file is neither.
+      // Vite watches only the app's `src/` and the modules it imports, and a shared include is neither.
       watcher.add(INCLUDES_DIR);
       watcher.on("change", (file) => {
-        if (file.startsWith(INCLUDES_DIR)) ws.send({ type: "full-reload" });
+        // For an include in the app's `src/`, Vite would reload only a browser that has that file open as a page.
+        if (file.endsWith(".html")) ws.send({ type: "full-reload" });
       });
     },
     transformIndexHtml: {
