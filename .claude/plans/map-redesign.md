@@ -43,12 +43,14 @@ What gets in the way today:
 - **No new dependency**, and no change to the map's tiles.
 - The Parking Reform Map shares `css/theme/`, so add to it, but don't remove what this page stops using.
 
-## PR 1: Keep the zoom when a visitor taps the city they are in
+## PR 1 (done): Keep the zoom when a visitor taps the city they are in
 
 - In `setCityOnBoundaryClick()`, do nothing when the city is already chosen and the map is at least as close as the whole city needs.
   Tapping another city, or the same one from further out, works as today.
 - Test in `map/position.test.ts`: after zooming in, a click on the boundary keeps the zoom. “shows the city as on the first load” stays,
   and covers the click from further out.
+- For PR 3: the click compares the zoom with `getBoundsZoom()` of the whole map. Once `snapToCity()` keeps clear of the score card, both
+  have to use the same zoom, or a tap just after zooming in could still move the map.
 
 ## PR 2 (done): Turn the FAQ into accordions
 
