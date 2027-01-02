@@ -5,6 +5,7 @@ import {
   expectOnScreen,
   openMap,
   setZoom,
+  zoomIn,
   zoomOut,
 } from "@prn-parking-lots/shared/tests/mapUtils.ts";
 
@@ -18,6 +19,14 @@ async function dragMap(page: Page, distance: number): Promise<void> {
   await page.mouse.down();
   await page.mouse.move(600 + distance, 500, { steps: 5 });
   await page.mouse.up();
+}
+
+function readView(page: Page): Promise<string> {
+  return page.evaluate(() => {
+    const { map } = window.mapTestHandles!;
+    const { lat, lng } = map.getCenter();
+    return `${lat.toFixed(3)}, ${lng.toFixed(3)}, zoom ${map.getZoom()}`;
+  });
 }
 
 test("moving the map chooses the city closest to its center", async ({
@@ -47,21 +56,29 @@ test.describe("clicking a city's boundary", () => {
   });
 
   test("shows the city as on the first load", async ({ page }) => {
-    const readView = () =>
-      page.evaluate(() => {
-        const { map } = window.mapTestHandles!;
-        const { lat, lng } = map.getCenter();
-        return `${lat.toFixed(3)}, ${lng.toFixed(3)}, zoom ${map.getZoom()}`;
-      });
     await openMap(page);
-    const firstView = await readView();
+    const firstView = await readView(page);
 
     // Close enough that Leaflet animates the way back.
     await zoomOut(page, 3);
-    expect(await readView()).not.toEqual(firstView);
+    expect(await readView(page)).not.toEqual(firstView);
     await page.locator("#atlanta-ga").click({ force: true });
 
-    await expect.poll(readView).toEqual(firstView);
+    await expect.poll(() => readView(page)).toEqual(firstView);
+  });
+
+  test("keeps the view when zoomed in on the city", async ({ page }) => {
+    await openMap(page);
+    // Without the animation, the map would return to the whole city during the click, so there is nothing to wait for.
+    await page.evaluate(() => {
+      window.mapTestHandles!.map.options.zoomAnimationThreshold = 0;
+    });
+    await zoomIn(page, 1);
+    const closeView = await readView(page);
+
+    await page.locator("#atlanta-ga").click({ force: true });
+
+    expect(await readView(page)).toEqual(closeView);
   });
 
   test("does nothing when zoomed far out", async ({ page }) => {
