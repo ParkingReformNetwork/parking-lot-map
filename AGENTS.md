@@ -78,6 +78,10 @@ Visitors range from parking experts to people who have never thought about parki
 Before you write anything they read, even as a draft in a plan, read
 `.claude/rules/writing-for-visitors.md`.
 
+## How the page looks
+
+Before you plan, mock up or change how anything on the page looks, read `.claude/rules/design.md`.
+
 ## Verifying a change
 
 Run `pnpm lint && pnpm check && pnpm test` before saying a change works, however narrow the change.
