@@ -19,22 +19,21 @@ test.describe("formatScorecard", () => {
         boundaryDescription: "district",
       }),
       isCommunityMaintained: false,
-      listEntries: [
-        "42,412 city residents",
-        "Transit station: Bethel",
-        "Fairfield County",
-      ],
+      detailsHtml:
+        "<ul><li>42,412 city residents</li><li>Transit station: Bethel</li><li>Fairfield County</li></ul>",
     });
   });
 
   test("minimum stats", () => {
-    const { listEntries } = formatScorecard({
+    const { detailsHtml } = formatScorecard({
       name: "Hartford - rail station",
       percentage: 25,
       population: 42412,
       transitStation: null,
       county: "Fairfield County",
     });
-    expect(listEntries).toEqual(["42,412 city residents", "Fairfield County"]);
+    expect(detailsHtml).toBe(
+      "<ul><li>42,412 city residents</li><li>Fairfield County</li></ul>",
+    );
   });
 });
