@@ -17,9 +17,17 @@ https://claude.ai/artifact/98ezAfZFCdrMsByhb91g1e (private to Eric).
   streets around it. *Rejected: dark buildings beside the red lots. It is the most striking picture, but it promises something that the
   map doesn't show. If the map gets buildings, the picture can follow.*
 - **We draw the streets ourselves, from OpenStreetMap's data**, which is free. *Rejected: pictures of Stadia Maps' tiles, because each one
-  that may be stored costs 2,000 credits. All 298 would use 60% of a month of its cheapest plan, which the map itself needs.*
-- **The streets are files in `packages/*/data/`, one for each city**, like the parking lots. Then drawing needs no network, no key and no
-  outside service, and gives the same picture each time. By three samples, all of them are about 17 MB, and 4 MB zipped.
+  that may be stored costs 2,000 credits, and the map itself needs them. Also screenshots of our map, which Stadia's terms ban, and a
+  picture without streets, because nobody can tell which city it is, and New York at 0.4% is almost blank.*
+- **Connecticut's pictures have no streets**, only the boundary and the lots, on light gray outside the district. Its map has fewer
+  visitors, and its 190 districts would be most of what we ask of a server that others share. The districts are small, so their lots fill
+  the picture well enough.
+- **The streets are files in `packages/primary/data/streets/`, one for each city**, which `packages/scripts/src/streets.ts` writes. Then
+  drawing needs no network, no key and no outside service, and gives the same picture each time. Each has one feature for the water, and
+  one for each of three widths of street.
+- **A file covers a 4:3 frame around the city**, its `bbox`, which the city fills to at most 80% of the width and height. A picture that
+  shows more than that needs all of them again.
+- **The ODbL covers the streets, and the pictures that have them must credit OpenStreetMap.** The README has the license.
 - **The pictures themselves aren't committed.** Each is about 110 KB, and would be added again with every change to a city. All 298 take
   about 30 seconds to draw, so the staging deploy draws them each time.
 - **Playwright draws them**, since it is already a dev dependency and the staging deploy already installs its browser.
@@ -29,33 +37,21 @@ https://claude.ai/artifact/98ezAfZFCdrMsByhb91g1e (private to Eric).
 - **The address bar shows the city's page too**, since people copy that, and not only the link button's.
 - **Old links keep working**, since they are in articles and embeds.
 
-## PR 1: Save each city's streets
+## PR 1: Build a page for each city, with its picture
 
-- A script in `packages/scripts/` gets the streets and the water around a city from the Overpass API, and saves them in `data/streets/`.
-  `add-city` and `update-city-boundaries` run it too, since the area depends on the boundary.
-- It saves only the shapes, in three widths of street, with 5 decimals. It leaves out tunnels, and points that barely bend a line.
-- Overpass is a free service that others share. Ask for one city at a time, say what the script is with a `User-Agent`, and try again
-  after a pause. In a trial, one of four requests failed and worked the second time. Save after each city, so that a second run continues
-  where the first stopped.
-- OpenStreetMap's license, the ODbL, covers these files, not our MIT license. Say so in the README.
-- Tests: the unit that turns an answer into shapes, with a tunnel, a street that leaves the area, and a lake made of several lines. In
-  `dataFolder.test.ts`, every city has its streets.
-
-## PR 2: Build a page for each city, with its picture
-
-- A script draws a 1200×630 JPEG for each city of an app, in our font and with the logo. It writes “© OpenStreetMap” in the corner, as the
-  license asks. The colors are those of the map.
+- A script draws a 1200×630 JPEG for each city of an app, in our font and with the logo. With streets, it writes “© OpenStreetMap” in the
+  corner, as the license asks. The colors are those of the map.
 - A Vite plugin in `viteConfig.ts` writes `<city>/index.html` for each city from the built page. Links to `./assets/` become `../assets/`.
 - `og:url` must be the city's own address. Some sites read the tags of the page it names instead of the page that was posted.
 - `extractCityIdFromUrl()` also reads the city from the path. The `#` wins when there are both.
 - The start page gets a new picture too, without words over the map.
 - The staging deploy draws the pictures after the build and before it copies the files. The production deploy copies from staging, and
   needs no change. This is a change to a workflow, which is part of this task.
-- Nothing links to the pages yet, so look through the pictures on staging before PR 3. Look for the smallest and the largest percentage,
+- Nothing links to the pages yet, so look through the pictures on staging before PR 2. Look for the smallest and the largest percentage,
   0.4% and 49%, the longest names of both apps, and the district with two parts.
 - Tests: a city's address opens that city, in the development server too. In `test-dist` only, its page names its own picture.
 
-## PR 3: Share the city's page
+## PR 2: Share the city's page
 
 - `determineShareUrl()` returns the city's page, whether the map was opened at its start page, at another city, or from an old link. The link
   button, the full-screen link, the address bar and “Reload the map” all use it already.

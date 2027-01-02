@@ -30,15 +30,18 @@ export function setBoundary(
   };
 }
 
+const buildFilePath = (pkg: Pkg) =>
+  `packages/${pkg}/data/city-boundaries.geojson`;
+
+export async function readBoundaries(pkg: Pkg): Promise<CityBoundaries> {
+  return readJson<CityBoundaries>(buildFilePath(pkg), "city boundaries");
+}
+
 export async function writeBoundary(
   pkg: Pkg,
   cityId: CityId,
   shape: Shape,
 ): Promise<void> {
-  const filePath = `packages/${pkg}/data/city-boundaries.geojson`;
-  const boundaries = await readJson<CityBoundaries>(
-    filePath,
-    "city boundaries",
-  );
-  await writeJson(filePath, setBoundary(boundaries, cityId, shape));
+  const boundaries = await readBoundaries(pkg);
+  await writeJson(buildFilePath(pkg), setBoundary(boundaries, cityId, shape));
 }

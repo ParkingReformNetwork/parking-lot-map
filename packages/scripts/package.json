@@ -8,6 +8,7 @@
     "add-city": "tsx src/add-city.ts",
     "update-city-boundaries": "tsx src/update-city-boundaries.ts",
     "update-lots": "tsx src/update-lots.ts",
+    "update-streets": "tsx src/update-streets.ts",
     "benchmark": "tsx src/benchmark.ts",
     "compare-benchmarks": "tsx src/compare-benchmarks.ts"
   },

@@ -138,6 +138,8 @@ Now, run the following command, but replace the last part with the city/state na
 ❯ pnpm -F scripts update-city-boundaries 'primary' 'My City, AZ'
 ```
 
+For the main map, the script also gets the streets around the city again. See ["Get the streets around a city"](#get-the-streets-around-a-city).
+
 [Start the server](#start-the-server) to make sure it's what you want.
 
 Finally, save your changes in Git (in a new branch) and open a pull request. See the section ["Make a contribution"](#make-a-contribution) below.
@@ -156,11 +158,27 @@ Now, run the following command, but replace the last part with the city/state na
 ❯ pnpm -F scripts add-city 'primary' 'My City, AZ'
 ```
 
+For the main map, the script also gets the streets around the city. This can take a few minutes, and you can go on with the next step while it runs.
+
 Next, manually fill in the score card entries in the `city-stats.json` for the app you're adding the city to. Search for the city name and update the values. Write numbers without quotes, commas, or “%”, such as `98715`.
 
 [Start the server](#start-the-server) to make sure it's what you want. Also, autoformat the file with `pnpm fmt`.
 
 Finally, save your changes in Git (in a new branch) and open a pull request. See the section ["Make a contribution"](#make-a-contribution) below.
+
+## Get the streets around a city
+
+The folder `packages/primary/data/streets` has the streets and water around each city of the main map, for the picture that shows when someone posts a link to it. They come from [OpenStreetMap](https://www.openstreetmap.org), through [a free server](https://overpass.private.coffee) that a small non-profit runs.
+
+`add-city` and `update-city-boundaries` already get them. If the server was too busy, or you changed a boundary by hand, run:
+
+```bash
+❯ pnpm -F scripts update-streets
+```
+
+This asks the server only for cities that have no streets yet, or whose boundary has changed since. Usually that is none. You can stop it at any time, and a second run continues where the first stopped.
+
+To get the latest streets for a city, delete its file and the folder `.git/overpass-answers`, where the script saves the server's answers for all your worktrees. Please do this only when a city needs it, since others share the server.
 
 ## Make a contribution
 
@@ -265,3 +283,9 @@ counterObservable.initialize();
 ```
 
 Look at `Observable.ts` and its usages for how we use the reactive paradigm.
+
+# License
+
+The code has the [MIT License](LICENSE).
+
+The files in `packages/primary/data/streets` are made from data that is © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). They have the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/) (ODbL) instead. If you use them, credit OpenStreetMap, and share any changed version of the data under the same license.

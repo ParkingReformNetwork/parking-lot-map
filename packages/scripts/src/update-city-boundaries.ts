@@ -3,6 +3,7 @@ import { writeBoundary } from "./cityBoundaries.ts";
 import { findCityId, readCityStats } from "./cityId.ts";
 import { readNewShape } from "./newShape.ts";
 import { runScript } from "./runScript.ts";
+import { updateStreets } from "./streets.ts";
 
 async function main(): Promise<void> {
   const { pkg, cityName } = determineArgs(
@@ -19,6 +20,13 @@ async function main(): Promise<void> {
       `start the server with 'pnpm -F ${pkg} start' and ` +
       "see if the site is what you expect.",
   );
+
+  // Last, since it can take minutes, and can fail.
+  if (pkg === "primary") {
+    console.log("Saving the streets around the city, for its link preview...");
+    await updateStreets(cityId, shape);
+    console.log("Streets saved!");
+  }
 }
 
 runScript(main);
