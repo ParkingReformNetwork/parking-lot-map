@@ -29,10 +29,7 @@ test.describe("the whole page", () => {
   }) => {
     await openMap(page);
     await waitForLots(page);
-    await page.locator(".leaflet-control-layers").hover();
-    await page.getByRole("radio", { name: "Satellite" }).click();
-    // The menu closes when the mouse leaves it.
-    await page.mouse.move(0, 0);
+    await page.getByRole("button", { name: "Satellite images" }).click();
     await expect(page).toHaveScreenshot("page-satellite.png");
   });
 
@@ -120,14 +117,4 @@ test("about popup", async ({ page }) => {
   await page.click(".about-button");
   await page.getByText("What does the map show?").click();
   await expectPartToMatch(page.locator(".about-popup"), "about.png");
-});
-
-test("layers menu", async ({ page }) => {
-  await openMap(page);
-  // Not with the mouse, since the menu closes when it leaves.
-  await page.locator(".leaflet-control-layers-toggle").dispatchEvent("click");
-  await expectPartToMatch(
-    page.locator(".leaflet-control-layers"),
-    "layers.png",
-  );
 });

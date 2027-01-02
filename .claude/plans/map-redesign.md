@@ -38,9 +38,13 @@ below. Its source has the CSS to start from. “Round four” there is an older 
 
 ### The buttons
 
-- **The score card is only about the city.** Everything else is in one column on the left: zoom and layers, then `page-buttons`, which has
+- **The score card is only about the city.** Everything else is in one column on the left: zoom and satellite, then `page-buttons`, which has
   About, the link button and full screen. Full screen is last because it shows only in embeds from 480px wide. *Rejected: buttons in the
   card, which fill it, and in two corners of the map, which splits them up.*
+- **One button switches to the satellite images and back.** *Rejected: Leaflet's layers menu, because its icon means nothing to most
+  visitors, and two choices don't need a menu. Small pictures of each, which are too hard to make out. The word “Satellite” under the
+  icon, which makes every button in the column wider, when a wrong guess costs one tap. A “Map / Satellite” switch, because it adds
+  something else to look at.*
 - **There is no header bar**, which gives the map 68px of height, and the city's name shows once. *Rejected: a thin bar with “Find a
   city”. It is the most obvious way to change city, but it makes the typical city 8 to 11% smaller in embeds than this design does.*
 - **“Change city” is a button in the card, after “Details”.** Details is about the city that someone is reading about, and changing city

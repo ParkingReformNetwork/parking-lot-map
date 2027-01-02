@@ -1,4 +1,4 @@
-import { LayersControl, LeafletMap, TileLayer } from "leaflet";
+import { DomEvent, LeafletMap, TileLayer } from "leaflet";
 
 const MIN_ZOOM = 4;
 const MAX_ZOOM = 18;
@@ -25,23 +25,25 @@ const BASE_LAYERS = {
   ),
 };
 
-function addLayersControl(map: LeafletMap): void {
-  const control = new LayersControl(
-    BASE_LAYERS,
-    {},
-    { position: "topleft" },
-  ).addTo(map);
+/** Switches between the map and the satellite images, from the same group as the zoom buttons. */
+function addSatelliteButton(map: LeafletMap): void {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "satellite-button";
+  button.title = "Satellite images";
+  button.ariaPressed = "false";
+  button.innerHTML = `<svg aria-hidden="true"><use href="#icon-satellite"></use></svg>`;
 
-  // Leaflet opens the menu as soon as a finger touches the icon, so lifting the finger then chooses the layer under it.
-  // Without this event, the menu opens on the click instead. Remove this once Leaflet has
-  // https://github.com/Leaflet/Leaflet/pull/10834.
-  control.getContainer()?.addEventListener(
-    "pointerenter",
-    (e) => {
-      if (e.pointerType === "touch") e.stopImmediatePropagation();
-    },
-    { capture: true },
-  );
+  // Otherwise, a quick second click also zooms the map.
+  DomEvent.disableClickPropagation(button);
+  button.addEventListener("click", () => {
+    const showSatellite = !map.hasLayer(BASE_LAYERS.Satellite);
+    map.removeLayer(showSatellite ? BASE_LAYERS.Map : BASE_LAYERS.Satellite);
+    map.addLayer(showSatellite ? BASE_LAYERS.Satellite : BASE_LAYERS.Map);
+    map.getContainer().classList.toggle("is-satellite", showSatellite);
+    button.ariaPressed = String(showSatellite);
+  });
+  map.zoomControl?.getContainer()?.append(button);
 }
 
 /**
@@ -75,11 +77,6 @@ export function createMap(): LeafletMap {
 
   showAttributionEarly(map, BASE_LAYERS.Map);
 
-  addLayersControl(map);
-  map.on("baselayerchange", ({ layer }) => {
-    map
-      .getContainer()
-      .classList.toggle("is-satellite", layer === BASE_LAYERS.Satellite);
-  });
+  addSatelliteButton(map);
   return map;
 }

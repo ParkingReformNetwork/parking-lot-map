@@ -45,7 +45,6 @@ async function expectClear(page: Page, cityId: string): Promise<void> {
     const covering = [
       ".scorecard-container",
       ".leaflet-control-zoom",
-      ".leaflet-control-layers",
       ".page-buttons",
       ".prn-logo",
       ".leaflet-control-attribution",

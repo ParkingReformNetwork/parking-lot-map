@@ -12,10 +12,6 @@ main {
 #map {
   flex: 1;
   width: 100%;
-
-  // Leaflet isolates the map, which would put all of it, including the open layers menu, behind the score card.
-  // `theme/_zindex.scss` orders the map's controls among the rest of the page.
-  isolation: auto;
 }
 
 // From the back: the map's background, this fade, the parking lots, and the boundaries.

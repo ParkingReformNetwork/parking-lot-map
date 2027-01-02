@@ -30,11 +30,6 @@ $map-buttons-width: calc(
     100vw - $map-buttons-width - (spacing.$map-controls-margin-x * 3)
   );
 
-  // So that the list of cities covers the layers menu.
-  &:has(.choices.is-open) {
-    z-index: zindex.$city-picker;
-  }
-
   background-color: colors.$white;
   color: colors.$black;
 
