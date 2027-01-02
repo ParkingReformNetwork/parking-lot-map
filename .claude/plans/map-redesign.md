@@ -85,7 +85,9 @@ PR #434 was closed without merging, but its branch `header-into-scorecard` has w
 ### The code
 
 - **No new dependency.**
-- The Parking Reform Map shares `css/theme/`, so add to it, but don't change or remove what is there.
+- **`css/theme/` is ours to change.** *Rejected: keeping it the same as the Parking Reform Map's, because the two projects have been
+  diverging.*
+- **Each PR moves and renames the code that it changes**, so nothing is left named after the header.
 
 ## PR 1: Draw a quieter map
 
@@ -100,8 +102,8 @@ PR #434 was closed without merging, but its branch `header-into-scorecard` has w
 
 ## PR 2: Soften the panels
 
-- New values in `css/theme/`, next to the ones that the Parking Reform Map uses: an 8px radius, a border at 22% black, lines inside at
-  12%, and a shadow of `0 1px 4px` at 14%. The card, the map's controls, the picker's list and the About popup use them.
+- Change the values in `css/theme/_borders.scss`, which the card, the map's controls and the About popup already use: an 8px radius, a
+  border at 22% black, and lines inside at 12%. Add a shadow of `0 1px 4px` at 14%. The picker's list gets the same look.
 - The plus, the minus and the layers icon get the gray and the line weight of the others.
 
 ## PR 3: Move the buttons onto the map
@@ -110,14 +112,18 @@ PR #434 was closed without merging, but its branch `header-into-scorecard` has w
   the next PR, the header holds only the picker.
 - #434's branch has the full-screen link as a part of the map, and a `freeArea.ts` that keeps a city beside the card clear of the
   buttons. The column is now taller than the card, so below the card there are two places to try: right of the column, and under it.
+- The code, styles and tests of these three buttons move out of the `header/` folders and `_header.scss`, and their classes lose
+  `header-`.
 - `about-popup-embed.html` says that the link button is at the top of the map.
 - Tests: `freeArea.test.ts` gets the areas below the card. The browser tests of About, the link and full screen only change how they
   find the button.
 
 ## PR 4: Change the city from the score card
 
-- The header goes. “Details” and “Change city” share a row, half each, and each half is one button of at least 44px. The chevron is at
-  the right edge of its half.
+- The header goes, with `header.html`, `_header.scss` and the heights worked out from it. The `city-picker/` folder and its test move
+  out of `header/`.
+- “Details” and “Change city” share a row, half each, and each half is one button of at least 44px. The chevron is at the right
+  edge of its half.
 - **Open:** a `<summary>` can't hold a second button. Try placing “Change city” over the right half of the row. If that breaks the
   keyboard or a screen reader, a button with `aria-expanded` replaces `<details>`. `freeArea.ts` measures the card down to its
   `<summary>`.
@@ -164,11 +170,6 @@ PR #434 was closed without merging, but its branch `header-into-scorecard` has w
 - Facts read naturally, except for the land and the residents, which are rows that a researcher can copy.
 - The panel's text loads with the page, but the CSV file is written by the build, and downloaded only when someone asks.
 
-## PR 8: Name the code after the new layout
-
-- `packages/shared/src/js/header/`, `primary`'s `tests/header/`, `_header.scss` and the `header-` classes name a part of the page that
-  is gone. Move them in with the score card, with no other change.
-
 ## For a maintainer
 
 - **Before PR 4 reaches production**, the page on parkingreform.org has to change. It says “Click the drop-down in the upper-left
@@ -178,8 +179,6 @@ PR #434 was closed without merging, but its branch `header-into-scorecard` has w
 
 ## Verification
 
-- **Open:** the About popup's closed answers were never checked with find in page. Chrome and Firefox should open them, and Safari only
-  partly supports that, so see what it does.
 - For each PR, `pnpm lint && pnpm check && pnpm test`. Then build both apps, and run `test-dist` and `pnpm screenshots:update` for each.
 - The screenshots have no map background, so look at PR 1 in the page itself, in WebKit too.
 - Open both maps at 335×600, 375×525, 390×844, 600×500, 1230×600, 1200×675 and 1440×900. 1230×600 is the embed on parkingreform.org on a
