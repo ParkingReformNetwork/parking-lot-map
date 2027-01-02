@@ -66,7 +66,7 @@ test("the score card changes with the city, and its details stay open", async ({
   await openMap(page, "#city=arcata-ca");
   const communityWarning = page.getByText("Community-maintained map");
   await expect(communityWarning).toBeVisible();
-  await page.getByText("Additional details").click();
+  await page.getByText("Details", { exact: true }).click();
   await expect(page.getByText("City type: suburb")).toBeVisible();
   await expect(page.getByText(/^\d+,\d{3} city residents$/)).toBeVisible();
 

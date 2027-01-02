@@ -4,8 +4,11 @@ import type { BaseCityStats, City, CityId } from "./model/types";
 import type { ViewStateManager } from "./state/ViewState";
 
 export interface ScorecardValues {
-  title: string;
-  percentageLine: string;
+  name: string;
+  /** Such as “26%”, which the card shows large. */
+  percentage: string;
+  /** The rest of the sentence that `percentage` begins. */
+  percentageDescription: string;
   isCommunityMaintained: boolean;
   /** HTML, since some entries have a link. */
   listEntries: string[];
@@ -19,10 +22,11 @@ export function formatHeader(args: {
   name: string;
   percentage: number;
   boundaryDescription: string;
-}): Pick<ScorecardValues, "title" | "percentageLine"> {
+}): Pick<ScorecardValues, "name" | "percentage" | "percentageDescription"> {
   return {
-    title: `Parking lots in ${args.name}`,
-    percentageLine: `${args.percentage}% of the ${args.boundaryDescription} is off-street parking`,
+    name: args.name,
+    percentage: `${args.percentage}%`,
+    percentageDescription: `of the ${args.boundaryDescription} is parking, excluding streets`,
   };
 }
 
@@ -67,8 +71,11 @@ export default function subscribeScorecard<T extends BaseCityStats>(
   scorecardFormatter: ScorecardFormatter<T>,
 ): void {
   const container = document.querySelector<HTMLElement>(".scorecard-container");
-  const title = document.querySelector(".scorecard-title");
+  const name = document.querySelector(".scorecard-name");
   const percentage = document.querySelector(".scorecard-percentage");
+  const percentageDescription = document.querySelector(
+    ".scorecard-percentage-description",
+  );
   const communityWarning = document.querySelector<HTMLElement>(
     ".community-contribution-warning",
   );
@@ -76,8 +83,9 @@ export default function subscribeScorecard<T extends BaseCityStats>(
   const detailsList = document.querySelector(".scorecard-details-list");
   if (
     !container ||
-    !title ||
+    !name ||
     !percentage ||
+    !percentageDescription ||
     !communityWarning ||
     !lotsError ||
     !detailsList
@@ -86,8 +94,9 @@ export default function subscribeScorecard<T extends BaseCityStats>(
 
   viewState.subscribeToCity("update scorecard", (cityId) => {
     const values = scorecardFormatter(getCity(cities, cityId).stats);
-    title.textContent = values.title;
-    percentage.textContent = values.percentageLine;
+    name.textContent = values.name;
+    percentage.textContent = values.percentage;
+    percentageDescription.textContent = values.percentageDescription;
     communityWarning.hidden = !values.isCommunityMaintained;
     lotsError.replaceChildren();
     detailsList.innerHTML = values.listEntries

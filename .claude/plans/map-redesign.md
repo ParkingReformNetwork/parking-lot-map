@@ -10,14 +10,16 @@ rejected options too, and its source has CSS to start from.
 
 What gets in the way today:
 
-- **The one striking fact is body text.** The brightest text on the page is the title, which repeats the city picker.
-- **Nothing says what red means**, and the boundary is a second, thicker red.
+- **The city's name shows twice**, in the city picker and in the score card.
+- **The boundary is a second, thicker red**, beside the red of the lots and the percentage.
 
 ## Decisions
 
-- **Red means parking, and nothing else.** The percentage is large and in the lots' red, and the boundary turns dark gray. *Rejected:
+- **Red means parking, and nothing else.** The boundary turns dark gray, since the percentage is large and in the lots' red. *Rejected:
   a small red square in the score card as a key, because the red number already makes the link.*
 - **The streets outside the city fade**, since the percentage doesn't count them.
+- **The score card says “excluding streets”**, because the percentage is a share of 75% of the land. *Rejected: “parking lots and garages”,
+  which leaves no room to say so on a phone, and a line of its own, which looks bad.*
 - **Zoomed out, the cities stay red and nothing fades.** In a trial, gray boundaries were hard to find on a map of the US or of
   Connecticut. On every screen from 335×525 up, every city is shown closer than zoom 12, so the new look starts there.
 - **The header bar goes, and its contents move into the score card**, where the picker is also the title. That gives the map 68px of
@@ -46,17 +48,7 @@ What gets in the way today:
 - Test: the class is there for a chosen city, and gone after zooming out.
 - The screenshots have no tiles, so they don't show the fade. Look at both base layers by hand.
 
-## PR 2: Make the percentage the score card's headline
-
-- The card reads “Atlanta, GA”, then a large “26%” beside “of the central city is parking lots and garages”. This also ends the line
-  break in “off-street”, and says what the map shows: it leaves out underground parking.
-- Keep “Parking lots in” in the `<h1>` for screen readers, with `sr-only`. `expectCity()` and the benchmark keep working.
-- The number and its sentence stay one paragraph, so that the live region reads them together.
-- The red needs a contrast of 4.5 to 1 on white. `#d90000` has 5.3, where the lots' own red on the map has less than 3.
-- “Additional details” becomes “Details”.
-- `formatHeader()` returns the percentage and the rest of the sentence separately. Update its tests.
-
-## PR 3: Lay the score card's details out in rows
+## PR 2: Lay the score card's details out in rows
 
 - Replace `listEntries`, which is HTML, with rows of a label, a value and an optional link. Show them in a `<dl>`, with the values on the
   right.
@@ -66,10 +58,11 @@ What gets in the way today:
 - Connecticut's county loses the word “County” from its value, since the label says it.
 - Update the unit tests of both `formatScorecard()`s.
 
-## PR 4: Move the header into the score card
+## PR 3: Move the header into the score card
 
 - `header.html` goes away. The picker, the About button, the link button and the full-screen link form the first row of
-  `scorecard.html`. The `<h1>` becomes `sr-only` as a whole.
+  `scorecard.html`. The `<h1>` becomes `sr-only` as a whole. The benchmark waits for the
+  name in its `.scorecard-name`.
 - **The picker**: a 1px border, and the city's name in semibold, 16px on small screens and 18px on others. A long name wraps, where today
   it is cut off. Its list is as wide as the card. `ct`'s `overrides.scss` only sets the picker's width, so it goes away.
 - **The card** is 300px wide, or whatever the map's controls leave on a narrower screen. Every button stays at least 44px. At 335px, that
@@ -82,7 +75,7 @@ What gets in the way today:
 - Expect every screenshot but the About popup and the layers menu to change.
 - By hand, on an iPhone: the list opens, the keyboard doesn't zoom the page, and the card isn't under the notch in landscape.
 
-## PR 5: Name the code after the new layout
+## PR 4: Name the code after the new layout
 
 - `packages/shared/src/js/header/`, `primary`'s `tests/header/`, `_header.scss` and the `header-` classes name a part of the page that is
   gone. Move them in with the score card, with no other change.
